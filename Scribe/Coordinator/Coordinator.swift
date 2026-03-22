@@ -49,7 +49,7 @@ final class Coordinator: ObservableObject {
         case .onboarding:
             EmptyView()
         case .home:
-            EmptyView()
+            HomeView()
         }
     }
     

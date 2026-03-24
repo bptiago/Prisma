@@ -27,6 +27,7 @@ class ScribeService {
         API_KEY = key
     }
     
+    // SHOULD RECEIVE FILENAME AND FILEDATA AS PARAMETERS
     func createTranscript() async throws -> ScribeResponse {
         // Might remove this
         guard let path = Bundle.main.path(forResource: "test", ofType: "mp3") else {

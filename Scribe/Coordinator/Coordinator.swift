@@ -50,6 +50,8 @@ final class Coordinator: ObservableObject {
             EmptyView()
         case .home:
             HomeView()
+        case .transcription(let transcript):
+            TranscriptionView(transcript: transcript)
         }
     }
     

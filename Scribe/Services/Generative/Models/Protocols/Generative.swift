@@ -8,4 +8,4 @@
 import Foundation
 import FoundationModels
 
-protocol Generative: Codable {}
+protocol Generative: Generable {}

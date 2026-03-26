@@ -8,5 +8,7 @@
 import Foundation
 
 enum GenerativeException: Error {
-    case unavailableSession
+    case sessionIsNotAvailable
+    case modelIsNotAvailable
+    case emptyResponse
 }

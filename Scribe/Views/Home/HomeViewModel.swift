@@ -9,11 +9,46 @@ import Foundation
 import SwiftUI
 
 @Observable
-final class HomeViewModel {
+class HomeViewModel {
     
     var isFileImporterPresented: Bool = false
     private(set) var importedFile: ImportedFile?
+    private(set) var isLoading: Bool = false
     private var error: Error? // Error should be displayed as toast or something else
+    
+    // SERVICE (CHANGE LATER)
+    private var scribeService: ScribeService?
+    private var coordinator: Coordinator?
+    
+    init(
+        scribeService: ScribeService? = nil
+    ) {
+        self.scribeService = try? ScribeService()
+    }
+    
+    func generateTranscript(_ file: ImportedFile) {
+        guard let service = scribeService else {
+            NSLog("Error: service not set (nil value)")
+            return
+        }
+        
+        isLoading = true
+        
+        Task {
+            defer { isLoading = false }
+            
+            do {
+                let response = try await service.createTranscript(
+                    fileName: file.name,
+                    fileData: file.data
+                )
+                coordinator?.push(.transcription(response))
+            } catch {
+                print(error.localizedDescription)
+                setError(with: error)
+            }
+        }
+    }
     
     func setImportedFile(with url: URL) {
         do {
@@ -39,6 +74,10 @@ final class HomeViewModel {
     func setError(with error: Error) {
         NSLog("Error: \(error.localizedDescription)")
         self.error = error
+    }
+    
+    func setCoordinator(with coordinator: Coordinator) {
+        self.coordinator = coordinator
     }
     
     func removeImportedFile() {

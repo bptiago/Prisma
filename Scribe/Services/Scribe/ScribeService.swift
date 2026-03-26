@@ -27,17 +27,7 @@ class ScribeService {
         API_KEY = key
     }
     
-    // SHOULD RECEIVE FILENAME AND FILEDATA AS PARAMETERS
-    func createTranscript() async throws -> ScribeResponse {
-        // Might remove this
-        guard let path = Bundle.main.path(forResource: "test", ofType: "mp3") else {
-            print("Error: Could not find test.mp3 in the app bundle.")
-            throw ScribeException.invalidFileName
-        }
-        let fileURL = URL(fileURLWithPath: path)
-        let fileData = try Data(contentsOf: fileURL)
-        let filename = fileURL.lastPathComponent
-        
+    func createTranscript(fileName: String, fileData: Data) async throws -> ScribeResponse {
         // Setup request
         guard let url = URL(string: "\(BASE_URL)?enable_logging=true") else {
             throw ScribeException.unableToUseURL
@@ -58,7 +48,10 @@ class ScribeService {
             "model_id": "scribe_v2",
             "language_code": "en",
             "tag_audio_events": "true",
-            "diarize": "true"
+            "diarize": "true",
+            "entity_detection": "offensive_language",
+            "entity_redaction": "offensive_language",
+            "entity_redaction_mode": "redacted"
         ]
         
         for (key, value) in parameters {
@@ -67,7 +60,10 @@ class ScribeService {
             httpBody.append("\(value)\r\n")
         }
         httpBody.append("--\(boundary)\r\n")
-        httpBody.append("Content-Disposition: form-data; name=\"file\"; filename=\"\(filename)\"\r\n")
+        httpBody
+            .append(
+                "Content-Disposition: form-data; name=\"file\"; filename=\"\(fileName)\"\r\n"
+            )
         httpBody.append("Content-Type: audio/mpeg\r\n\r\n") // Critical for the server to recognize the file
         httpBody.append(fileData)
         httpBody.append("\r\n")

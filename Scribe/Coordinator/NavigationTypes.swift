@@ -15,12 +15,17 @@
 
 import Foundation
 
-enum Page: String, Identifiable {
+enum Page: Identifiable, Hashable {
     case onboarding
     case home
-    
+    case transcription(ScribeResponse)
+
     var id: String {
-        self.rawValue
+        switch self {
+        case .onboarding: return "onboarding"
+        case .home: return "home"
+        case .transcription: return "transcription"
+        }
     }
 }
 

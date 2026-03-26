@@ -16,6 +16,7 @@ internal import UniformTypeIdentifiers
 
 struct HomeView: View {
     
+    @EnvironmentObject var coordinator: Coordinator
     @State private var homeViewModel = HomeViewModel()
     
     var body: some View {
@@ -25,13 +26,14 @@ struct HomeView: View {
                 homeViewModel.presentFileImporter()
             }
             
-            // Show button and selected file info
             if let file = homeViewModel.importedFile {
-                Text("File selected: \(file.name)")
-                Text("File path: \(file.path)")
-                Text("Extension: \(file.ext)")
+                Button("Send File") {
+                    homeViewModel.generateTranscript(file)
+                }
+                .disabled(homeViewModel.isLoading)
             }
         }
+        .animation(.easeInOut, value: homeViewModel.importedFile)
         .fileImporter(
             isPresented: $homeViewModel.isFileImporterPresented,
             allowedContentTypes: [.mp3, .wav, .audio],
@@ -45,6 +47,9 @@ struct HomeView: View {
                 }
             }
         )
+        .onAppear {
+            homeViewModel.setCoordinator(with: coordinator)
+        }
     }
 }
 

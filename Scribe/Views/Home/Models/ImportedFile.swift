@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct ImportedFile: Identifiable {
+struct ImportedFile: Identifiable, Equatable {
     let id = UUID()
     let url: URL
     let data: Data

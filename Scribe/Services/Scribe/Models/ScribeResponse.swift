@@ -8,9 +8,9 @@
 import Foundation
 
 // MARK: NOT ALL PARAMETERS FROM THE RESPONSE ARE SPECIFIED
-// MARK: IF SOMETHING IS NOT SHOWING, LOOK IT IT'S INCLUDED OR NOT
+// MARK: IF SOMETHING IS NOT SHOWING, LOOK IF IT'S INCLUDED OR NOT
 
-struct ScribeResponse: Codable {
+struct ScribeResponse: Codable, Hashable {
     let languageCode: String
     let languageProbability: Double
     let text: String
@@ -18,12 +18,12 @@ struct ScribeResponse: Codable {
     let channelIndex: Int?
     let additionalFormats: [ScribeAdditionalFormat]?
     let transcriptionId: String?
-//    let entities: [ScribeEntity]
+    let entities: [ScribeEntity]?
 
     enum CodingKeys: String, CodingKey {
         case languageCode = "language_code"
         case languageProbability = "language_probability"
-        case text, words
+        case text, words, entities
         case channelIndex = "channel_index"
         case additionalFormats = "additional_formats"
         case transcriptionId = "transcription_id"
@@ -35,7 +35,7 @@ struct ScribeResponse: Codable {
     }
 }
 
-struct ScribeWord: Codable {
+struct ScribeWord: Codable, Hashable {
     let text: String
     let type: ScribeWordType
     let logprob: Double
@@ -56,13 +56,13 @@ struct ScribeWord: Codable {
     }
 }
 
-struct ScribeCharacter: Codable {
+struct ScribeCharacter: Codable, Hashable {
     let text: String
     let start: Double?
     let end: Double?
 }
 
-struct ScribeAdditionalFormat: Codable {
+struct ScribeAdditionalFormat: Codable, Hashable {
     let requestedFormat: String
     let fileExtension: String
     let contentType: String
@@ -75,5 +75,19 @@ struct ScribeAdditionalFormat: Codable {
         case contentType = "content_type"
         case isBase64Encoded = "is_base64_encoded"
         case content
+    }
+}
+
+struct ScribeEntity: Codable, Hashable {
+    let text: String
+    let entityType: String
+    let startChar: Int
+    let endChar: Int
+    
+    enum CodingKeys: String, CodingKey {
+        case text
+        case entityType = "entity_type"
+        case startChar = "start_char"
+        case endChar = "end_char"
     }
 }

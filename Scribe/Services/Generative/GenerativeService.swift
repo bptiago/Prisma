@@ -17,65 +17,43 @@ class GenerativeService {
         model.availability
     }
     
-    // Generic function for section types
-    func generateData<T: Generative>(with text: String, for section: GenerativeSection) async throws -> LanguageModelSession.Response<T> {
-        guard let session = self.session else {
-            NSLog("LanguageModelSession is not available")
-            throw GenerativeException.sessionIsNotAvailable
-        }
-        
-        let finalPrompt = """
-            TASK:
-            \(section.prompt)
-            
-            TRANSCRIPT TO ANALYZE:
-            \"\"\"
-            \(text)
-            \"\"\"
-            
-            INSTRUCTION:
-            Extract the information from the transcript above according to the TASK. 
-            Ensure the output strictly follows the required schema.
-        """
-        
-        let response = try await session.respond(
-            to: finalPrompt,
-            generating: T.self
-        )
-        
-        return response
-    }
-    
-    func multisessionProcessing(for transcript: String) async throws -> String {
+    // SHOULD BE RECURSIVE AND RETURN A SINGLE SUMMARY
+    func multisessionProcessing(for transcript: String) async throws -> [String] {
         guard model.isAvailable else {
             throw GenerativeException.modelIsNotAvailable
         }
         
         let chunks = chunkTranscript(transcript)
-        var previousSummary: String = ""
+        var summaries: [String] = []
         
-        print(chunks.count)
-        print("transcript: \(transcript)")
-        
-        // MARK: THE LAST CHUNK SHOULD ASK FOR THE SUM OF ALL SUMMARIES INTO ONE PARAGRAPH
         for chunk in chunks {
             let prompt = createPrompt(
                 chunk: chunk,
-                previousSummary: previousSummary
+                previousSummary: summaries.last ?? ""
             )
             
             // Should insert instructions for each session later on, based on interest of the summary
             let session = LanguageModelSession()
             let response = try await session.respond(to: prompt)
-            previousSummary = response.content
-            NSLog("Current summary: \(response.content)")
+            summaries.append(response.content)
+            NSLog("SUMMARY CREATED: \(response.content)")
         }
         
-        if previousSummary.isEmpty {
+        guard !summaries.isEmpty else {
             throw GenerativeException.emptyResponse
+
         }
         
-        return previousSummary
+        print(summaries.count)
+        
+        // MARK: THIS NEEDS TESTING
+        if summaries.count > 1 {
+            summaries = try await multisessionProcessing(
+                for: summaries.joined(separator: " ")
+            )
+        }
+        
+        return summaries
     }
     
     private func chunkTranscript(_ text: String, maxCharacters: Int = 1000) -> [String] {
@@ -122,7 +100,6 @@ class GenerativeService {
             """
         
         if !previousSummary.isEmpty {
-            NSLog("Previous summary: \(previousSummary)")
             prompt += """
                     Previous summarization: \(previousSummary)
                 """
@@ -139,6 +116,7 @@ class GenerativeService {
                 6. Do not invent information; if the transcript is ambiguous, state the main topic generally.
                 7. Identify speakers by name or role only when they contribute a key decision or unique data point.
                 8. Avoid repeating what was already captured in the previous summary unless it is necessary for context.
+                9. Don't start summaries with "In the continuation", "As mentioned before" or any sort of phrase that references the existence of a previous summary.
             
                 New Transcript Segment: 
                 \(chunk)

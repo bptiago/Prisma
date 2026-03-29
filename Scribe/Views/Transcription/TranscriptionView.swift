@@ -11,7 +11,7 @@ import FoundationModels
 
 struct TranscriptionView: View {
     
-    @EnvironmentObject var coordinator: Coordinator
+    @Environment(Coordinator.self) private var coordinator
     let transcript: ScribeResponse
     
 //    private let service = GenerativeService()
@@ -24,7 +24,7 @@ struct TranscriptionView: View {
             }
         }
         .onAppear {
-            print(transcript)
+            print(transcript.text)
         }
     }
     

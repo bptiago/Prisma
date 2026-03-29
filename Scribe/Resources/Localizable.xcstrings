@@ -1,0 +1,90 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "Hello, World!" : {
+
+    },
+    "home.button.submit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerar Transcrição"
+          }
+        }
+      }
+    },
+    "home.control.button.import" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar"
+          }
+        }
+      }
+    },
+    "home.control.button.record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravar"
+          }
+        }
+      }
+    },
+    "home.control.import.label.files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivos permitidos: MP3, MP4"
+          }
+        }
+      }
+    },
+    "home.control.import.label.import" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe seus áudios aqui"
+          }
+        }
+      }
+    },
+    "home.label.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe seus arquivos e tenha suas transcrições organizadas"
+          }
+        }
+      }
+    },
+    "picker" : {
+
+    },
+    "Press the button to select a file" : {
+
+    },
+    "Select a file" : {
+
+    },
+    "Test" : {
+
+    },
+    "Try to get summary" : {
+
+    }
+  },
+  "version" : "1.1"
+}

@@ -9,11 +9,12 @@ import Foundation
 import Combine
 import SwiftUI
 
-final class Coordinator: ObservableObject {
+@Observable
+final class Coordinator {
     
-    @Published var path = NavigationPath()
-    @Published private(set) var rootPage: Page
-    @Published private(set) var overlay: Overlay?
+    var path = NavigationPath()
+    private(set) var rootPage: Page
+    private(set) var overlay: Overlay?
     
     init() {
         self.rootPage = .home

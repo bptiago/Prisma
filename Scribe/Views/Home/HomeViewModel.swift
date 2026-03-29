@@ -8,10 +8,15 @@
 import Foundation
 import SwiftUI
 
+enum PickerSelection: Int {
+    case importFile = 0
+    case record = 1
+}
+
 @Observable
 class HomeViewModel {
-    
     var isFileImporterPresented: Bool = false
+    var pickerSelection: PickerSelection = .importFile
     private(set) var importedFile: ImportedFile?
     private(set) var isLoading: Bool = false
     private var error: Error? // Error should be displayed as toast or something else

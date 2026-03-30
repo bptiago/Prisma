@@ -47,7 +47,7 @@ class HomeViewModel {
                     fileName: file.name,
                     fileData: file.data
                 )
-                coordinator?.push(.transcription(response))
+                coordinator?.push(.transcription(response, file))
             } catch {
                 print(error.localizedDescription)
                 setError(with: error)

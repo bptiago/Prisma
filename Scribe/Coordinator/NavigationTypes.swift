@@ -18,7 +18,7 @@ import Foundation
 enum Page: Identifiable, Hashable {
     case onboarding
     case home
-    case transcription(ScribeResponse)
+    case transcription(ScribeResponse, ImportedFile)
 
     var id: String {
         switch self {

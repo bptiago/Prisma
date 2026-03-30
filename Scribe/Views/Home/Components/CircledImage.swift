@@ -16,38 +16,51 @@ enum ImageSize {
 struct CircledImage: View {
     var imageName: String
     var size: ImageSize
+    var foregroundColor: Color?
+    var backgroundColor: Color?
     
     private var imageSize: Font {
         switch size {
         case .small:
-            .caption
+                .caption
         case .medium:
-            .body
+                .body
         case .large:
-            .largeTitle
+                .largeTitle
         }
     }
     
-    private var padding: CGFloat {
+    private var frameSize: CGFloat {
         switch size {
         case .small:
-            4
+            27
         case .medium:
-            8
+            36
         case .large:
-            16
+            70
         }
     }
     
     var body: some View {
         Image(systemName: imageName)
+            .frame(width: frameSize, height: frameSize, alignment: .center)
             .font(imageSize)
-            .padding(padding)
-            .background()
+            .foregroundStyle(foregroundColor ?? .primary)
+            .background(backgroundColor ?? .white)
             .clipShape(.circle)
     }
 }
 
 #Preview {
-    CircledImage(imageName: "square.and.arrow.down", size: .medium)
+    VStack {
+        CircledImage(imageName: "square.and.arrow.down", size: .medium)
+        CircledImage(
+            imageName: "square.and.arrow.down",
+            size: .medium,
+            foregroundColor: .white,
+            backgroundColor: .black
+        )
+    }
+    
+    
 }

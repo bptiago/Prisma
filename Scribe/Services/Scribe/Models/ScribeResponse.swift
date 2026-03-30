@@ -35,6 +35,20 @@ struct ScribeResponse: Codable, Hashable {
     }
 }
 
+extension ScribeResponse {
+    // Mock Init
+    init() {
+        languageCode = ""
+        languageProbability = 0
+        text = ""
+        words = []
+        channelIndex = nil
+        additionalFormats = nil
+        transcriptionId = nil
+        entities = nil
+    }
+}
+
 struct ScribeWord: Codable, Hashable {
     let text: String
     let type: ScribeWordType

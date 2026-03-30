@@ -2,7 +2,7 @@
 //  GenerateTranscriptionButton.swift
 //  Scribe
 //
-//  Created by Tiago Prestes on 28/03/26.
+//  Created by Muchinski on 28/03/26.
 //
 
 

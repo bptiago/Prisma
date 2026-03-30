@@ -101,12 +101,7 @@ private struct ImportFileSection: View {
                     .frame(height: 188)
                     .foregroundStyle(Gradient.accentGradient)
                     .clipShape(.rect(cornerRadius: 16))
-                    .overlay(alignment: .trailing) {
-                        Image(.polygon)
-                            .resizable()
-                            .offset(x: 80)
-                            .clipped()
-                    }
+                    .overlay(alignment: .trailing) { PolygonBackground() }
                     .overlay {
                         VStack(spacing: Spacing.md) {
                             CircledImage(
@@ -153,8 +148,8 @@ private struct FileCard: View {
                 .font(.title)
                 .foregroundStyle(Gradient.accentGradient)
             
-            VStack {
-                Text("\(file.name).\(file.ext)")
+            VStack(alignment: .leading) {
+                Text("\(file.name)")
                     .lineLimit(1)
                 Text(String(format: "%0.2f MB", Double(file.size) / 1024 / 1024))
             }

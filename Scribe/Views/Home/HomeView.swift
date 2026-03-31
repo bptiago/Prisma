@@ -24,6 +24,7 @@ struct HomeView: View {
             Text("home.label.title")
                 .font(.title2)
                 .fontWeight(.medium)
+                .foregroundStyle(.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             
             VStack(spacing: Spacing.lg) {
@@ -45,7 +46,7 @@ struct HomeView: View {
             .padding(.vertical, Padding.lg)
             .overlay(
                 RoundedRectangle(cornerRadius: 16)
-                    .stroke(.black.opacity(0.1), lineWidth: 1)
+                    .stroke(.borderFill, lineWidth: 1)
             )
             
             Spacer()
@@ -72,6 +73,7 @@ struct HomeView: View {
         .onAppear {
             homeViewModel.setCoordinator(with: coordinator)
         }
+        .background(.base)
     }
     
     private func generateSummary(text: String) {
@@ -108,7 +110,6 @@ private struct ImportFileSection: View {
                                 imageName: "square.and.arrow.down",
                                 size: .large
                             )
-                            .foregroundStyle(Gradient.accentGradient)
                             
                             VStack(spacing: Spacing.sm) {
                                 Text("home.control.import.label.import")
@@ -117,9 +118,7 @@ private struct ImportFileSection: View {
                                 
                                 Text("home.control.import.label.files")
                                     .font(.caption)
-                                    .foregroundStyle(
-                                        Color(uiColor: .systemGray4)
-                                    )
+                                    .foregroundStyle(.gray)
                             }
                         }
                     }
@@ -154,7 +153,7 @@ private struct FileCard: View {
                 Text(String(format: "%0.2f MB", Double(file.size) / 1024 / 1024))
             }
             .font(.caption)
-            .foregroundStyle(.primary)
+            .foregroundStyle(.textPrimary)
             
             Spacer()
             
@@ -163,16 +162,14 @@ private struct FileCard: View {
             } label: {
                 CircledImage(
                     imageName: "trash",
-                    size: .medium
+                    size: .medium,
+                    foregroundColor: .red
                 )
-                .foregroundStyle(.red)
-                
             }
-            .buttonStyle(.plain)
         }
         .padding(Padding.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.appLightGray)
+        .background(.backgroundFill)
         .clipShape(.rect(cornerRadius: 16))
     }
 }

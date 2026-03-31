@@ -45,8 +45,8 @@ struct CircledImage: View {
         Image(systemName: imageName)
             .frame(width: frameSize, height: frameSize, alignment: .center)
             .font(imageSize)
-            .foregroundStyle(foregroundColor ?? .primary)
-            .background(backgroundColor ?? .white)
+            .foregroundStyle(foregroundColor ?? .textPrimary)
+            .background(backgroundColor ?? .interactiveItemsFill)
             .clipShape(.circle)
     }
 }

@@ -33,7 +33,7 @@ enum Padding {
 
 enum Gradient: ShapeStyle {
     static let accentGradient = LinearGradient(
-        colors: [.appWine, .appBrown],
+        colors: [.gradientStart, .gradientStop],
         startPoint: .bottom,
         endPoint: .top
     )

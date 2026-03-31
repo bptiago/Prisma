@@ -57,6 +57,9 @@ final class Coordinator {
                 file: file
             )
                 .navigationBarBackButtonHidden()
+        case .summary:
+            SummaryView()
+                .navigationBarBackButtonHidden()
         }
     }
     

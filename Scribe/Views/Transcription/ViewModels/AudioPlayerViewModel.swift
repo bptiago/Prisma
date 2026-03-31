@@ -8,9 +8,10 @@
 
 import AVFoundation
 import Combine
+import SwiftUI
 
 @Observable
-class TranscriptionViewModel {
+class AudioPlayerViewModel {
     var isPlaying: Bool = false
     var progress: Double = 0.0 // 0 to 1
     var duration: TimeInterval = 0.0

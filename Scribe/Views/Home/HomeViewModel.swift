@@ -76,6 +76,10 @@ class HomeViewModel {
         }
     }
     
+    func setImportedFile(with file: ImportedFile) {
+        importedFile = file
+    }
+    
     func setError(with error: Error) {
         NSLog("Error: \(error.localizedDescription)")
         self.error = error

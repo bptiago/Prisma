@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 
 @Observable
 class DialogueViewModel {
@@ -42,6 +43,19 @@ class DialogueViewModel {
         }
         flush()
         dialogues = result
+    }
+    
+    func colorForSpeaker(_ speakerId: String?) -> Color {
+        guard let id = speakerId else { return .appGray }
+        let colors: [Color] = [
+            .detailPrimary,
+            .detailSecondary,
+            .detailTertiary,
+            .detailQuarternary,
+            .detailQuinary
+        ]
+        let hash = abs(id.hashValue)
+        return colors[hash % colors.count]
     }
     
     private func formatTime(_ seconds: Double) -> String {

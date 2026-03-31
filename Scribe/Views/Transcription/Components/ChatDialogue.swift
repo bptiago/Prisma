@@ -16,7 +16,7 @@ struct ChatDialogue: View {
     var action: () -> Void = {}
     
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack(spacing: Spacing.sm) {
                 CircledImage(
                     imageName: "person",

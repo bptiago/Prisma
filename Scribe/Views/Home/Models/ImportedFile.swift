@@ -16,3 +16,14 @@ struct ImportedFile: Identifiable, Equatable, Hashable {
     let ext: String
     let size: Double
 }
+
+extension ImportedFile {
+    static let mock = ImportedFile(
+        url: URL(string: "file:///mock/path/audio.mp3")!,
+        data: Data(),
+        name: "audio.mp3",
+        path: "/mock/path/audio.mp3",
+        ext: "mp3",
+        size: 123456.0
+    )
+}

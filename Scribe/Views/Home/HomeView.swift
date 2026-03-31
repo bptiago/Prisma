@@ -16,8 +16,12 @@ internal import UniformTypeIdentifiers
 
 struct HomeView: View {
     @Environment(Coordinator.self) private var coordinator
-    @State private var homeViewModel = HomeViewModel()
+    @State private var homeViewModel: HomeViewModel
     let service = GenerativeService()
+    
+    init(viewModel: HomeViewModel = HomeViewModel()) {
+        _homeViewModel = State(initialValue: viewModel)
+    }
     
     var body: some View {
         VStack() {
@@ -182,6 +186,11 @@ private struct RecordSection: View {
 
 #Preview {
     @Previewable @State var c = Coordinator()
-    HomeView()
-        .environment(c)
+    let vm = HomeViewModel()
+
+    HomeView(viewModel: vm)
+        .environment(Coordinator())
+        .onAppear {
+            vm.setImportedFile(with: ImportedFile.mock)
+        }
 }

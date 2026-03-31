@@ -1,0 +1,40 @@
+//
+//  FloatingButton.swift
+//  Scribe
+//
+//  Created by Tiago Prestes on 30/03/26.
+//
+
+import SwiftUI
+
+struct FloatingButton: View {
+    var action: () -> Void
+    
+    var body: some View {
+        Button {
+            action()
+        } label: {
+            VStack(spacing: Spacing.sm) {
+                CircledImage(
+                    imageName: "text.redaction",
+                    size: .medium,
+                    foregroundColor: .appWine,
+                    backgroundColor: .white
+                )
+                
+                Text(verbatim: "Resumo")
+                    .font(.caption)
+                    .foregroundStyle(.white)
+            }
+            .padding(Padding.lg)
+            .background(Gradient.accentGradient)
+            .clipShape(.rect(cornerRadius: 24))
+        }
+    }
+}
+
+#Preview {
+    FloatingButton {
+        //
+    }
+}

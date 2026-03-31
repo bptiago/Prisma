@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct AppNavigationBar: View {
+    var subtitle: String?
+    var onBack: (() -> Void)?
+    
     var body: some View {
         Rectangle()
             .frame(height: 166)
@@ -24,17 +27,32 @@ struct AppNavigationBar: View {
             )
             .overlay(alignment: .trailing) { PolygonBackground() }
             .overlay {
-                VStack(spacing: Spacing.md) {
-                    Text(verbatim: "Voltar")
-                        .font(.subheadline)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    if let onBack {
+                        LabeledButton(
+                            label: "Voltar",
+                            imageName: "arrow.left",
+                            action: onBack
+                        )
+                    }
                     
-                    HStack {
-                        Text(verbatim: "Transcrições")
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                            .foregroundStyle(.white)
+                    HStack(
+                        alignment: subtitle == nil ? .center : .top,
+                        spacing: Spacing.md
+                    ) {
+                        VStack(alignment: .leading) {
+                            Text(verbatim: "Transcrições")
+                                .font(.title2)
+                                .fontWeight(.semibold)
+                                .foregroundStyle(.white)
+                            
+                            if let subtitle {
+                                Text(subtitle)
+                                    .font(.headline)
+                                    .fontWeight(.medium)
+                                    .foregroundStyle(.white)
+                            }
+                        }
                         
                         Spacer()
                         
@@ -48,14 +66,39 @@ struct AppNavigationBar: View {
                         )
                     }
                 }
-                .frame(maxHeight: .infinity, alignment: .top)
+                .frame(maxHeight: .infinity, alignment: .bottom)
                 .safeAreaPadding(.top, Padding.xxxl)
+                .safeAreaPadding(.bottom, Padding.xl)
                 .padding(.horizontal, Padding.md)
-                
             }
     }
 }
 
+
+private struct LabeledButton: View {
+    var label: String
+    var imageName: String?
+    var action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                if let imageName {
+                    Image(systemName: imageName)
+                }
+                Text(verbatim: "Voltar")
+            }
+            .font(.subheadline)
+            .foregroundStyle(.white)
+        }
+    }
+}
+
 #Preview {
+    let c = Coordinator()
+    AppNavigationBar(onBack: {})
+    
     AppNavigationBar()
+    
+    AppNavigationBar(subtitle: "das Transcrições", onBack: {})
 }

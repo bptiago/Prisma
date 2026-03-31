@@ -13,6 +13,7 @@ struct ChatDialogue: View {
     let time: String
     let message: String
     let color: Color
+    var action: () -> Void = {}
     
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {

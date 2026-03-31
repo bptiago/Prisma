@@ -9,7 +9,7 @@ import SwiftUI
 
 
 struct AudioPlayer: View {
-    @Bindable var viewModel: TranscriptionViewModel
+    @Bindable var viewModel: AudioPlayerViewModel
     
     var body: some View {
         HStack(spacing: Spacing.sm) {
@@ -88,6 +88,6 @@ private struct ProgressBar: View {
 
 
 #Preview {
-    @Previewable @State var v = TranscriptionViewModel()
+    @Previewable @State var v = AudioPlayerViewModel()
     AudioPlayer(viewModel: v)
 }

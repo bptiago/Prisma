@@ -11,31 +11,37 @@ import FoundationModels
 
 struct TranscriptionView: View {
     @Environment(Coordinator.self) private var coordinator
-    @Environment(\.dismiss) private var dismiss
     
-    @State private var transcriptionViewModel = TranscriptionViewModel()
+    @State private var audioPlayerViewModel = AudioPlayerViewModel()
+    @State private var dialogueViewModel = DialogueViewModel()
     
     let transcript: ScribeResponse
     let file: ImportedFile
     
+    private func onBackButtonPress() {
+        coordinator.pop()
+    }
+    
     var body: some View {
-        VStack {
-            AppNavigationBar()
+        VStack(spacing: Spacing.md) {
+            AppNavigationBar(onBack: onBackButtonPress)
             
-            VStack {
-                if transcriptionViewModel.isFileLoaded {
-                    AudioPlayer(viewModel: transcriptionViewModel)
-                }
-                
-                ScrollView {
-                    LazyVStack(spacing: Spacing.lg) {
-                        ForEach(transcript.dialogues(), id: \ .self) { dialogue in
-                            ChatDialogue(
-                                personName: dialogue.name,
-                                time: dialogue.time,
-                                message: dialogue.text,
-                                color: colorForSpeaker(dialogue.speakerId)
-                            )
+            VStack(spacing: Spacing.lg) {
+                AudioPlayer(viewModel: audioPlayerViewModel)
+                if dialogueViewModel.dialogues.isEmpty {
+                    Text(verbatim: "No dialogues were retrieved from the transcript")
+                        .frame(maxHeight: .infinity, alignment: .center)
+                } else {
+                    ScrollView {
+                        LazyVStack(spacing: Spacing.lg) {
+                            ForEach(dialogueViewModel.dialogues) { dialogue in
+                                ChatDialogue(
+                                    personName: dialogue.name,
+                                    time: dialogue.time,
+                                    message: dialogue.text,
+                                    color: colorForSpeaker(dialogue.speakerId)
+                                )
+                            }
                         }
                     }
                 }
@@ -44,8 +50,14 @@ struct TranscriptionView: View {
         }
         .ignoresSafeArea(edges: .top)
         .onAppear {
-            transcriptionViewModel.loadAudio(data: file.data)
-            print(transcript.text)
+            audioPlayerViewModel.loadAudio(data: file.data)
+            dialogueViewModel.loadDialogues(transcript: transcript)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            FloatingButton {
+                coordinator.push(.summary)
+            }
+                .safeAreaPadding(.trailing)
         }
     }
     

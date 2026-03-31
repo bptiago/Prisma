@@ -19,12 +19,14 @@ enum Page: Identifiable, Hashable {
     case onboarding
     case home
     case transcription(ScribeResponse, ImportedFile)
+    case summary
 
     var id: String {
         switch self {
         case .onboarding: return "onboarding"
         case .home: return "home"
         case .transcription: return "transcription"
+        case .summary: return "summary"
         }
     }
 }

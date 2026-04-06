@@ -41,7 +41,7 @@ private struct PlayerButton: View {
                 imageName: isPlaying ? "waveform" : "play.fill",
                 size: .medium,
                 foregroundColor: .white,
-                backgroundColor: .appBrown
+                backgroundColor: .gradientStart
             )
             .overlay {
                 Circle()

@@ -46,7 +46,7 @@ class DialogueViewModel {
     }
     
     func colorForSpeaker(_ speakerId: String?) -> Color {
-        guard let id = speakerId else { return .appGray }
+        guard let id = speakerId else { return .textSecondary }
         let colors: [Color] = [
             .detailPrimary,
             .detailSecondary,

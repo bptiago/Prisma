@@ -61,6 +61,4 @@ struct CircledImage: View {
             backgroundColor: .black
         )
     }
-    
-    
 }

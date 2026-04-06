@@ -12,7 +12,7 @@ struct RoundedButton: View {
     @Environment(\.isEnabled) private var isEnabled
     var label: String
     var imageName: String?
-    var action: () -> Void = {}
+    var action: () -> Void
     
     var body: some View {
         Button(action: action) {
@@ -58,10 +58,10 @@ struct RoundedButton: View {
 }
 
 #Preview {
-    RoundedButton(label: "asd")
+    RoundedButton(label: "asd") {}
     
-    RoundedButton(label: "asd", imageName: "waveform")
+    RoundedButton(label: "asd", imageName: "waveform") {}
     
-    RoundedButton(label: "asd", imageName: "waveform")
+    RoundedButton(label: "asd", imageName: "waveform") {}
         .disabled(true)
 }

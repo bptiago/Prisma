@@ -22,7 +22,7 @@ struct FloatingButton: View {
                     backgroundColor: .white
                 )
                 
-                Text(verbatim: "Resumo")
+                Text("transcription.floatingbutton.label")
                     .font(.caption)
                     .foregroundStyle(.white)
             }

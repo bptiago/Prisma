@@ -2,7 +2,7 @@
 //  ChipsSummaryView.swift
 //  Scribe
 //
-//  Created by Tiago Prestes on 01/04/26.
+//  Created by Muchinski on 26/03/26.
 //
 
 

@@ -14,6 +14,7 @@
 //
 
 import Foundation
+import SwiftUI
 
 enum Page: Identifiable, Hashable {
     case onboarding
@@ -47,10 +48,22 @@ enum fullScreenCover: String, Identifiable {
     }
 }
 
-enum Overlay: String, Identifiable {
-    case alert
+enum Overlay: Identifiable, Hashable {
+    case focus(Binding<String>, () -> Void, () -> Void)
     
     var id: String {
-        self.rawValue
+        switch self {
+        case .focus: return "focus"
+        }
+    }
+    
+    static func == (lhs: Overlay, rhs: Overlay) -> Bool {
+        switch (lhs, rhs) {
+        case (.focus, .focus): return true
+        }
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
     }
 }

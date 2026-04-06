@@ -37,14 +37,14 @@ struct TranscriptionView: View {
     var body: some View {
         VStack(spacing: Spacing.md) {
             AppNavigationBar(
-                title: "Transcrição",
+                title: String(localized: .transcriptionTitle),
                 onBack: onBackButtonPress
             )
             
             VStack(spacing: Spacing.lg) {
                 AudioPlayer(viewModel: audioPlayerViewModel)
                 if dialogueViewModel.dialogues.isEmpty {
-                    Text(verbatim: "No dialogues were retrieved from the transcript")
+                    Text(String(localized: .transcriptionEmptyLabel))
                         .frame(maxHeight: .infinity, alignment: .center)
                 } else {
                     ScrollView {

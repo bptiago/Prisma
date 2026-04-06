@@ -18,7 +18,7 @@ struct FloatingButton: View {
                 CircledImage(
                     imageName: "text.redaction",
                     size: .medium,
-                    foregroundColor: .appWine,
+                    foregroundColor: .gradientStart,
                     backgroundColor: .white
                 )
                 

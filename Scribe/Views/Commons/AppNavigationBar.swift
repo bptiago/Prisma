@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct AppNavigationBar: View {
+    var title: String
     var subtitle: String?
     var onBack: (() -> Void)?
     
@@ -30,7 +31,7 @@ struct AppNavigationBar: View {
                 VStack(alignment: .leading, spacing: Spacing.md) {
                     if let onBack {
                         LabeledButton(
-                            label: "Voltar",
+                            label: title,
                             imageName: "arrow.left",
                             action: onBack
                         )
@@ -41,7 +42,7 @@ struct AppNavigationBar: View {
                         spacing: Spacing.md
                     ) {
                         VStack(alignment: .leading) {
-                            Text(verbatim: "Transcrições")
+                            Text(title)
                                 .font(.title2)
                                 .fontWeight(.semibold)
                                 .foregroundStyle(.white)
@@ -96,9 +97,13 @@ private struct LabeledButton: View {
 
 #Preview {
     let c = Coordinator()
-    AppNavigationBar(onBack: {})
+    AppNavigationBar(title: "Test", onBack: {})
     
-    AppNavigationBar()
+    AppNavigationBar(title: "Test")
     
-    AppNavigationBar(subtitle: "das Transcrições", onBack: {})
+    AppNavigationBar(
+        title: "Test",
+        subtitle: "das Transcrições",
+        onBack: {
+        })
 }

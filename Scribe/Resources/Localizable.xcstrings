@@ -4,9 +4,6 @@
     "%@" : {
 
     },
-    "Hello, World!" : {
-
-    },
     "home.button.submit" : {
       "extractionState" : "manual",
       "localizations" : {

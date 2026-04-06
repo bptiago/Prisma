@@ -57,6 +57,6 @@ struct ChatDialogue: View {
         personName: "Pessoa 1",
         time: "03:15",
         message: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir",
-        color: .appGray
+        color: .textSecondary
     )
 }

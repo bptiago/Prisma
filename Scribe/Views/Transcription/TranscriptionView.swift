@@ -36,7 +36,10 @@ struct TranscriptionView: View {
     
     var body: some View {
         VStack(spacing: Spacing.md) {
-            AppNavigationBar(onBack: onBackButtonPress)
+            AppNavigationBar(
+                title: "Transcrição",
+                onBack: onBackButtonPress
+            )
             
             VStack(spacing: Spacing.lg) {
                 AudioPlayer(viewModel: audioPlayerViewModel)
@@ -72,6 +75,7 @@ struct TranscriptionView: View {
             }
                 .safeAreaPadding(.trailing)
         }
+        .background(.base)
     }
 }
 

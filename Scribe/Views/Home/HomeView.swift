@@ -33,8 +33,10 @@ struct HomeView: View {
             
             VStack(spacing: Spacing.lg) {
                 Picker("picker", selection: $homeViewModel.pickerSelection) {
-                    Text("home.control.button.import").tag(PickerSelection.importFile)
-                    Text("home.control.button.record").tag(PickerSelection.record)
+                    Text(String(localized: .homeControlButtonImport))
+                        .tag(PickerSelection.importFile)
+                    Text(String(localized: .homeControlButtonRecord))
+                        .tag(PickerSelection.record)
                 }
                 .pickerStyle(.segmented)
                 
@@ -116,11 +118,11 @@ private struct ImportFileSection: View {
                             )
                             
                             VStack(spacing: Spacing.sm) {
-                                Text("home.control.import.label.import")
+                                Text(String(localized: .homeControlImportLabelImport))
                                     .font(.body.bold())
                                     .foregroundStyle(.white)
                                 
-                                Text("home.control.import.label.files")
+                                Text(String(localized: .homeControlImportLabelFiles))
                                     .font(.caption)
                                     .foregroundStyle(.gray)
                             }
@@ -132,7 +134,10 @@ private struct ImportFileSection: View {
             if let file = homeViewModel.importedFile {
                 FileCard(file: file)
                 
-                RoundedButton(label: String(localized: .homeButtonSubmit)) {
+                RoundedButton(
+                    label: String(localized: .homeButtonSubmit),
+                    imageName: "waveform"
+                ) {
                     homeViewModel.generateTranscript(file)
                 }
                 .disabled(homeViewModel.isLoading)

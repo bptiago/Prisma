@@ -56,7 +56,7 @@ final class Coordinator {
                 transcript: transcript,
                 file: file
             )
-                .navigationBarBackButtonHidden()
+            .navigationBarBackButtonHidden()
         case .summary:
             SummaryView()
                 .navigationBarBackButtonHidden()
@@ -66,8 +66,21 @@ final class Coordinator {
     @ViewBuilder
     func build(overlay: Overlay) -> some View {
         switch overlay {
-        case .alert:
-            EmptyView()
+        case .focus(
+            let prompt,
+            let onClose,
+            let onConfirm
+        ):
+            ZStack {
+                Color.black.opacity(0.4).ignoresSafeArea()
+                
+                SummaryOverlay(
+                    prompt: prompt,
+                    onClose: onClose,
+                    onConfirm: onConfirm
+                )
+                .padding(.horizontal, Padding.md)
+            }
         }
     }
 }

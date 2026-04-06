@@ -9,21 +9,60 @@ import SwiftUI
 
 struct SummaryView: View {
     @Environment(Coordinator.self) private var coordinator
+    @State private var summaryViewModel: SummaryViewModel
+    
+    init(viewModel: SummaryViewModel = SummaryViewModel()) {
+        _summaryViewModel = State(initialValue: viewModel)
+    }
+    
     private var items: [SummaryItem] = [
-        .init(title: "Introdução", text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir"),
-        .init(title: "Temas Relevantes", text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir"),
-        .init(title: "Próximos Passos", text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir")
+        .init(
+            title: String(localized: .summaryPointsPrimary),
+            text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir"
+        ),
+        .init(
+            title: String(localized: .summaryPointsSecondary),
+            text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir"
+        ),
+        .init(
+            title: String(localized: .summaryPointsTertiary),
+            text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir"
+        )
     ]
     
     private func onBackButtonPress() {
         coordinator.pop()
     }
     
+    private func onCloseOverlay() {
+        coordinator.dismissOverlay()
+    }
+    
+    private func onFinishFocusPrompt() {
+        if summaryViewModel.focusPrompt.isEmpty { return }
+        print(summaryViewModel.focusPrompt)
+        // TODO: CALL FUNCTION TO EXECUTE FOUNDATION MODEL
+        coordinator.dismissOverlay()
+        summaryViewModel.clearPrompt()
+    }
+    
+    private func onOpenOverlay() {
+        withAnimation {
+            coordinator.present(
+                .focus(
+                    $summaryViewModel.focusPrompt,
+                    onCloseOverlay,
+                    onFinishFocusPrompt
+                )
+            )
+        }
+    }
+    
     var body: some View {
         VStack(spacing: Spacing.md) {
             AppNavigationBar(
-                title: "Resumo",
-                subtitle: "de Transcrição",
+                title: String(localized: .summaryTitle),
+                subtitle: String(localized: .summarySubtitle),
                 onBack: onBackButtonPress
             )
             ScrollView(.vertical) {
@@ -41,7 +80,7 @@ struct SummaryView: View {
         .ignoresSafeArea(edges: .top)
         .safeAreaInset(edge: .bottom) {
             FocusButton {
-                //
+                onOpenOverlay()
             }
             .padding(.horizontal, Padding.md)
         }
@@ -53,7 +92,7 @@ private struct OverviewSection: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(verbatim: "Sumário")
+            Text(String(localized: .summaryPointsTitle))
                 .font(.body)
                 .fontWeight(.semibold)
             
@@ -102,7 +141,7 @@ private struct TopicsSection: View {
 }
 
 #Preview {
-    let c = Coordinator()
-    SummaryView()
+    @Previewable let c = Coordinator()
+    SummaryView(viewModel: SummaryViewModel())
         .environment(c)
 }

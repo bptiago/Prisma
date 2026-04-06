@@ -17,7 +17,7 @@ struct FocusButton: View {
                     .font(.headline)
                     .foregroundStyle(.white)
                 
-                Text(verbatim: "Especifique seu foco com a transcrição para filtrarmos sua busca")
+                Text(String(localized: .summaryFocusbuttonText))
                     .font(.body.bold())
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
@@ -25,7 +25,7 @@ struct FocusButton: View {
             }
             
             Button(action: action) {
-                Text(verbatim: "Focar")
+                Text(String(localized: .summaryFocusbuttonLabel))
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, Padding.md)
                     .padding(.vertical, 12)

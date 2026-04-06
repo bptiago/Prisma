@@ -30,11 +30,7 @@ struct AppNavigationBar: View {
             .overlay {
                 VStack(alignment: .leading, spacing: Spacing.md) {
                     if let onBack {
-                        LabeledButton(
-                            label: title,
-                            imageName: "arrow.left",
-                            action: onBack
-                        )
+                        BackButton(action: onBack)
                     }
                     
                     HStack(
@@ -76,18 +72,14 @@ struct AppNavigationBar: View {
 }
 
 
-private struct LabeledButton: View {
-    var label: String
-    var imageName: String?
+private struct BackButton: View {
     var action: () -> Void
     
     var body: some View {
         Button(action: action) {
             HStack {
-                if let imageName {
-                    Image(systemName: imageName)
-                }
-                Text(verbatim: "Voltar")
+                Image(systemName: "arrow.left")
+                Text(String(localized: .navigationBackbuttonLabel))
             }
             .font(.subheadline)
             .foregroundStyle(.white)

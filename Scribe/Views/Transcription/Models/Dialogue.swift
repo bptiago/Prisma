@@ -11,7 +11,7 @@ import FoundationModels
 struct Dialogue: Identifiable, Hashable {
     let id = UUID()
     let name: String
-    let time: String
     let text: String
     let speakerId: String?
+    let timeValue: Double // time in seconds
 }

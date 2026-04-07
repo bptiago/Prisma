@@ -11,10 +11,16 @@ import SwiftUI
 @Observable
 class DialogueViewModel {
     private(set) var dialogues: [Dialogue] = []
+    private var speakerColorMap: [String: Int] = [:] // Maps speakerId to color index
+    private var nextColorIndex: Int = 0
     
     /// Groups words into sentences by speaker and sentence-ending punctuation.
     /// Returns an array of Dialogue objects for chat display.
     func loadDialogues(transcript: ScribeResponse) {
+        // Reset color map for each new transcript
+        speakerColorMap = [:]
+        nextColorIndex = 0
+        
         var result: [Dialogue] = []
         var currentWords: [ScribeWord] = []
         var currentSpeaker: String? = nil
@@ -26,8 +32,7 @@ class DialogueViewModel {
             let startTime = currentWords.first?.start ?? 0
             let speakerId = currentWords.first?.speakerId
             let name = speakerId ?? "Speaker"
-            let time = formatTime(startTime)
-            result.append(Dialogue(name: name, time: time, text: text, speakerId: speakerId))
+            result.append(Dialogue(name: name, text: text, speakerId: speakerId, timeValue: startTime))
             currentWords.removeAll()
         }
         
@@ -46,7 +51,6 @@ class DialogueViewModel {
     }
     
     func colorForSpeaker(_ speakerId: String?) -> Color {
-        guard let id = speakerId else { return .textSecondary }
         let colors: [Color] = [
             .detailPrimary,
             .detailSecondary,
@@ -54,14 +58,27 @@ class DialogueViewModel {
             .detailQuarternary,
             .detailQuinary
         ]
-        let hash = abs(id.hashValue)
-        return colors[hash % colors.count]
+        guard let id = speakerId else { return .textSecondary }
+        if let idx = speakerColorMap[id] {
+            return colors[idx]
+        } else {
+            // Assign next unused color index
+            let assignedIndex = nextColorIndex
+            speakerColorMap[id] = assignedIndex
+            nextColorIndex = (nextColorIndex + 1) % colors.count
+            return colors[assignedIndex]
+        }
     }
     
-    private func formatTime(_ seconds: Double) -> String {
-        guard seconds > 0 else { return "00:00" }
-        let mins = Int(seconds) / 60
-        let secs = Int(seconds) % 60
-        return String(format: "%02d:%02d", mins, secs)
+    static func formatTime(_ seconds: Double) -> String {
+        let totalSeconds = Int(seconds)
+        let hours = totalSeconds / 3600
+        let mins = (totalSeconds % 3600) / 60
+        let secs = totalSeconds % 60
+        if hours > 0 {
+            return String(format: "%d:%02d:%02d", hours, mins, secs)
+        } else {
+            return String(format: "%d:%02d", mins, secs)
+        }
     }
 }

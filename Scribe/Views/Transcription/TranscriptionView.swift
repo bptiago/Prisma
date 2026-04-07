@@ -52,10 +52,12 @@ struct TranscriptionView: View {
                             ForEach(dialogueViewModel.dialogues) { dialogue in
                                 ChatDialogue(
                                     personName: dialogue.name,
-                                    time: dialogue.time,
+                                    time: DialogueViewModel.formatTime(dialogue.timeValue),
                                     message: dialogue.text,
-                                    color: dialogueViewModel
-                                        .colorForSpeaker(dialogue.speakerId)
+                                    color: dialogueViewModel.colorForSpeaker(dialogue.speakerId),
+                                    action: {
+                                        audioPlayerViewModel.seekTo(time: dialogue.timeValue)
+                                    }
                                 )
                             }
                         }
@@ -73,7 +75,7 @@ struct TranscriptionView: View {
             FloatingButton {
                 coordinator.push(.summary)
             }
-                .safeAreaPadding(.trailing)
+            .safeAreaPadding(.trailing)
         }
         .background(.base)
     }

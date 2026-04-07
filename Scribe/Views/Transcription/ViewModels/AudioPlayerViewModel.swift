@@ -88,6 +88,16 @@ class AudioPlayerViewModel {
         }
     }
     
+    func seekTo(time: Double) {
+        guard let player = audioPlayer else { return }
+        player.currentTime = time
+        currentTime = time
+        if isPlaying {
+            player.play()
+        }
+        updateProgress()
+    }
+    
     deinit {
         stopTimer()
     }

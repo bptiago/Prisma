@@ -16,38 +16,43 @@ struct ChatDialogue: View {
     var action: () -> Void = {}
     
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(spacing: Spacing.sm) {
-                CircledImage(
-                    imageName: "person",
-                    size: .small,
-                    foregroundColor: .white,
-                    backgroundColor: color
-                )
-                .foregroundStyle(color)
-
-                Text(personName)
-                    .font(.caption.bold())
-                    .foregroundColor(color)
-                
-                Text(time)
-                    .font(.caption)
-                    .foregroundColor(.gray)
-                
-                Spacer()
-            }
-            
-            Text(message)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .font(.body)
-                .foregroundStyle(.primary)
-                .padding(.horizontal, Padding.lg)
-                .padding(.vertical, Padding.md)
-                .overlay {
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(color, lineWidth: 1)
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                HStack(spacing: Spacing.sm) {
+                    CircledImage(
+                        imageName: "person",
+                        size: .small,
+                        foregroundColor: .white,
+                        backgroundColor: color
+                    )
+                    .foregroundStyle(color)
+                    
+                    Text(personName)
+                        .font(.caption.bold())
+                        .foregroundColor(color)
+                    
+                    Text(time)
+                        .font(.caption)
+                        .foregroundColor(.gray)
+                    
+                    Spacer()
                 }
+                
+                Text(message)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .font(.body)
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, Padding.lg)
+                    .padding(.vertical, Padding.md)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 20)
+                            .stroke(color, lineWidth: 1)
+                    }
+            }
+            .contentShape(Rectangle()) // whole chat tappable
         }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

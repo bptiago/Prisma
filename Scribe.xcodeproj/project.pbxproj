@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		275B695D2F85843E00674C80 /* ReceiptParser in Frameworks */ = {isa = PBXBuildFile; productRef = 275B695C2F85843E00674C80 /* ReceiptParser */; };
+		275B695F2F85843E00674C80 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 275B695E2F85843E00674C80 /* RevenueCat */; };
+		275B69612F85843E00674C80 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 275B69602F85843E00674C80 /* RevenueCatUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		271F6A482F6CA33F00ED649A /* Scribe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Scribe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +29,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				275B695F2F85843E00674C80 /* RevenueCat in Frameworks */,
+				275B695D2F85843E00674C80 /* ReceiptParser in Frameworks */,
+				275B69612F85843E00674C80 /* RevenueCatUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +74,9 @@
 			);
 			name = Scribe;
 			packageProductDependencies = (
+				275B695C2F85843E00674C80 /* ReceiptParser */,
+				275B695E2F85843E00674C80 /* RevenueCat */,
+				275B69602F85843E00674C80 /* RevenueCatUI */,
 			);
 			productName = Scribe;
 			productReference = 271F6A482F6CA33F00ED649A /* Scribe.app */;
@@ -95,6 +107,9 @@
 			);
 			mainGroup = 271F6A3F2F6CA33F00ED649A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				275B695B2F85843E00674C80 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 271F6A492F6CA33F00ED649A /* Products */;
 			projectDirPath = "";
@@ -347,6 +362,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		275B695B2F85843E00674C80 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.67.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		275B695C2F85843E00674C80 /* ReceiptParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 275B695B2F85843E00674C80 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = ReceiptParser;
+		};
+		275B695E2F85843E00674C80 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 275B695B2F85843E00674C80 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+		275B69602F85843E00674C80 /* RevenueCatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 275B695B2F85843E00674C80 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCatUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 271F6A402F6CA33F00ED649A /* Project object */;
 }

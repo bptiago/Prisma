@@ -9,4 +9,5 @@ import Foundation
 
 enum FileException: Error {
     case unableToGetFileInformation
+    case unableToGetAudioDuration
 }

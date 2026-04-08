@@ -25,7 +25,7 @@ struct HomeView: View {
     
     var body: some View {
         VStack() {
-            Text("home.label.title")
+            Text(String(localized: .homeLabelTitle))
                 .font(.title2)
                 .fontWeight(.medium)
                 .foregroundStyle(.textPrimary)
@@ -35,8 +35,8 @@ struct HomeView: View {
                 Picker("picker", selection: $homeViewModel.pickerSelection) {
                     Text(String(localized: .homeControlButtonImport))
                         .tag(PickerSelection.importFile)
-                    Text(String(localized: .homeControlButtonRecord))
-                        .tag(PickerSelection.record)
+//                    Text(String(localized: .homeControlButtonRecord))
+//                        .tag(PickerSelection.record)
                 }
                 .pickerStyle(.segmented)
                 

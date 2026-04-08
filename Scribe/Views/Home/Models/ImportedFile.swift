@@ -15,6 +15,7 @@ struct ImportedFile: Identifiable, Equatable, Hashable {
     let path: String
     let ext: String
     let size: Double
+    let duration: Double // duration in seconds
 }
 
 extension ImportedFile {
@@ -24,6 +25,7 @@ extension ImportedFile {
         name: "audio.mp3",
         path: "/mock/path/audio.mp3",
         ext: "mp3",
-        size: 123456.0
+        size: 123456.0,
+        duration: 0.0
     )
 }

@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import AVFoundation
 
 enum PickerSelection: Int {
     case importFile = 0
@@ -20,106 +21,133 @@ class HomeViewModel {
     private(set) var importedFile: ImportedFile?
     private(set) var isLoading: Bool = false
     private var error: Error? // Error should be displayed as toast or something else
-    
-    // SERVICE (CHANGE LATER)
+
     private var scribeService: ScribeService?
     private var coordinator: Coordinator?
-    
+
+    private let userStorage: UserStorage
+
     init(
-        scribeService: ScribeService? = nil
+        scribeService: ScribeService? = nil,
+        userStorage: UserStorage = UserStorage()
     ) {
         self.scribeService = try? ScribeService()
+        self.userStorage = userStorage
     }
-    
+
     func generateTranscript(_ file: ImportedFile) {
         guard let service = scribeService else {
             NSLog("Error: service not set (nil value)")
             return
         }
-        
+
         isLoading = true
-        
+
         Task {
             defer { isLoading = false }
-            
+
             do {
                 let response = try await service.createTranscript(
                     fileName: file.name,
                     fileData: file.data
                 )
                 coordinator?.push(.transcription(response, file))
+                userStorage.addToUsedMinutes(file.duration)
+                userStorage.incrementUsageCount()
             } catch {
                 print(error.localizedDescription)
                 setError(with: error)
             }
         }
     }
-    
+
     func setImportedFile(with url: URL) {
-        do {
-            guard let name = getFileName(from: url),
-                  let size = try getFileSize(from: url),
-                  let data = try getFileData(from: url) else {
-                throw FileException.unableToGetFileInformation
+        Task {
+            do {
+                guard let name = getFileName(from: url),
+                      let size = try getFileSize(from: url),
+                      let data = try getFileData(from: url) else {
+                    throw FileException.unableToGetFileInformation
+                }
+                let duration = await getAudioDuration(from: url) ?? 0.0
+                self.importedFile = ImportedFile(
+                    url: url,
+                    data: data,
+                    name: name,
+                    path: url.relativePath,
+                    ext: url.pathExtension,
+                    size: size,
+                    duration: duration
+                )
+                print(duration)
+            } catch {
+                setError(with: error)
             }
-            
-            self.importedFile = ImportedFile(
-                url: url,
-                data: data,
-                name: name,
-                path: url.relativePath,
-                ext: url.pathExtension,
-                size: size
-            )
-        } catch {
-            setError(with: error)
         }
     }
-    
+
     func setImportedFile(with file: ImportedFile) {
         importedFile = file
     }
-    
+
     func setError(with error: Error) {
         NSLog("Error: \(error.localizedDescription)")
         self.error = error
     }
-    
+
     func setCoordinator(with coordinator: Coordinator) {
         self.coordinator = coordinator
     }
-    
+
     func removeImportedFile() {
         withAnimation {
             importedFile = nil
         }
     }
-    
+
     func presentFileImporter() {
         isFileImporterPresented = true
     }
-    
+
     // MARK: - Helper functions
-    
+
     private func getFileName(from url: URL) -> String? {
         return url.pathComponents.last
     }
-    
+
     private func getFileSize(from url: URL) throws -> Double? {
         let _ = url.startAccessingSecurityScopedResource()
         defer { url.stopAccessingSecurityScopedResource() }
-        
+
         let attributes = try FileManager.default.attributesOfItem(
             atPath: url.relativePath
         )
         return attributes[.size] as? Double
     }
-    
+
     private func getFileData(from url: URL) throws -> Data? {
         let _ = url.startAccessingSecurityScopedResource()
         defer { url.stopAccessingSecurityScopedResource() }
-        
+
         let data = try Data(contentsOf: url)
         return data
+    }
+
+    private func getAudioDuration(from url: URL) async -> Double? {
+        let _ = url.startAccessingSecurityScopedResource()
+        defer { url.stopAccessingSecurityScopedResource() }
+
+        let asset = AVURLAsset(url: url)
+        do {
+            let duration = try await asset.load(.duration)
+            let durationInSeconds = CMTimeGetSeconds(duration)
+            guard durationInSeconds.isFinite else {
+                throw FileException.unableToGetAudioDuration
+            }
+            return durationInSeconds / 60.0
+        } catch {
+            print("Failed to load audio duration: \(error)")
+            return nil
+        }
     }
 }

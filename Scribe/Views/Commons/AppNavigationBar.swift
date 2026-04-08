@@ -11,7 +11,9 @@ struct AppNavigationBar: View {
     var title: String
     var subtitle: String?
     var onBack: (() -> Void)?
-    
+    var onShare: (() -> URL)?
+    var onPaywall: (() -> Void)?
+
     var body: some View {
         Rectangle()
             .frame(height: 166)
@@ -37,30 +39,40 @@ struct AppNavigationBar: View {
                         alignment: subtitle == nil ? .center : .top,
                         spacing: Spacing.md
                     ) {
-                        VStack(alignment: .leading) {
+                        VStack() {
                             Text(title)
                                 .font(.title2)
                                 .fontWeight(.semibold)
                                 .foregroundStyle(.white)
-                            
+                                .frame(maxWidth: .infinity, alignment: .leading)
+
                             if let subtitle {
                                 Text(subtitle)
                                     .font(.headline)
                                     .fontWeight(.medium)
                                     .foregroundStyle(.white)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                             }
                         }
-                        
-                        Spacer()
-                        
-                        CircledImage(
-                            imageName: "square.and.arrow.up",
-                            size: .medium
-                        )
-                        CircledImage(
-                            imageName: "dollarsign.circle",
-                            size: .medium
-                        )
+
+                        if let onShare {
+                            ShareLink(item: onShare()) {
+                                CircledImage(
+                                    imageName: "square.and.arrow.up",
+                                    size: .medium
+                                )
+                            }
+                        }
+
+                        if let onPaywall {
+                            Button(action: onPaywall) {
+                                CircledImage(
+                                    imageName: "crown",
+                                    size: .medium
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
                 }
                 .frame(maxHeight: .infinity, alignment: .bottom)
@@ -89,8 +101,11 @@ private struct BackButton: View {
 
 #Preview {
     let c = Coordinator()
-    AppNavigationBar(title: "Test", onBack: {})
-    
+    AppNavigationBar(
+        title: "Test",
+        onBack: {},
+        onPaywall: {})
+
     AppNavigationBar(title: "Test")
     
     AppNavigationBar(

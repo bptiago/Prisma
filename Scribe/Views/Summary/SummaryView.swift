@@ -58,18 +58,34 @@ struct SummaryView: View {
         }
     }
     
+    private func onShare() -> URL {
+        return exportPDF {
+            VStack(spacing: Spacing.lg) {
+                VStack(spacing: Spacing.md) {
+                    ChipsSection()
+                    TopicsSection(items: items)
+                }
+            }
+            .padding(Padding.md)
+        }
+    }
+    
     var body: some View {
         VStack(spacing: Spacing.md) {
             AppNavigationBar(
                 title: String(localized: .summaryTitle),
                 subtitle: String(localized: .summarySubtitle),
-                onBack: onBackButtonPress
+                onBack: onBackButtonPress,
+                onShare: onShare
             )
+            
             ScrollView(.vertical) {
                 VStack(spacing: Spacing.lg) {
-                    OverviewSection(items: items)
+                    // OverviewSection(items: items)
                     VStack(spacing: Spacing.md) {
-                        ChipsSection()
+                        ScrollView(.horizontal) {
+                            ChipsSection()
+                        }
                         TopicsSection(items: items)
                     }
                 }
@@ -114,14 +130,12 @@ private struct ChipsSection: View {
     // Make accept a list of ChipSource i guess
     
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(alignment: .center, spacing: Spacing.sm) {
-                SummaryChip(title: "2 pessoas", imageName: "person.2")
-                SummaryChip(title: "1h30", imageName: "clock")
-                SummaryChip(title: "Sprint")
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+        HStack(alignment: .center, spacing: Spacing.sm) {
+            SummaryChip(title: "2 pessoas", imageName: "person.2")
+            SummaryChip(title: "1h30", imageName: "clock")
+            SummaryChip(title: "Sprint")
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

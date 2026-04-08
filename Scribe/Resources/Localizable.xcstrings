@@ -258,13 +258,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduction"
+            "value" : "Context"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introdução"
+            "value" : "Contexto"
           }
         }
       }
@@ -275,13 +275,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Relevant Themes"
+            "value" : "Decisions"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temas Relevantes"
+            "value" : "Decisões"
           }
         }
       }

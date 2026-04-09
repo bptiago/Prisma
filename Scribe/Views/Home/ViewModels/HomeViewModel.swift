@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 import AVFoundation
+import RevenueCat
 
 enum PickerSelection: Int {
     case importFile = 0
@@ -17,6 +18,7 @@ enum PickerSelection: Int {
 @Observable
 class HomeViewModel {
     var isFileImporterPresented: Bool = false
+    var isPaywallPresented: Bool = false
     var pickerSelection: PickerSelection = .importFile
     private(set) var importedFile: ImportedFile?
     private(set) var isLoading: Bool = false
@@ -35,15 +37,40 @@ class HomeViewModel {
         self.userStorage = userStorage
     }
 
+
+    /// Checks RevenueCat subscription status and UserStorage limits
+    @MainActor
+    func hasAccess() async -> Bool {
+        if !userStorage.hasReachedLimit {
+            return true
+        }
+
+        do {
+            let customerInfo = try await Purchases.shared.customerInfo()
+            if customerInfo.entitlements["Prisma Pro"]?.isActive == true {
+                return true
+            }
+        } catch {
+            print("RevenueCat Error: \(error.localizedDescription)")
+            setError(with: error)
+        }
+
+        /// not Pro and limit reached? Trigger paywall
+        isPaywallPresented = true
+        return false
+    }
+
+    @MainActor
     func generateTranscript(_ file: ImportedFile) {
         guard let service = scribeService else {
             NSLog("Error: service not set (nil value)")
             return
         }
 
-        isLoading = true
-
         Task {
+            guard await hasAccess() else { return }
+
+            isLoading = true
             defer { isLoading = false }
 
             do {
@@ -106,7 +133,11 @@ class HomeViewModel {
     }
 
     func presentFileImporter() {
-        isFileImporterPresented = true
+        Task {
+            if await hasAccess() {
+                isFileImporterPresented = true
+            }
+        }
     }
 
     // MARK: - Helper functions

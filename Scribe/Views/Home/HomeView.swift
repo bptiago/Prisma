@@ -7,12 +7,8 @@
 
 import SwiftUI
 internal import UniformTypeIdentifiers
-
-// (in order of pritority)
-// TODO: apple intelligence setup to resume transcript
-// TODO: make feedback toast appear when error happens
-// TODO: allow to select files outside the app and open then with the menu
-// TODO: allow multiple file selection
+import RevenueCat
+import RevenueCatUI
 
 struct HomeView: View {
     @Environment(Coordinator.self) private var coordinator
@@ -78,6 +74,13 @@ struct HomeView: View {
         )
         .onAppear {
             homeViewModel.setCoordinator(with: coordinator)
+        }
+        .sheet(isPresented: $homeViewModel.isPaywallPresented) {
+            // triggers if user has maxxed out on free tries
+            PaywallView(displayCloseButton: true)
+                .onPurchaseCompleted { customerInfo in
+                    homeViewModel.isPaywallPresented = false
+                }
         }
         .background(.base)
     }

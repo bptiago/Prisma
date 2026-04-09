@@ -73,7 +73,7 @@ struct TranscriptionView: View {
         }
         .overlay(alignment: .bottomTrailing) {
             FloatingButton {
-                coordinator.push(.summary)
+                coordinator.push(.summary(transcript))
             }
             .safeAreaPadding(.trailing)
         }

@@ -12,6 +12,57 @@
         }
       }
     },
+    "error.file.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to get file information. Please check the file and try again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível obter detalhes do arquivo. Verifique o arquivo e tente novamente."
+          }
+        }
+      }
+    },
+    "error.service.scribe.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A server error occurred. Please try again later."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocorreu um erro no servidor. Por favor, tente novamente mais tarde. "
+          }
+        }
+      }
+    },
+    "error.unknown.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknow error. Please try again later."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknow error. Please try again later."
+          }
+        }
+      }
+    },
     "home.button.submit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -115,7 +166,14 @@
       }
     },
     "max caracteres: %lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max characters: %lld"
+          }
+        }
+      }
     },
     "navigation.backbutton.label" : {
       "extractionState" : "manual",
@@ -366,6 +424,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Test"
+          }
+        }
+      }
+    },
+    "toast.error.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An error has occured, please try again later..."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocorreu um erro, por favor tente novamente mais tarde..."
+          }
+        }
+      }
+    },
+    "toast.success.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Successfully completed transcription!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transcrição concluída com sucesso!"
           }
         }
       }

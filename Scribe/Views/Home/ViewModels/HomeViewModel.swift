@@ -52,7 +52,7 @@ class HomeViewModel {
             }
         } catch {
             print("RevenueCat Error: \(error.localizedDescription)")
-            setError(with: error)
+            handleError(error)
         }
 
         /// not Pro and limit reached? Trigger paywall
@@ -82,8 +82,7 @@ class HomeViewModel {
                 userStorage.addToUsedMinutes(file.duration)
                 userStorage.incrementUsageCount()
             } catch {
-                print(error.localizedDescription)
-                setError(with: error)
+                handleError(error)
             }
         }
     }
@@ -108,18 +107,13 @@ class HomeViewModel {
                 )
                 print(duration)
             } catch {
-                setError(with: error)
+                handleError(error)
             }
         }
     }
 
     func setImportedFile(with file: ImportedFile) {
         importedFile = file
-    }
-
-    func setError(with error: Error) {
-        NSLog("Error: \(error.localizedDescription)")
-        self.error = error
     }
 
     func setCoordinator(with coordinator: Coordinator) {
@@ -130,6 +124,20 @@ class HomeViewModel {
         withAnimation {
             importedFile = nil
         }
+    }
+
+    func handleError(_ error: Error) {
+        if let fileError = error as? FileException {
+            self.presentError(with: fileError.message)
+        } else if let scribeError = error as? ScribeException {
+            self.presentError(with: scribeError.message)
+        } else {
+            self.presentError(with: String(localized: .errorUnknownMessage))
+        }
+    }
+
+    private func presentError(with message: String) {
+        coordinator?.present(toast: .error(message))
     }
 
     func presentFileImporter() {

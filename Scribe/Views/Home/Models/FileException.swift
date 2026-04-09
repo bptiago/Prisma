@@ -10,4 +10,8 @@ import Foundation
 enum FileException: Error {
     case unableToGetFileInformation
     case unableToGetAudioDuration
+
+    var message: String {
+        String(localized: .errorFileMessage)
+    }
 }

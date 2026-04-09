@@ -67,8 +67,7 @@ struct HomeView: View {
                 case .success(let url):
                     homeViewModel.setImportedFile(with: url)
                 case .failure(let error):
-                    // should show feedback message.
-                    homeViewModel.setError(with: error)
+                    homeViewModel.handleError(error)
                 }
             }
         )
@@ -76,6 +75,7 @@ struct HomeView: View {
             homeViewModel.setCoordinator(with: coordinator)
         }
         .sheet(isPresented: $homeViewModel.isPaywallPresented) {
+            // TODO: CHECK IF THIS CAN GO INTO COORDINATOR
             // triggers if user has maxxed out on free tries
             PaywallView(displayCloseButton: true)
                 .onPurchaseCompleted { customerInfo in
@@ -139,11 +139,11 @@ private struct ImportFileSection: View {
                 
                 RoundedButton(
                     label: String(localized: .homeButtonSubmit),
-                    imageName: "waveform"
+                    imageName: "waveform",
+                    isLoading: homeViewModel.isLoading
                 ) {
                     homeViewModel.generateTranscript(file)
                 }
-                .disabled(homeViewModel.isLoading)
             }
         }
     }

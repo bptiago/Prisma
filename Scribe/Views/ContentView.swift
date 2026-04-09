@@ -23,6 +23,14 @@ struct ContentView: View {
                 coordinator.build(overlay: overlay)
             }
         }
+        .overlay(alignment: .top) {
+            if let toast = coordinator.toast {
+                coordinator.buildToast(toast: toast)
+                    .padding(.horizontal, Spacing.md)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .zIndex(1)
+            }
+        }
         .environment(coordinator)
     }
 }

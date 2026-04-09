@@ -49,7 +49,7 @@ struct SummaryView: View {
     private func onOpenOverlay() {
         withAnimation {
             coordinator.present(
-                .focus(
+                overlay: .focus(
                     $summaryViewModel.focusPrompt,
                     onCloseOverlay,
                     onFinishFocusPrompt

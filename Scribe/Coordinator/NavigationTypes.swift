@@ -5,14 +5,6 @@
 //  Created by Tiago Prestes on 13/02/26.
 //
 
-
-//
-//  Page.swift
-//  Finders
-//
-//  Created by Tiago Prestes on 29/01/26.
-//
-
 import Foundation
 import SwiftUI
 
@@ -65,5 +57,17 @@ enum Overlay: Identifiable, Hashable {
     
     func hash(into hasher: inout Hasher) {
         hasher.combine(id)
+    }
+}
+
+enum Toast: Identifiable, Hashable {
+    case success(String)
+    case error(String)
+
+    var id: String {
+        switch self {
+        case .success: return "success"
+        case .error: return "error"
+        }
     }
 }

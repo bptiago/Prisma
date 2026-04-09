@@ -9,26 +9,31 @@
 import SwiftUI
 
 struct RoundedButton: View {
-    @Environment(\.isEnabled) private var isEnabled
     var label: String
     var imageName: String?
+    var isLoading: Bool = false
     var action: () -> Void
     
     var body: some View {
         Button(action: action) {
             HStack(spacing: Spacing.sm) {
-                if let imageName {
+                if isLoading {
+                    ProgressView()
+                        .controlSize(.small)
+                        .tint(.textPrimary)
+                        .frame(width: 16, height: 16)
+                } else if let imageName {
                     Image(systemName: imageName)
                         .font(.callout)
                         .frame(width: 16, height: 16)
                 }
-                
+
                 Text(label)
                     .font(.callout)
                     .lineLimit(1)
             }
             .foregroundColor(
-                isEnabled ? .buttonTextPrimary : .buttonTextSecondary
+                !isLoading ? .buttonTextPrimary : .buttonTextSecondary
             )
             
             .padding(.horizontal, Padding.md)
@@ -37,7 +42,7 @@ struct RoundedButton: View {
             .background(
                 RoundedRectangle(cornerRadius: 16)
                     .foregroundStyle(
-                        isEnabled ? Gradient.accentGradient : grayColor
+                        !isLoading ? Gradient.accentGradient : grayColor
                     )
                     .overlay {
                         RoundedRectangle(cornerRadius: 16)

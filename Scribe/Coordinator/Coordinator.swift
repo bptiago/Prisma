@@ -15,7 +15,8 @@ final class Coordinator {
     var path = NavigationPath()
     private(set) var rootPage: Page
     private(set) var overlay: Overlay?
-    
+    private(set) var toast: Toast?
+
     init() {
         self.rootPage = .home
     }
@@ -24,10 +25,22 @@ final class Coordinator {
         path.append(page)
     }
     
-    func present(_ overlay: Overlay) {
+    func present(overlay: Overlay) {
         self.overlay = overlay
     }
-    
+
+    func present(toast: Toast) {
+        Task { @MainActor in
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                self.toast = toast
+            }
+
+            try? await Task.sleep(for: .seconds(3))
+
+            dismissToast()
+        }
+    }
+
     func pop() {
         path.removeLast()
     }
@@ -43,7 +56,29 @@ final class Coordinator {
     func dismissOverlay() {
         overlay = nil
     }
-    
+
+    func dismissToast() {
+        withAnimation(.easeInOut(duration: 0.5)) {
+            self.toast = nil
+        }
+    }
+
+    @ViewBuilder
+    func buildToast(toast: Toast) -> some View {
+        switch toast {
+        case .success(let message):
+            ToastView(
+                type: toast,
+                message: message
+            )
+        case .error(let message):
+            ToastView(
+                type: toast,
+                message: message
+            )
+        }
+    }
+
     @ViewBuilder
     func build(page: Page) -> some View {
         switch page {

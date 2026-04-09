@@ -12,4 +12,8 @@ enum ScribeException: Error {
     case invalidFileName
     case missingApiKey
     case serverError
+
+    var message: String {
+        String(localized: .errorServiceScribeMessage)
+    }
 }

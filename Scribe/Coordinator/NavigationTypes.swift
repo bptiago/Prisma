@@ -12,7 +12,7 @@ enum Page: Identifiable, Hashable {
     case onboarding
     case home
     case transcription(ScribeResponse, ImportedFile)
-    case summary
+    case summary(ScribeResponse)
 
     var id: String {
         switch self {

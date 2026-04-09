@@ -10,25 +10,16 @@ import SwiftUI
 struct SummaryView: View {
     @Environment(Coordinator.self) private var coordinator
     @State private var summaryViewModel: SummaryViewModel
-    
-    init(viewModel: SummaryViewModel = SummaryViewModel()) {
+
+    let transcript: ScribeResponse
+
+    init(
+        viewModel: SummaryViewModel = SummaryViewModel(),
+        transcript: ScribeResponse
+    ) {
         _summaryViewModel = State(initialValue: viewModel)
+        self.transcript = transcript
     }
-    
-    private var items: [SummaryItem] = [
-        .init(
-            title: String(localized: .summaryPointsPrimary),
-            text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir"
-        ),
-        .init(
-            title: String(localized: .summaryPointsSecondary),
-            text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir"
-        ),
-        .init(
-            title: String(localized: .summaryPointsTertiary),
-            text: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir"
-        )
-    ]
     
     private func onBackButtonPress() {
         coordinator.pop()
@@ -40,10 +31,8 @@ struct SummaryView: View {
     
     private func onFinishFocusPrompt() {
         if summaryViewModel.focusPrompt.isEmpty { return }
-        print(summaryViewModel.focusPrompt)
-        // TODO: CALL FUNCTION TO EXECUTE FOUNDATION MODEL
+        summaryViewModel.generateSummary(text: transcript.text)
         coordinator.dismissOverlay()
-        summaryViewModel.clearPrompt()
     }
     
     private func onOpenOverlay() {
@@ -63,7 +52,7 @@ struct SummaryView: View {
             VStack(spacing: Spacing.lg) {
                 VStack(spacing: Spacing.md) {
                     ChipsSection()
-                    TopicsSection(items: items)
+                    TopicsSection(items: summaryViewModel.summaryItems)
                 }
             }
             .padding(Padding.md)
@@ -86,7 +75,7 @@ struct SummaryView: View {
                         ScrollView(.horizontal) {
                             ChipsSection()
                         }
-                        TopicsSection(items: items)
+                        TopicsSection(items: summaryViewModel.summaryItems)
                     }
                 }
                 .padding(.horizontal, Padding.md)
@@ -156,6 +145,9 @@ private struct TopicsSection: View {
 
 #Preview {
     @Previewable let c = Coordinator()
-    SummaryView(viewModel: SummaryViewModel())
+    SummaryView(
+        viewModel: SummaryViewModel(),
+        transcript: ScribeResponse.mock
+    )
         .environment(c)
 }

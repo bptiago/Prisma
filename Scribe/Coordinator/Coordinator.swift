@@ -92,8 +92,8 @@ final class Coordinator {
                 file: file
             )
             .navigationBarBackButtonHidden()
-        case .summary:
-            SummaryView()
+        case .summary(let transcript):
+            SummaryView(transcript: transcript)
                 .navigationBarBackButtonHidden()
         }
     }

@@ -5,6 +5,10 @@ final class UserStorage {
     private let usageCountKey = "UsageCount"
     private let defaults: UserDefaults
 
+    var hasReachedLimit: Bool {
+        getUsageCount() >= 3 || getUsedMinutes() >= 60.0
+    }
+
     init(userDefaults: UserDefaults = .standard) {
         self.defaults = userDefaults
         initializeUsageDefaults()

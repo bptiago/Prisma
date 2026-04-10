@@ -14,14 +14,17 @@ struct TranscriptionView: View {
     
     @State private var audioPlayerViewModel = AudioPlayerViewModel()
     @State private var dialogueViewModel = DialogueViewModel()
-    
+    @State private var summaryViewModel = SummaryViewModel()
+
     let transcript: ScribeResponse
     let file: ImportedFile
-    
+//    let transcript: TranscriptModel
+
     init(
         transcript: ScribeResponse,
         file: ImportedFile,
         audioPlayerViewModel: AudioPlayerViewModel = AudioPlayerViewModel(),
+        summaryViewModel: SummaryViewModel = SummaryViewModel(),
         dialogueViewModel: DialogueViewModel = DialogueViewModel()
     ) {
         self.transcript = transcript
@@ -71,9 +74,16 @@ struct TranscriptionView: View {
             audioPlayerViewModel.loadAudio(data: file.data)
             dialogueViewModel.loadDialogues(transcript: transcript)
         }
+        .task {
+            if summaryViewModel.summaryItems.isEmpty {
+                summaryViewModel.loadSummaries(text: transcript.text)
+            }
+        }
         .overlay(alignment: .bottomTrailing) {
             FloatingButton {
-                coordinator.push(.summary(transcript))
+                coordinator.push(
+                    .summary(summaryViewModel)
+                )
             }
             .safeAreaPadding(.trailing)
         }
@@ -85,10 +95,14 @@ struct TranscriptionView: View {
     @Previewable @State var c = Coordinator()
     let vmAudio = AudioPlayerViewModel()
     let vmDialogue = DialogueViewModel()
-    
+    let vmSummary = SummaryViewModel()
+
     TranscriptionView(
         transcript: ScribeResponse.mock,
-        file: ImportedFile.mock
+        file: ImportedFile.mock,
+        audioPlayerViewModel: vmAudio,
+        summaryViewModel: vmSummary,
+        dialogueViewModel: vmDialogue,
     )
     .environment(c)
 }

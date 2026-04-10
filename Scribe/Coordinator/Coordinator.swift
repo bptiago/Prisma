@@ -36,7 +36,6 @@ final class Coordinator {
             }
 
             try? await Task.sleep(for: .seconds(3))
-
             dismissToast()
         }
     }
@@ -92,8 +91,9 @@ final class Coordinator {
                 file: file
             )
             .navigationBarBackButtonHidden()
-        case .summary(let transcript):
-            SummaryView(transcript: transcript)
+        case .summary(let viewModel):
+            SummaryView()
+                .environment(viewModel)
                 .navigationBarBackButtonHidden()
         }
     }

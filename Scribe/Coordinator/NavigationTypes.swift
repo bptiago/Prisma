@@ -12,7 +12,7 @@ enum Page: Identifiable, Hashable {
     case onboarding
     case home
     case transcription(ScribeResponse, ImportedFile)
-    case summary(ScribeResponse)
+    case summary(SummaryViewModel)
 
     var id: String {
         switch self {
@@ -21,6 +21,14 @@ enum Page: Identifiable, Hashable {
         case .transcription: return "transcription"
         case .summary: return "summary"
         }
+    }
+
+    static func == (lhs: Page, rhs: Page) -> Bool {
+        return lhs.id == rhs.id
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
     }
 }
 

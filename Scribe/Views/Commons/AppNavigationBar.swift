@@ -100,7 +100,6 @@ private struct BackButton: View {
 }
 
 #Preview {
-    let c = Coordinator()
     AppNavigationBar(
         title: "Test",
         onBack: {},

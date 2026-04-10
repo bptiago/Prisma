@@ -8,7 +8,15 @@
 import Foundation
 
 enum GenerativeException: Error {
-    case sessionIsNotAvailable
     case modelIsNotAvailable
     case emptyResponse
+
+    var message: String {
+        switch self {
+        case .modelIsNotAvailable:
+            String(localized: .errorFoundationNotAvailable)
+        case .emptyResponse:
+            String(localized: .errorFoundationEmptyResponse)
+        }
+    }
 }

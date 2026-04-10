@@ -9,18 +9,8 @@ import SwiftUI
 
 struct SummaryView: View {
     @Environment(Coordinator.self) private var coordinator
-    @State private var summaryViewModel: SummaryViewModel
+    @Environment(SummaryViewModel.self) private var summaryViewModel
 
-    let transcript: ScribeResponse
-
-    init(
-        viewModel: SummaryViewModel = SummaryViewModel(),
-        transcript: ScribeResponse
-    ) {
-        _summaryViewModel = State(initialValue: viewModel)
-        self.transcript = transcript
-    }
-    
     private func onBackButtonPress() {
         coordinator.pop()
     }
@@ -30,16 +20,15 @@ struct SummaryView: View {
     }
     
     private func onFinishFocusPrompt() {
-        if summaryViewModel.focusPrompt.isEmpty { return }
-        summaryViewModel.generateSummary(text: transcript.text)
-        coordinator.dismissOverlay()
+        summaryViewModel.loadFocusedSummary()
     }
     
     private func onOpenOverlay() {
+        @Bindable var viewModel = summaryViewModel
         withAnimation {
             coordinator.present(
                 overlay: .focus(
-                    $summaryViewModel.focusPrompt,
+                    $viewModel.focusPrompt,
                     onCloseOverlay,
                     onFinishFocusPrompt
                 )
@@ -69,25 +58,37 @@ struct SummaryView: View {
             )
             
             ScrollView(.vertical) {
-                VStack(spacing: Spacing.lg) {
-                    // OverviewSection(items: items)
-                    VStack(spacing: Spacing.md) {
-                        ScrollView(.horizontal) {
-                            ChipsSection()
+                if summaryViewModel.summaryItems.isEmpty {
+                    Text(String(localized: .summaryEmptyLabel))
+                        .frame(maxHeight: .infinity, alignment: .center)
+                } else {
+                    VStack(spacing: Spacing.lg) {
+                        // OverviewSection(items: items)
+                        VStack(spacing: Spacing.md) {
+                            if summaryViewModel.isLoading {
+                                ProgressView()
+                                    .tint(.textPrimary)
+                            } else {
+                                ScrollView(.horizontal) {
+                                    ChipsSection()
+                                }
+                                TopicsSection(items: summaryViewModel.summaryItems)
+                            }
                         }
-                        TopicsSection(items: summaryViewModel.summaryItems)
                     }
+                    .padding(.horizontal, Padding.md)
                 }
-                .padding(.horizontal, Padding.md)
             }
         }
         .background(.base)
         .ignoresSafeArea(edges: .top)
         .safeAreaInset(edge: .bottom) {
-            FocusButton {
-                onOpenOverlay()
+            if !summaryViewModel.isLoading {
+                FocusButton {
+                    onOpenOverlay()
+                }
+                .padding(.horizontal, Padding.md)
             }
-            .padding(.horizontal, Padding.md)
         }
     }
 }
@@ -145,9 +146,9 @@ private struct TopicsSection: View {
 
 #Preview {
     @Previewable let c = Coordinator()
-    SummaryView(
-        viewModel: SummaryViewModel(),
-        transcript: ScribeResponse.mock
-    )
-        .environment(c)
+    @Previewable let vm = SummaryViewModel()
+
+    SummaryView()
+    .environment(vm)
+    .environment(c)
 }

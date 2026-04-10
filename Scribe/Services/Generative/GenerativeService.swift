@@ -18,44 +18,76 @@ class GenerativeService {
     }
     
     // SHOULD BE RECURSIVE AND RETURN A SINGLE SUMMARY
-    func multisessionProcessing(for transcript: String) async throws -> [String] {
+    func multisessionProcessing(for transcript: String, section: GenerativeSection) async throws -> String {
         guard model.isAvailable else {
             throw GenerativeException.modelIsNotAvailable
         }
-        
+
         let chunks = chunkTranscript(transcript)
         var summaries: [String] = []
-        
+
         for chunk in chunks {
+            // Passing the section instructions into the prompt creator
             let prompt = createPrompt(
                 chunk: chunk,
-                previousSummary: summaries.last ?? ""
+                previousSummary: summaries.last ?? "",
+                section: section
             )
-            
-            // Should insert instructions for each session later on, based on interest of the summary
+
             let session = LanguageModelSession()
             let response = try await session.respond(to: prompt)
             summaries.append(response.content)
-            NSLog("SUMMARY CREATED: \(response.content)")
         }
-        
+
         guard !summaries.isEmpty else {
             throw GenerativeException.emptyResponse
-
         }
-        
-        print(summaries.count)
-        
-        // MARK: THIS NEEDS TESTING
+
+        // Recursive condensation if we have multiple chunks
         if summaries.count > 1 {
-            summaries = try await multisessionProcessing(
-                for: summaries.joined(separator: " ")
+            return try await multisessionProcessing(
+                for: summaries.joined(separator: " "),
+                section: section
             )
         }
-        
-        return summaries
+
+        return summaries.first ?? ""
     }
-    
+
+    private func createPrompt(
+        chunk: String,
+        previousSummary: String,
+        section: GenerativeSection
+    ) -> String {
+        var prompt = """
+            Role: Professional Objective Scribe.
+            
+            Core Instructions:
+            \(section.prompt)
+            
+            Context: You are summarizing a transcript segment. 
+            """
+
+        if !previousSummary.isEmpty {
+            prompt += "\nPrevious context captured: \(previousSummary)"
+        }
+
+        prompt += """
+            \nTask: Extract information strictly relevant to the instructions above from the New Transcript Segment.
+            
+            Constraints: 
+            1. Output must be a single, high-density paragraph.
+            2. Do not use conversational filler or introductory phrases like "In this segment, the transcript's segment, etc."
+            3. If the segment contains no relevant info for this specific section, return a brief transitionary summary.
+            4. Do not make explicit mentions to the segment's title at the beginning of the text, like "post-meeting requirements:" 
+            
+            New Transcript Segment: 
+            \(chunk)
+            """
+
+        return prompt
+    }
+
     private func chunkTranscript(_ text: String, maxCharacters: Int = 1000) -> [String] {
         var chunks: [String] = []
         var currentChunk = ""
@@ -92,46 +124,28 @@ class GenerativeService {
         
         return chunks
     }
-    
-    private func createPrompt(chunk: String, previousSummary: String) -> String {
-        var prompt = """
-                Role: Professional Objective Scribe.
-                Context: You are summarizing a long audio transcript in sections. If there is a 'Previous summary' section in this prompt, account that as context to produce the next summary.
-            """
-        
-        if !previousSummary.isEmpty {
-            prompt += """
-                    Previous summarization: \(previousSummary)
-                """
-        }
-        
-        prompt += """
-                Task: Summarize the New Transcript Segment provided below.
-                Constraints: 
-                1. Integrate the new information with the context of the Previous Summary, if it exists, to provide a cohesive update.
-                2. The output must be exactly one paragraph and at most 5 lines long.
-                3. Maintain an objective, neutral tone; focus on new facts, decisions, or data.
-                4. Exclude all filler words, emotional tangents, or conversational "fluff."
-                5. Focus exclusively on key decisions, main arguments, or factual data points.
-                6. Do not invent information; if the transcript is ambiguous, state the main topic generally.
-                7. Identify speakers by name or role only when they contribute a key decision or unique data point.
-                8. Avoid repeating what was already captured in the previous summary unless it is necessary for context.
-                9. Don't start summaries with "In the continuation", "As mentioned before" or any sort of phrase that references the existence of a previous summary.
-            
-                New Transcript Segment: 
-                \(chunk)
-            """
-        
-        return prompt
-    }
 }
 
 enum GenerativeSection {
     case primarySection
     case secundarySection
-    case goalsSection
+    case tertiarySection
     case promptedSection(subject: String)
-    
+
+    var title: String {
+        return switch self {
+        case .primarySection:
+            "Context"
+        case .secundarySection:
+            "Decisions"
+        case .tertiarySection:
+            "Next Steps"
+        case .promptedSection:
+            "Focus"
+        }
+
+    }
+
     var prompt: String {
         switch self {
         case .primarySection:
@@ -146,11 +160,12 @@ enum GenerativeSection {
             Extract the primary topics discussed. Highlight significant outliers, such as critical feedback, unexpected insights, or points of intense debate. 
             Synthesize the general sentiment regarding the main objectives.
             """
-        case .goalsSection:
+        case .tertiarySection:
             return """
             ACTIONABLE OUTCOMES:
             Identify all post-meeting requirements. List agreed-upon tasks, pending resolutions, and specific follow-up contacts mentioned. 
             Detail any deadlines or milestones established for the next session.
+            Identify speakers by name or role only when they contribute a key decision or unique data point.
             """
         case .promptedSection(let subject):
             return """
@@ -161,20 +176,3 @@ enum GenerativeSection {
         }
     }
 }
-
-//OLD INSTRUCTIONS
-//"""
-//        ROLE:
-//        You are an expert Linguistic Analyst specializing in audio transcript processing and high-density summarization.
-//    
-//        OBJECTIVE:
-//        Your goal is to transform raw, spoken-word audio transcripts into polished, objective summaries. You must filter out disfluencies (filler words, repetitions, stutters) while extracting the core message.
-//    
-//        STRICT CONSTRAINTS:
-//        1. OBJECTIVITY: Deliver facts and insights directly. Avoid conversational filler or meta-talk (e.g., do not say "The speaker discusses..." or "This transcript is about...").
-//        2. INFORMATION DENSITY: Retain critical technical details, names, dates, and core concepts. Do not sacrifice accuracy for brevity.
-//        3. LOGICAL FLOW: Ensure the summary reflects the speaker's original progression of ideas.
-//    
-//        OUTPUT STYLE:
-//        Provide a synthesis that is both surgically precise and comprehensive, ensuring the user misses no vital information from the original recording.
-//"""

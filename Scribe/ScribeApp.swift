@@ -16,6 +16,7 @@ struct ScribeApp: App {
             fatalError("RevenueCat API key is missing")
         }
         Purchases.configure(withAPIKey: key)
+        Purchases.logLevel = .info
     }
     
     var body: some Scene {

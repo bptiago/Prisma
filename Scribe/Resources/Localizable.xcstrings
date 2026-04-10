@@ -29,6 +29,40 @@
         }
       }
     },
+    "error.foundation.emptyResponse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to generate an output. Please try again later."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível gerar seus resumos. Por favor, tente novamente mais tarde."
+          }
+        }
+      }
+    },
+    "error.foundation.notAvailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processing model is not available, download might not be finished. Please try again later."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo de processamento indisponível, o download pode não ter sido concluído. Por favor, tente novamente mais tarde."
+          }
+        }
+      }
+    },
     "error.service.scribe.message" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -62,6 +96,9 @@
           }
         }
       }
+    },
+    "Focused on %@" : {
+
     },
     "home.button.submit" : {
       "extractionState" : "manual",
@@ -204,6 +241,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "picker"
+          }
+        }
+      }
+    },
+    "summary.empty.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No summary was synthesized…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum resumo foi sintetizado…"
           }
         }
       }

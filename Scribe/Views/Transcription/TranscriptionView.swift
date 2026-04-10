@@ -15,20 +15,15 @@ struct TranscriptionView: View {
     @State private var audioPlayerViewModel = AudioPlayerViewModel()
     @State private var dialogueViewModel = DialogueViewModel()
     @State private var summaryViewModel = SummaryViewModel()
-
-    let transcript: ScribeResponse
-    let file: ImportedFile
-//    let transcript: TranscriptModel
+    let transcript: TranscriptModel
 
     init(
-        transcript: ScribeResponse,
-        file: ImportedFile,
+        transcript: TranscriptModel,
         audioPlayerViewModel: AudioPlayerViewModel = AudioPlayerViewModel(),
         summaryViewModel: SummaryViewModel = SummaryViewModel(),
         dialogueViewModel: DialogueViewModel = DialogueViewModel()
     ) {
         self.transcript = transcript
-        self.file = file
         _audioPlayerViewModel = State(wrappedValue: audioPlayerViewModel)
         _dialogueViewModel = State(wrappedValue: dialogueViewModel)
     }
@@ -50,6 +45,7 @@ struct TranscriptionView: View {
                     Text(String(localized: .transcriptionEmptyLabel))
                         .frame(maxHeight: .infinity, alignment: .center)
                 } else {
+                    // TODO: COMPONENTIZAR ISSO PARA TIRAR FICAR LEGÍVEL
                     ScrollView {
                         LazyVStack(spacing: Spacing.lg) {
                             ForEach(dialogueViewModel.dialogues) { dialogue in
@@ -58,9 +54,7 @@ struct TranscriptionView: View {
                                     time: DialogueViewModel.formatTime(dialogue.timeValue),
                                     message: dialogue.text,
                                     color: dialogueViewModel.colorForSpeaker(dialogue.speakerId),
-                                    action: {
-                                        audioPlayerViewModel.seekTo(time: dialogue.timeValue)
-                                    }
+                                    action: { audioPlayerViewModel.seekTo(time: dialogue.timeValue) }
                                 )
                             }
                         }
@@ -71,12 +65,12 @@ struct TranscriptionView: View {
         }
         .ignoresSafeArea(edges: .top)
         .onAppear {
-            audioPlayerViewModel.loadAudio(data: file.data)
-            dialogueViewModel.loadDialogues(transcript: transcript)
+            audioPlayerViewModel.loadAudio(data: transcript.file.data)
+            dialogueViewModel.loadDialogues(transcript: transcript.data)
         }
         .task {
             if summaryViewModel.summaryItems.isEmpty {
-                summaryViewModel.loadSummaries(text: transcript.text)
+                summaryViewModel.loadSummaries(from: transcript)
             }
         }
         .overlay(alignment: .bottomTrailing) {
@@ -96,10 +90,10 @@ struct TranscriptionView: View {
     let vmAudio = AudioPlayerViewModel()
     let vmDialogue = DialogueViewModel()
     let vmSummary = SummaryViewModel()
+    let t = TranscriptModel(data: ScribeResponse.mock, file: ImportedFile.mock)
 
     TranscriptionView(
-        transcript: ScribeResponse.mock,
-        file: ImportedFile.mock,
+        transcript: t,
         audioPlayerViewModel: vmAudio,
         summaryViewModel: vmSummary,
         dialogueViewModel: vmDialogue,

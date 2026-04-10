@@ -13,24 +13,31 @@ class SummaryViewModel {
     
     var focusPrompt: String = ""
     private(set) var coordinator: Coordinator?
-    private(set) var transcriptText: String?
     private(set) var isLoading = false
     private(set) var summaryItems: [SummaryItem] = []
+    private(set) var chips: [ChipType] = []
+
+    private(set) var transcriptModel: TranscriptModel?
 
     init(generativeService: GenerativeService = GenerativeService()) {
         self.generativeService = generativeService
     }
 
-    func loadSummaries(text: String) {
-        setTranscriptText(with: text)
+    func loadSummaries(from transcript: TranscriptModel) {
+        setTranscriptModel(with: transcript)
 
         Task {
             isLoading = true
             defer { isLoading = false }
 
             do {
-                let summaryItems = try await generateSummaries(text: text)
+                let summaryItems = try await generateSummaries(
+                    text: transcript.data.text
+                )
                 self.summaryItems = summaryItems
+
+                let chips = try await generateChips(transcript: transcript)
+                self.chips = chips
             } catch {
                 handleError(error)
             }
@@ -39,7 +46,7 @@ class SummaryViewModel {
 
     func loadFocusedSummary() {
         guard !focusPrompt.isEmpty else { return }
-        guard let transcriptText else { return }
+        guard let transcriptText = transcriptModel?.data.text else { return }
 
         defer { clearPrompt() }
 
@@ -71,8 +78,8 @@ class SummaryViewModel {
         self.coordinator = coordinator
     }
 
-    func setTranscriptText(with text: String) {
-        self.transcriptText = text
+    func setTranscriptModel(with transcript: TranscriptModel) {
+        self.transcriptModel = transcript
     }
 
     private func generateSummaries(text: String) async throws -> [SummaryItem] {
@@ -107,6 +114,31 @@ class SummaryViewModel {
             section: .promptedSection(subject: subject)
         )
         return focusedSummary
+    }
+
+    private func generateChips(transcript: TranscriptModel) async throws -> [ChipType] {
+        let durationChip = ChipType.duration(transcript.file.duration)
+
+        let uniqueSpeakers = Set(transcript.data.words.compactMap { $0.speakerId})
+        let speakersChip = ChipType.people(uniqueSpeakers.count)
+
+        let keyword = try await generateChipKeyword(text: transcript.data.text)
+        let keywordChip = ChipType.keyword(keyword)
+
+        let chips: [ChipType] = [
+            speakersChip,
+            durationChip,
+            keywordChip
+        ]
+        return chips
+    }
+
+    private func generateChipKeyword(text: String) async throws -> String {
+        let keyword = try await generativeService.multisessionProcessing(
+            for: text,
+            section: .keyword
+        )
+        return keyword
     }
 
     private func handleError(_ error: Error) {

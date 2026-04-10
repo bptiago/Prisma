@@ -10,8 +10,15 @@ import Foundation
 enum FileException: Error {
     case unableToGetFileInformation
     case unableToGetAudioDuration
+    case fileDurationIsTooShort
 
     var message: String {
-        String(localized: .errorFileMessage)
+        return switch self {
+        case .fileDurationIsTooShort:
+            String(localized: .errorFileTooShortMessage)
+        default:
+            String(localized: .errorFileMessage)
+        }
+
     }
 }

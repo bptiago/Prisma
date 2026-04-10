@@ -11,7 +11,7 @@ import SwiftUI
 enum Page: Identifiable, Hashable {
     case onboarding
     case home
-    case transcription(ScribeResponse, ImportedFile)
+    case transcription(TranscriptModel)
     case summary(SummaryViewModel)
 
     var id: String {

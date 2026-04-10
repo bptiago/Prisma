@@ -37,7 +37,6 @@ class HomeViewModel {
         self.userStorage = userStorage
     }
 
-
     /// Checks RevenueCat subscription status and UserStorage limits
     @MainActor
     func hasAccess() async -> Bool {
@@ -78,7 +77,9 @@ class HomeViewModel {
                     fileName: file.name,
                     fileData: file.data
                 )
-                coordinator?.push(.transcription(response, file))
+                coordinator?.push(
+                    .transcription(.init(data: response, file: file))
+                )
                 userStorage.addToUsedMinutes(file.duration)
                 userStorage.incrementUsageCount()
             } catch {
@@ -95,7 +96,12 @@ class HomeViewModel {
                       let data = try getFileData(from: url) else {
                     throw FileException.unableToGetFileInformation
                 }
+
                 let duration = await getAudioDuration(from: url) ?? 0.0
+                if duration < 10 {
+                    throw FileException.fileDurationIsTooShort
+                }
+
                 self.importedFile = ImportedFile(
                     url: url,
                     data: data,

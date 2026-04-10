@@ -131,6 +131,7 @@ enum GenerativeSection {
     case secundarySection
     case tertiarySection
     case promptedSection(subject: String)
+    case keyword
 
     var title: String {
         return switch self {
@@ -142,6 +143,8 @@ enum GenerativeSection {
             "Next Steps"
         case .promptedSection:
             "Focus"
+        case .keyword:
+            "Keyword"
         }
 
     }
@@ -172,6 +175,13 @@ enum GenerativeSection {
             TARGETED INQUIRY:
             Provide a focused, high-density paragraph specifically regarding: "\(subject)". 
             Extract all relevant details, technical mentions, and conclusions from the transcript related strictly to this subject.
+            """
+        case .keyword:
+            return """
+            CORE CLASSIFICATION:
+            Provide a concise, high-level label (maximum 3 words) that identifies the specific nature or genre of this transcript. 
+            Examples: "User Interview", "Sprint Review", "Technical Deep-Dive", "Sales Discovery", "Design Critique".
+            Return ONLY the label without punctuation or introductory text.
             """
         }
     }

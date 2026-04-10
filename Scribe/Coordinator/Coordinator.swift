@@ -85,11 +85,8 @@ final class Coordinator {
             EmptyView()
         case .home:
             HomeView()
-        case .transcription(let transcript, let file):
-            TranscriptionView(
-                transcript: transcript,
-                file: file
-            )
+        case .transcription(let model):
+            TranscriptionView(transcript: model)
             .navigationBarBackButtonHidden()
         case .summary(let viewModel):
             SummaryView()

@@ -9,8 +9,8 @@ import Foundation
 
 @Observable
 class SummaryViewModel {
-    private let generativeService: GenerativeService
-    
+    private let generativeService: GenerativeServicing
+
     var focusPrompt: String = ""
     private(set) var coordinator: Coordinator?
     private(set) var isLoading = false
@@ -19,7 +19,7 @@ class SummaryViewModel {
 
     private(set) var transcriptModel: TranscriptModel?
 
-    init(generativeService: GenerativeService = GenerativeService()) {
+    init(generativeService: GenerativeServicing = OpenAIService()) {
         self.generativeService = generativeService
     }
 
@@ -142,11 +142,7 @@ class SummaryViewModel {
     }
 
     private func handleError(_ error: Error) {
-        if let fileError = error as? FileException {
-            presentError(with: fileError.message)
-        } else if let scribeError = error as? ScribeException {
-            presentError(with: scribeError.message)
-        } else if let foundationError = error as? GenerativeException {
+        if let foundationError = error as? GenerativeException {
             presentError(with: foundationError.message)
         } else {
             self.presentError(with: String(localized: .errorUnknownMessage))

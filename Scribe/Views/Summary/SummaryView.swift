@@ -56,23 +56,20 @@ struct SummaryView: View {
                 onBack: onBackButtonPress,
                 onShare: onShare
             )
-            
-            ScrollView(.vertical) {
-                if summaryViewModel.summaryItems.isEmpty && !summaryViewModel.isLoading {
-                    Text(String(localized: .summaryEmptyLabel))
-                        .frame(maxHeight: .infinity, alignment: .center)
-                } else {
-                    VStack(spacing: Spacing.lg) {
-                        // OverviewSection(items: items)
-                        VStack(spacing: Spacing.md) {
-                            if summaryViewModel.isLoading {
-                                ProgressView()
-                                    .frame(
-                                        maxHeight: .infinity,
-                                        alignment: .center
-                                    )
-                                    .tint(.textPrimary)
-                            } else {
+
+            if summaryViewModel.summaryItems.isEmpty && !summaryViewModel.isLoading {
+                Text(String(localized: .summaryEmptyLabel))
+                    .frame(maxHeight: .infinity, alignment: .center)
+            } else {
+                VStack(spacing: Spacing.lg) {
+                    // OverviewSection(items: items)
+                    VStack(spacing: Spacing.md) {
+                        if summaryViewModel.isLoading {
+                            ProgressView()
+                                .frame(maxHeight: .infinity, alignment: .center)
+                                .tint(.textPrimary)
+                        } else {
+                            ScrollView(.vertical) {
                                 ScrollView(.horizontal) {
                                     ChipsSection()
                                 }
@@ -80,8 +77,8 @@ struct SummaryView: View {
                             }
                         }
                     }
-                    .padding(.horizontal, Padding.md)
                 }
+                .padding(.horizontal, Padding.md)
             }
         }
         .background(.base)

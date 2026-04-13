@@ -16,7 +16,7 @@ struct HomeView: View {
 
     // PROVISORY
     @State var isLoading = false
-    let generativeService = GenerativeService()
+    let generativeService = OpenAIService()
 
     init(viewModel: HomeViewModel = HomeViewModel()) {
         _homeViewModel = State(initialValue: viewModel)
@@ -95,32 +95,34 @@ struct HomeView: View {
 
         Task {
             do {
-                async let contextProcess = generativeService.multisessionProcessing(
+                print("cliclou")
+                let response = try await generativeService.multisessionProcessing(
                     for: text,
                     section: .primarySection
                 )
-                async let decisionsProcess = generativeService.multisessionProcessing(
-                    for: text,
-                    section: .secundarySection
-                )
-                async let nextStepsProcess = generativeService.multisessionProcessing(
-                    for: text,
-                    section: .tertiarySection
-                )
+                print(response)
+//                async let decisionsProcess = generativeService.multisessionProcessing(
+//                    for: text,
+//                    section: .secundarySection
+//                )
+//                async let nextStepsProcess = generativeService.multisessionProcessing(
+//                    for: text,
+//                    section: .tertiarySection
+//                )
 
-                let context = try await contextProcess
-                let desicions = try await decisionsProcess
-                let nextSteps = try await nextStepsProcess
+//                let context = try await contextProcess
+//                let desicions = try await decisionsProcess
+//                let nextSteps = try await nextStepsProcess
 
-                let summaryItems: [SummaryItem] = [
-                    .init(title: String(localized: .summaryPointsPrimary), text: context.description),
-                    .init(title: String(localized: .summaryPointsSecondary), text: desicions.description),
-                    .init(title: String(localized: .summaryPointsTertiary), text: nextSteps.description),
-                ]
+//                let summaryItems: [SummaryItem] = [
+//                    .init(title: String(localized: .summaryPointsPrimary), text: context.description),
+//                    .init(title: String(localized: .summaryPointsSecondary), text: desicions.description),
+//                    .init(title: String(localized: .summaryPointsTertiary), text: nextSteps.description),
+//                ]
 
-                for l in summaryItems {
-                    print(l)
-                }
+//                for l in summaryItems {
+//                    print(l)
+//                }
             } catch {
                 print(error.localizedDescription)
             }

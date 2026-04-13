@@ -69,7 +69,7 @@ struct TranscriptionView: View {
             dialogueViewModel.loadDialogues(transcript: transcript.data)
         }
         .task {
-            if summaryViewModel.summaryItems.isEmpty {
+            if summaryViewModel.summaryItems.isEmpty && !summaryViewModel.isLoading {
                 summaryViewModel.loadSummaries(from: transcript)
             }
         }

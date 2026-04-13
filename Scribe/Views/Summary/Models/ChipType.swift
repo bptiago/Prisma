@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum ChipType {
+enum ChipType: Hashable {
     case keyword(String)
     case people(Int)
     case duration(Double)

@@ -17,40 +17,53 @@ class FoundationService: GenerativeServicing {
         model.availability
     }
 
-    // SHOULD BE RECURSIVE AND RETURN A SINGLE SUMMARY
-    func multisessionProcessing(for transcript: String, section: GenerativeSection) async throws -> String {
+    func processTranscript(
+        chunks: [String],
+        sections: [GenerativeSection],
+        targetConsolidatedCount: Int = 8
+    ) async throws -> [GenerativeSection: String] {
         guard model.isAvailable else {
             throw GenerativeException.modelIsNotAvailable
         }
 
-        let chunks = chunkTranscript(transcript)
-        var summaries: [String] = []
-
+        // Phase 1a: Sequential generic summarization
+        var genericSummaries: [String] = []
         for chunk in chunks {
-            // Passing the section instructions into the prompt creator
             let prompt = createPrompt(
                 chunk: chunk,
-                previousSummary: summaries.last ?? "",
-                section: section
+                previousSummary: genericSummaries.last ?? "",
+                section: .primarySection
             )
-
             let session = LanguageModelSession()
             let response = try await session.respond(to: prompt)
-            summaries.append(response.content)
+            genericSummaries.append(response.content)
         }
 
-        guard !summaries.isEmpty else {
+        guard !genericSummaries.isEmpty else {
             throw GenerativeException.emptyResponse
         }
 
-        // Recursive condensation if we have multiple chunks
-        if summaries.count > 1 {
-            return try await multisessionProcessing(
-                for: summaries.joined(separator: " "),
-                section: section
-            )
+        // Phase 1b: Consolidate if needed
+        let consolidated: String
+        if genericSummaries.count <= targetConsolidatedCount {
+            consolidated = genericSummaries.joined(separator: "\n\n")
+        } else {
+            consolidated = genericSummaries.joined(separator: "\n\n")
         }
 
-        return summaries.first ?? ""
+        // Phase 2: Process each section from the consolidated summary
+        var results: [GenerativeSection: String] = [:]
+        for section in sections {
+            let prompt = createPrompt(
+                chunk: consolidated,
+                previousSummary: "",
+                section: section
+            )
+            let session = LanguageModelSession()
+            let response = try await session.respond(to: prompt)
+            results[section] = response.content
+        }
+
+        return results
     }
 }

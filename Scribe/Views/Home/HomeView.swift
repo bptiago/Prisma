@@ -96,33 +96,12 @@ struct HomeView: View {
         Task {
             do {
                 print("cliclou")
-                let response = try await generativeService.multisessionProcessing(
-                    for: text,
-                    section: .primarySection
+                let chunks = generativeService.chunkTranscript(text)
+                let results = try await generativeService.processTranscript(
+                    chunks: chunks,
+                    sections: [.primarySection]
                 )
-                print(response)
-//                async let decisionsProcess = generativeService.multisessionProcessing(
-//                    for: text,
-//                    section: .secundarySection
-//                )
-//                async let nextStepsProcess = generativeService.multisessionProcessing(
-//                    for: text,
-//                    section: .tertiarySection
-//                )
-
-//                let context = try await contextProcess
-//                let desicions = try await decisionsProcess
-//                let nextSteps = try await nextStepsProcess
-
-//                let summaryItems: [SummaryItem] = [
-//                    .init(title: String(localized: .summaryPointsPrimary), text: context.description),
-//                    .init(title: String(localized: .summaryPointsSecondary), text: desicions.description),
-//                    .init(title: String(localized: .summaryPointsTertiary), text: nextSteps.description),
-//                ]
-
-//                for l in summaryItems {
-//                    print(l)
-//                }
+                print(results[.primarySection] ?? "")
             } catch {
                 print(error.localizedDescription)
             }

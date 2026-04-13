@@ -40,7 +40,7 @@ struct SummaryView: View {
         return exportPDF {
             VStack(spacing: Spacing.lg) {
                 VStack(spacing: Spacing.md) {
-                    ChipsSection()
+                    ChipsSection(chips: summaryViewModel.chips)
                     TopicsSection(items: summaryViewModel.summaryItems)
                 }
             }
@@ -71,7 +71,7 @@ struct SummaryView: View {
                         } else {
                             ScrollView(.vertical) {
                                 ScrollView(.horizontal) {
-                                    ChipsSection()
+                                    ChipsSection(chips: summaryViewModel.chips)
                                 }
                                 TopicsSection(items: summaryViewModel.summaryItems)
                             }
@@ -118,13 +118,13 @@ private struct OverviewSection: View {
 }
 
 private struct ChipsSection: View {
-    // Make accept a list of ChipSource i guess
-    
+    var chips: [ChipType]
+
     var body: some View {
         HStack(alignment: .center, spacing: Spacing.sm) {
-            SummaryChip(title: "2 pessoas", imageName: "person.2")
-            SummaryChip(title: "1h30", imageName: "clock")
-            SummaryChip(title: "Sprint")
+            ForEach(chips, id: \.self) { chip in
+                SummaryChip(title: chip.label, imageName: chip.imageName)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

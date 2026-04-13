@@ -5,7 +5,7 @@
 //  Created by Tiago Prestes on 12/04/26.
 //
 
-enum GenerativeSection {
+enum GenerativeSection: Hashable {
     case primarySection
     case secundarySection
     case tertiarySection

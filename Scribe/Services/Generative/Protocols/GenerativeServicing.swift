@@ -9,10 +9,33 @@ import Foundation
 
 // There will be an adapter that will define which implementation to use
 protocol GenerativeServicing {
-    func multisessionProcessing(for transcript: String, section: GenerativeSection) async throws -> String
+    func processTranscript(
+        chunks: [String],
+        sections: [GenerativeSection],
+        targetConsolidatedCount: Int
+    ) async throws -> [GenerativeSection: String]
 }
 
 extension GenerativeServicing {
+    func processTranscript(
+        chunks: [String],
+        sections: [GenerativeSection]
+    ) async throws -> [GenerativeSection: String] {
+        try await processTranscript(chunks: chunks, sections: sections, targetConsolidatedCount: 8)
+    }
+
+    func processSingleSection(
+        text: String,
+        section: GenerativeSection
+    ) async throws -> String {
+        let chunks = chunkTranscript(text)
+        let results = try await processTranscript(chunks: chunks, sections: [section])
+        guard let result = results[section] else {
+            throw GenerativeException.emptyResponse
+        }
+        return result
+    }
+
     func chunkTranscript(_ text: String, maxCharacters: Int = 1000) -> [String] {
         var chunks: [String] = []
         var currentChunk = ""

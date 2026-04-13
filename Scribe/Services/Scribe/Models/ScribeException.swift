@@ -14,6 +14,6 @@ enum ScribeException: Error {
     case serverError
 
     var message: String {
-        String(localized: .errorServiceScribeMessage)
+        String(localized: .errorScribeGeneralMessage)
     }
 }

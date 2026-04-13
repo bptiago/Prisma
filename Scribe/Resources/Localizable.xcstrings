@@ -12,7 +12,7 @@
         }
       }
     },
-    "error.file.message" : {
+    "error.file.general.message" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -29,19 +29,36 @@
         }
       }
     },
+    "error.file.tooLong.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File too long. Must have less than %1$(maxDuration)lf minutes of duration."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivo muito longo. Certifique-se que tenha menos de %1$(maxDuration)lf minutos de duração."
+          }
+        }
+      }
+    },
     "error.file.tooShort.message" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File too short. Must have at least 10 minutes of duration."
+            "value" : "File too short. Must have at least %(minDuration)lf minutes of duration."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arquivo muito pequeno. Certifique-se que tenha pelo menos 10 minutos de duração."
+            "value" : "Arquivo muito pequeno. Certifique-se que tenha pelo menos %1$(minDuration)lf minutos de duração."
           }
         }
       }
@@ -80,7 +97,7 @@
         }
       }
     },
-    "error.service.scribe.message" : {
+    "error.scribe.general.message" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {

@@ -10,6 +10,7 @@
 		275B695D2F85843E00674C80 /* ReceiptParser in Frameworks */ = {isa = PBXBuildFile; productRef = 275B695C2F85843E00674C80 /* ReceiptParser */; };
 		275B695F2F85843E00674C80 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 275B695E2F85843E00674C80 /* RevenueCat */; };
 		275B69612F85843E00674C80 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 275B69602F85843E00674C80 /* RevenueCatUI */; };
+		27F23ACD2F8C7D64003A912C /* OpenAI in Frameworks */ = {isa = PBXBuildFile; productRef = 27F23ACC2F8C7D64003A912C /* OpenAI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +32,7 @@
 			files = (
 				275B695F2F85843E00674C80 /* RevenueCat in Frameworks */,
 				275B695D2F85843E00674C80 /* ReceiptParser in Frameworks */,
+				27F23ACD2F8C7D64003A912C /* OpenAI in Frameworks */,
 				275B69612F85843E00674C80 /* RevenueCatUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -77,6 +79,7 @@
 				275B695C2F85843E00674C80 /* ReceiptParser */,
 				275B695E2F85843E00674C80 /* RevenueCat */,
 				275B69602F85843E00674C80 /* RevenueCatUI */,
+				27F23ACC2F8C7D64003A912C /* OpenAI */,
 			);
 			productName = Scribe;
 			productReference = 271F6A482F6CA33F00ED649A /* Scribe.app */;
@@ -109,6 +112,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				275B695B2F85843E00674C80 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+				27F23ACB2F8C7D64003A912C /* XCRemoteSwiftPackageReference "OpenAI" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 271F6A492F6CA33F00ED649A /* Products */;
@@ -372,6 +376,14 @@
 				minimumVersion = 5.67.1;
 			};
 		};
+		27F23ACB2F8C7D64003A912C /* XCRemoteSwiftPackageReference "OpenAI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/MacPaw/OpenAI.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.4.8;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -389,6 +401,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 275B695B2F85843E00674C80 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
 			productName = RevenueCatUI;
+		};
+		27F23ACC2F8C7D64003A912C /* OpenAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 27F23ACB2F8C7D64003A912C /* XCRemoteSwiftPackageReference "OpenAI" */;
+			productName = OpenAI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -17,6 +17,7 @@ enum PickerSelection: Int {
 
 @Observable
 class HomeViewModel {
+    // State properties
     var isFileImporterPresented: Bool = false
     var isPaywallPresented: Bool = false
     var pickerSelection: PickerSelection = .importFile
@@ -24,9 +25,9 @@ class HomeViewModel {
     private(set) var isLoading: Bool = false
     private var error: Error? // Error should be displayed as toast or something else
 
+    // Dependencies
     private var scribeService: ScribeService?
     private var coordinator: Coordinator?
-
     private let userStorage: UserStorage
 
     init(
@@ -96,10 +97,12 @@ class HomeViewModel {
                       let data = try getFileData(from: url) else {
                     throw FileException.unableToGetFileInformation
                 }
-
+                
                 let duration = await getAudioDuration(from: url) ?? 0.0
-                if duration < 10 {
+                if duration < Constants.MIN_FILE_DURATION {
                     throw FileException.fileDurationIsTooShort
+                } else if duration > Constants.MAX_FILE_DURATION {
+                    throw FileException.fileDurationIsTooLong
                 }
 
                 self.importedFile = ImportedFile(

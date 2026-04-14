@@ -449,6 +449,23 @@
         }
       }
     },
+    "summary.points.prompted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generated Item"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item Gerado"
+          }
+        }
+      }
+    },
     "summary.points.secondary" : {
       "extractionState" : "manual",
       "localizations" : {

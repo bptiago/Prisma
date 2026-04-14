@@ -87,6 +87,8 @@ class SummaryViewModel {
         let sections: [GenerativeSection] = [.primarySection, .secundarySection, .tertiarySection]
         let summaryItems: [SummaryItem] = sections.compactMap { section in
             guard let text = results[section] else { return nil }
+
+            NSLog("GENERATED TEXT FOR SECTION \(section.title): \(text)")
             return SummaryItem(title: section.title, text: text)
         }
         return summaryItems

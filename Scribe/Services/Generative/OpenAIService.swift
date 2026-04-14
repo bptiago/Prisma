@@ -178,8 +178,8 @@ extension OpenAIService {
         prompt += """
         
         # Output Rules
-        - One paragraph of flowing prose, at most 7 sentences. No headers, labels, field prefixes, bullets, or line breaks.
-        - Capture topics, decisions, notable statements, and anything a later analysis might need.
+        - One paragraph of flowing prose, at most 5 sentences. No headers, labels, field prefixes, bullets, or line breaks.
+        - Capture only the most important topics, decisions, and notable statements.
         - Begin directly with substance. No "In this segment", "The transcript", etc.
         - Strictly factual. Do not infer motives or outcomes not present.
         
@@ -225,7 +225,7 @@ extension OpenAIService {
     \(section.prompt)
     
     # Output Rules
-    - One paragraph of flowing prose, at most 7 sentences. No headers, labels, field prefixes ("Nature:", "Objective:"), bullets, or line breaks.
+    - One paragraph of flowing prose, at most 2 sentences. No headers, labels, field prefixes ("Nature:", "Objective:"), bullets, or line breaks.
     - Connect ideas with natural transitions, not discrete segments.
     - Begin directly with substance. No "In this segment", "The transcript", etc.
     - Strictly factual. Do not infer motives or outcomes not present.

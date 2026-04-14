@@ -5,6 +5,8 @@
 //  Created by Tiago Prestes on 12/04/26.
 //
 
+import Foundation
+
 enum GenerativeSection: Hashable {
     case primarySection
     case secundarySection
@@ -15,13 +17,13 @@ enum GenerativeSection: Hashable {
     var title: String {
         return switch self {
         case .primarySection:
-            "Context"
+            String(localized: .summaryPointsPrimary)
         case .secundarySection:
-            "Decisions"
+            String(localized: .summaryPointsSecondary)
         case .tertiarySection:
-            "Next Steps"
+            String(localized: .summaryPointsTertiary)
         case .promptedSection:
-            "Focus"
+            String(localized: .summaryPointsPrompted)
         case .keyword:
             "Keyword"
         }

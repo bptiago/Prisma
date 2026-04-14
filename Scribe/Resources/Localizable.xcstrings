@@ -534,22 +534,6 @@
         }
       }
     },
-    "Test" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test"
-          }
-        }
-      }
-    },
     "toast.error.label" : {
       "extractionState" : "manual",
       "localizations" : {

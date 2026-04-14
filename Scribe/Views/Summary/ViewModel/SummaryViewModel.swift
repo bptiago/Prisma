@@ -9,7 +9,7 @@ import Foundation
 
 @Observable
 class SummaryViewModel {
-    private let generativeService: GenerativeServicing
+    private let generativeService: OpenAIService
 
     var focusPrompt: String = ""
     private(set) var coordinator: Coordinator?
@@ -19,7 +19,7 @@ class SummaryViewModel {
 
     private(set) var transcriptModel: TranscriptModel?
 
-    init(generativeService: GenerativeServicing = OpenAIService()) {
+    init(generativeService: OpenAIService = OpenAIService()) {
         self.generativeService = generativeService
     }
 
@@ -31,24 +31,8 @@ class SummaryViewModel {
             defer { isLoading = false }
 
             do {
-                let chunks = generativeService.chunkTranscript(transcript.data.text)
-                let results = try await generativeService.processTranscript(
-                    chunks: chunks,
-                    sections: [.primarySection, .secundarySection, .tertiarySection]
-                )
-
-                // TODO: CHANGE SUMMARYITEMS CREATION TO ENSURE CORRECT ORDER (CONTEXT, DECISIONS, NEXT STEPS)
-
-                self.summaryItems = results.map { (key, value) in
-                    SummaryItem(title: key.title, text: value)
-                }
-
-                // Single section convenience:
-//                let keyword = try await generativeService.processSingleSection(
-//                    text: transcript.data.text,
-//                    section: .keyword
-//                )
-//                chips.append(.keyword(keyword))
+                summaryItems = try await generateSummaries(text: transcript.data.text)
+                chips = try await generateChips(transcript: transcript)
             } catch {
                 handleError(error)
             }
@@ -95,14 +79,16 @@ class SummaryViewModel {
 
     private func generateSummaries(text: String) async throws -> [SummaryItem] {
         let chunks = generativeService.chunkTranscript(text)
-        let sections: [GenerativeSection] = [.primarySection, .secundarySection, .tertiarySection]
-        let results = try await generativeService.processTranscript(chunks: chunks, sections: sections)
+        let results = try await generativeService.processTranscript(
+            chunks: chunks,
+            sections: [.primarySection, .secundarySection, .tertiarySection]
+        )
 
-        let summaryItems: [SummaryItem] = [
-            .init(title: String(localized: .summaryPointsPrimary), text: results[.primarySection] ?? ""),
-            .init(title: String(localized: .summaryPointsSecondary), text: results[.secundarySection] ?? ""),
-            .init(title: String(localized: .summaryPointsTertiary), text: results[.tertiarySection] ?? ""),
-        ]
+        let sections: [GenerativeSection] = [.primarySection, .secundarySection, .tertiarySection]
+        let summaryItems: [SummaryItem] = sections.compactMap { section in
+            guard let text = results[section] else { return nil }
+            return SummaryItem(title: section.title, text: text)
+        }
         return summaryItems
     }
 
@@ -119,7 +105,10 @@ class SummaryViewModel {
         let uniqueSpeakers = Set(transcript.data.words.compactMap { $0.speakerId})
         let speakersChip = ChipType.people(uniqueSpeakers.count)
 
-        let keyword = try await generateChipKeyword(text: transcript.data.text)
+        let keyword = try await generativeService.processSingleSection(
+            text: transcript.data.text,
+            section: .keyword
+        )
         let keywordChip = ChipType.keyword(keyword)
 
         let chips: [ChipType] = [
@@ -128,13 +117,6 @@ class SummaryViewModel {
             keywordChip
         ]
         return chips
-    }
-
-    private func generateChipKeyword(text: String) async throws -> String {
-        try await generativeService.processSingleSection(
-            text: text,
-            section: .keyword
-        )
     }
 
     private func handleError(_ error: Error) {

@@ -73,8 +73,11 @@ struct SummaryView: View {
                                 ScrollView(.horizontal) {
                                     ChipsSection(chips: summaryViewModel.chips)
                                 }
+                                .scrollIndicators(.hidden)
+
                                 TopicsSection(items: summaryViewModel.summaryItems)
                             }
+                            .scrollIndicators(.hidden)
                         }
                     }
                 }

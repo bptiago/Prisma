@@ -2,7 +2,17 @@ import SwiftUI
 import UIKit
 
 func exportPDF<Content: View>(@ViewBuilder content: () -> Content) -> URL {
-    let renderer = ImageRenderer(content: content())
+    let a4Width: CGFloat = 595
+    let margin: CGFloat = 40
+    let contentWidth = a4Width - margin * 2
+
+    let renderer = ImageRenderer(content:
+        content()
+            .frame(width: co ntentWidth)
+            .padding(margin)
+    )
+    renderer.proposedSize = ProposedViewSize(width: a4Width, height: nil)
+
     let url = FileManager.default.temporaryDirectory.appendingPathComponent("summary.pdf")
 
     renderer.render { size, context in

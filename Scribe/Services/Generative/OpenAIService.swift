@@ -15,6 +15,10 @@ class OpenAIService {
     private var consolidatedSummary: String = ""
     private let TARGET_PARAGRAPHS_COUNT: Int = 8
 
+    private var outputLanguage: String {
+        Locale.current.language.languageCode?.identifier == "pt" ? "Brazilian Portuguese" : "English"
+    }
+
     init() {
         guard let key = readPlistDict(for: "secrets", in: "OPENAI_API_KEY") else {
             fatalError("Missing API key")
@@ -163,26 +167,31 @@ extension OpenAIService {
     private func createGenericPrompt(chunk: String, previousSummary: String) -> String {
         var prompt = """
         # Role
-        You are an objective transcript scribe. Distill the transcript segment below into a single dense paragraph capturing its essential content.
+        You are an objective transcript scribe. Read the transcript segment and write a short summary that captures what matters most.
+
+        # Writing Style
+        Write naturally, as if explaining to a colleague what was discussed. Use complete sentences connected by transitions — not compressed lists separated by semicolons or slashes. Prefer saying "and" or starting a new sentence over chaining clauses with ";" or "/".
+
+        Silently skip anything unintelligible, garbled, or that looks like a placeholder (e.g. {REDACTED}, [inaudible]). Do not mention that you skipped it.
         """
 
         if !previousSummary.isEmpty {
             prompt += """
-            
+
             # Prior Context
-            Already captured from earlier segments — use to avoid redundancy, do not restate:
+            This has already been captured from earlier segments. Use it only to avoid repeating the same information:
             \(previousSummary)
             """
         }
 
         prompt += """
-        
-        # Output Rules
-        - One paragraph of flowing prose, at most 5 sentences. No headers, labels, field prefixes, bullets, or line breaks.
-        - Capture only the most important topics, decisions, and notable statements.
-        - Begin directly with substance. No "In this segment", "The transcript", etc.
-        - Strictly factual. Do not infer motives or outcomes not present.
-        
+
+        # Language
+        Always write in \(outputLanguage).
+
+        # Output Format
+        One paragraph, at most 4 sentences. No headers, bullets, labels, or line breaks. Begin directly with substance — never with "In this segment" or "The transcript."
+
         # Transcript Segment
         \(chunk)
         """
@@ -197,17 +206,22 @@ extension OpenAIService {
 
         return """
         # Role
-        You are an objective transcript scribe consolidating summaries.
-        
+        You are an objective transcript scribe. Your job is to merge the summaries below into a single cohesive narrative.
+
         # Task
-        Below are \(summaries.count) sequential summaries of a transcript. Merge them into exactly \(TARGET_PARAGRAPHS_COUNT) dense paragraphs that together preserve the full narrative arc. Each paragraph should cover a roughly equal portion of the transcript in order.
-        
-        # Output Rules
-        - Exactly \(TARGET_PARAGRAPHS_COUNT) paragraphs, separated by a single blank line.
-        - Each paragraph is flowing prose, at most 7 sentences, no headers or labels.
-        - Preserve chronological order. Do not reorder events.
-        - Strictly factual. Do not add interpretation.
-        
+        The \(summaries.count) summaries below cover sequential parts of one transcript. Combine them into exactly \(TARGET_PARAGRAPHS_COUNT) paragraphs that together tell the full story from start to finish, with each paragraph covering a roughly equal portion.
+
+        # Writing Style
+        Write in natural, flowing prose. Each paragraph should read like a short narrative — sentences connected by transitions, not compressed lists joined by semicolons or slashes. Keep the chronological order and stay strictly factual.
+
+        Silently omit any content that looks like a placeholder or is unintelligible (e.g. {REDACTED}, [inaudible]).
+
+        # Language
+        Always write in \(outputLanguage).
+
+        # Output Format
+        Exactly \(TARGET_PARAGRAPHS_COUNT) paragraphs separated by a blank line. Each paragraph should have at most 5 sentences. No headers, labels, or bullets.
+
         # Summaries
         \(joined)
         """
@@ -219,18 +233,24 @@ extension OpenAIService {
     ) -> String {
     """
     # Role
-    You are an objective transcript scribe. Distill the content below into a single dense paragraph, filtered through the analytical lens.
-    
+    You are an objective transcript scribe. Read the content below and extract only what is relevant to the analytical lens.
+
     # Analytical Lens
     \(section.prompt)
-    
-    # Output Rules
-    - One paragraph of flowing prose, at most 2 sentences. No headers, labels, field prefixes ("Nature:", "Objective:"), bullets, or line breaks.
-    - Connect ideas with natural transitions, not discrete segments.
-    - Begin directly with substance. No "In this segment", "The transcript", etc.
-    - Strictly factual. Do not infer motives or outcomes not present.
-    - If nothing relevant to the lens, write one sentence noting what the content does cover instead.
-    
+
+    # Writing Style
+    Write naturally in 3 to 4 complete sentences. Each sentence should flow into the next using transitions — do not chain ideas with semicolons or separate concepts with slashes.
+
+    Silently omit any unintelligible or placeholder content. Stay strictly factual and begin directly with substance, never with "In this segment" or "The content discusses."
+
+    If nothing in the content is relevant to the lens, write a single sentence describing what the content actually covers.
+
+    # Language
+    Always write in \(outputLanguage).
+
+    # Output Format
+    One paragraph, 3 to 4 sentences. No headers, labels, field prefixes (like "Nature:" or "Objective:"), bullets, or line breaks.
+
     # Content
     \(consolidatedSummary)
     """

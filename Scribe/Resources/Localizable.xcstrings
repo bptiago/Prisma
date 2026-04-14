@@ -35,13 +35,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File too long. Must have less than %1$(maxDuration)lf minutes of duration."
+            "value" : "File too long. Must have less than %1$(maxDuration).0lf minutes of duration."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arquivo muito longo. Certifique-se que tenha menos de %1$(maxDuration)lf minutos de duração."
+            "value" : "Arquivo muito longo. Certifique-se que tenha menos de %1$(maxDuration).0lf minutos de duração."
           }
         }
       }
@@ -52,13 +52,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File too short. Must have at least %(minDuration)lf minutes of duration."
+            "value" : "File too short. Must have at least %(minDuration).0lf minutes of duration."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arquivo muito pequeno. Certifique-se que tenha pelo menos %1$(minDuration)lf minutos de duração."
+            "value" : "Arquivo muito pequeno. Certifique-se que tenha pelo menos %1$(minDuration).0lf minutos de duração."
           }
         }
       }
@@ -132,7 +132,20 @@
       }
     },
     "Focused on %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Focado em: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focado em: %@"
+          }
+        }
+      }
     },
     "home.button.submit" : {
       "extractionState" : "manual",

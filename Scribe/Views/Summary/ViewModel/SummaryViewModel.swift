@@ -43,11 +43,12 @@ class SummaryViewModel {
         guard !focusPrompt.isEmpty else { return }
         guard let transcriptText = transcriptModel?.data.text else { return }
 
-        defer { clearPrompt() }
-
         Task {
-            isLoading = true
             defer { isLoading = false }
+            defer { clearPrompt() }
+
+            coordinator?.dismissOverlay()
+            isLoading = true
 
             do {
                 let subject = focusPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -61,8 +62,6 @@ class SummaryViewModel {
                         text: focusedSummary
                     )
                 )
-
-                coordinator?.dismissOverlay()
             } catch {
                 handleError(error)
             }

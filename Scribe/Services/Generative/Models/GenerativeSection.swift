@@ -34,22 +34,22 @@ enum GenerativeSection: Hashable {
         switch self {
         case .primarySection:
             return """
-            Characterize what kind of session this is, what it aims to accomplish, and the arc of topics it moves through — woven together so a reader grasps its category, intent, and shape at once.
+            Describe what kind of session this is and what it set out to accomplish. Then trace the main arc of topics it moved through, so a reader understands the category, purpose, and overall shape of the conversation.
             """
 
         case .secundarySection:
             return """
-            Surface the substantive topics, positions taken, and anything notable — sharp critiques, unexpected insights, disagreements, or shifts in tone — as an integrated account of how the discussion unfolded, including sentiment toward its objectives.
+            Highlight the most substantive topics that came up, along with the positions people took. Pay special attention to anything notable — sharp critiques, unexpected insights, open disagreements, or shifts in tone — and convey the overall sentiment toward the objectives discussed.
             """
 
         case .tertiarySection:
             return """
-            Capture what must happen next: commitments, tasks, unresolved questions, follow-ups, deadlines, and future milestones, as a connected account of forward obligations. Name a speaker only when they own a decision or contribute a data point that needs attribution.
+            Describe what needs to happen next: any commitments made, tasks assigned, unresolved questions, deadlines, or milestones mentioned. Only name a speaker when they personally own a decision or action item.
             """
 
         case .promptedSection(let subject):
             return """
-            Focus exclusively on material relevant to: "\(subject)". Integrate every pertinent detail, technical reference, and conclusion into a continuous account of how this subject is addressed. Ignore unrelated content.
+            Focus only on material related to "\(subject)". Gather every relevant detail, technical reference, and conclusion into a coherent account of how this subject was addressed. Ignore everything else.
             """
 
         case .keyword:

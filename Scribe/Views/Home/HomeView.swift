@@ -73,13 +73,19 @@ struct HomeView: View {
         .onAppear {
             homeViewModel.setCoordinator(with: coordinator)
         }
-        .sheet(isPresented: $homeViewModel.isPaywallPresented) {
-            // TODO: CHECK IF THIS CAN GO INTO COORDINATOR
-            // triggers if user has maxxed out on free tries
-            PaywallView(displayCloseButton: true)
+        .fullScreenCover(isPresented: $homeViewModel.isPaywallPresented) {
+            PaywallView(displayCloseButton: false)
                 .onPurchaseCompleted { customerInfo in
                     homeViewModel.isPaywallPresented = false
                 }
+                .onRestoreCompleted { customerInfo in
+                    if customerInfo.entitlements["Prisma Pro"]?.isActive == true {
+                        homeViewModel.isPaywallPresented = false
+                    }
+                }
+        }
+        .task {
+            await homeViewModel.checkAccessOnAppear()
         }
         .background(.base)
     }

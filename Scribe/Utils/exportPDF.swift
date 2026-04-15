@@ -8,7 +8,7 @@ func exportPDF<Content: View>(@ViewBuilder content: () -> Content) -> URL {
 
     let renderer = ImageRenderer(content:
         content()
-            .frame(width: co ntentWidth)
+            .frame(width: contentWidth)
             .padding(margin)
     )
     renderer.proposedSize = ProposedViewSize(width: a4Width, height: nil)

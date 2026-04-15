@@ -38,6 +38,27 @@ class HomeViewModel {
         self.userStorage = userStorage
     }
 
+    /// Checks access proactively when HomeView appears
+    @MainActor
+    func checkAccessOnAppear() async {
+        if !userStorage.hasReachedLimit {
+            isPaywallPresented = false
+            return
+        }
+
+        do {
+            let customerInfo = try await Purchases.shared.customerInfo()
+            if customerInfo.entitlements["Prisma Pro"]?.isActive == true {
+                isPaywallPresented = false
+                return
+            }
+        } catch {
+            print("RevenueCat Error: \(error.localizedDescription)")
+        }
+
+        isPaywallPresented = true
+    }
+
     /// Checks RevenueCat subscription status and UserStorage limits
     @MainActor
     func hasAccess() async -> Bool {

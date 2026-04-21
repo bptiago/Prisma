@@ -14,7 +14,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		271F6A482F6CA33F00ED649A /* Scribe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Scribe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		271F6A482F6CA33F00ED649A /* Prisma.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Prisma.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -51,7 +51,7 @@
 		271F6A492F6CA33F00ED649A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				271F6A482F6CA33F00ED649A /* Scribe.app */,
+				271F6A482F6CA33F00ED649A /* Prisma.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -59,9 +59,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		271F6A472F6CA33F00ED649A /* Scribe */ = {
+		271F6A472F6CA33F00ED649A /* Prisma */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 271F6A532F6CA34000ED649A /* Build configuration list for PBXNativeTarget "Scribe" */;
+			buildConfigurationList = 271F6A532F6CA34000ED649A /* Build configuration list for PBXNativeTarget "Prisma" */;
 			buildPhases = (
 				271F6A442F6CA33F00ED649A /* Sources */,
 				271F6A452F6CA33F00ED649A /* Frameworks */,
@@ -74,7 +74,7 @@
 			fileSystemSynchronizedGroups = (
 				271F6A4A2F6CA33F00ED649A /* Scribe */,
 			);
-			name = Scribe;
+			name = Prisma;
 			packageProductDependencies = (
 				275B695C2F85843E00674C80 /* ReceiptParser */,
 				275B695E2F85843E00674C80 /* RevenueCat */,
@@ -82,7 +82,7 @@
 				27F23ACC2F8C7D64003A912C /* OpenAI */,
 			);
 			productName = Scribe;
-			productReference = 271F6A482F6CA33F00ED649A /* Scribe.app */;
+			productReference = 271F6A482F6CA33F00ED649A /* Prisma.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -100,7 +100,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 271F6A432F6CA33F00ED649A /* Build configuration list for PBXProject "Scribe" */;
+			buildConfigurationList = 271F6A432F6CA33F00ED649A /* Build configuration list for PBXProject "Prisma" */;
 			developmentRegion = "pt-BR";
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -119,7 +119,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				271F6A472F6CA33F00ED649A /* Scribe */,
+				271F6A472F6CA33F00ED649A /* Prisma */,
 			);
 		};
 /* End PBXProject section */
@@ -274,11 +274,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.1;
 				DEVELOPMENT_TEAM = YG962GT9NC;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -312,11 +313,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.1;
 				DEVELOPMENT_TEAM = YG962GT9NC;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -347,7 +349,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		271F6A432F6CA33F00ED649A /* Build configuration list for PBXProject "Scribe" */ = {
+		271F6A432F6CA33F00ED649A /* Build configuration list for PBXProject "Prisma" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				271F6A512F6CA34000ED649A /* Debug */,
@@ -356,7 +358,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		271F6A532F6CA34000ED649A /* Build configuration list for PBXNativeTarget "Scribe" */ = {
+		271F6A532F6CA34000ED649A /* Build configuration list for PBXNativeTarget "Prisma" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				271F6A542F6CA34000ED649A /* Debug */,

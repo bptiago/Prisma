@@ -58,7 +58,7 @@ class SummaryViewModel {
                 )
                 summaryItems.append(
                     .init(
-                        title: String(localized: "Focused on \(subject)"),
+                        title: String(localized: .summaryFocusedSectionTitle(subject)),
                         text: focusedSummary
                     )
                 )

@@ -132,11 +132,12 @@
       }
     },
     "Focused on %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Focado em: %@"
+            "state" : "translated",
+            "value" : "Focused on: %@"
           }
         },
         "pt-BR" : {
@@ -373,6 +374,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Especifique seu foco com a transcrição para filtrarmos a sua busca"
+          }
+        }
+      }
+    },
+    "summary.focused.section.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focused on: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focado em: %@"
           }
         }
       }

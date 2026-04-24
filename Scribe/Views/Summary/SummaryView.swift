@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import RevenueCat
+import RevenueCatUI
 
 struct SummaryView: View {
     @Environment(Coordinator.self) private var coordinator
@@ -14,7 +16,11 @@ struct SummaryView: View {
     private func onBackButtonPress() {
         coordinator.pop()
     }
-    
+
+    private func onPaywallButtonPress() {
+        summaryViewModel.isPaywallPresented = true
+    }
+
     private func onCloseOverlay() {
         coordinator.dismissOverlay()
     }
@@ -49,12 +55,15 @@ struct SummaryView: View {
     }
     
     var body: some View {
+        @Bindable var summaryViewModel = summaryViewModel
+
         VStack(spacing: Spacing.md) {
             AppNavigationBar(
                 title: String(localized: .summaryTitle),
                 subtitle: String(localized: .summarySubtitle),
                 onBack: onBackButtonPress,
-                onShare: onShare
+                onShare: onShare,
+                onPaywall: onPaywallButtonPress
             )
 
             if summaryViewModel.summaryItems.isEmpty && !summaryViewModel.isLoading {
@@ -62,7 +71,6 @@ struct SummaryView: View {
                     .frame(maxHeight: .infinity, alignment: .center)
             } else {
                 VStack(spacing: Spacing.lg) {
-                    // OverviewSection(items: items)
                     VStack(spacing: Spacing.md) {
                         if summaryViewModel.isLoading {
                             ProgressView()
@@ -93,6 +101,17 @@ struct SummaryView: View {
                 }
                 .padding(.horizontal, Padding.md)
             }
+        }
+        .fullScreenCover(isPresented: $summaryViewModel.isPaywallPresented) {
+            PaywallView(displayCloseButton: true)
+                .onPurchaseCompleted { customerInfo in
+                    summaryViewModel.isPaywallPresented = false
+                }
+                .onRestoreCompleted { customerInfo in
+                    if customerInfo.entitlements["Prisma Pro"]?.isActive == true {
+                        summaryViewModel.isPaywallPresented = false
+                    }
+                }
         }
     }
 }

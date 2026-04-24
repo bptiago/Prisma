@@ -10,10 +10,11 @@ import SwiftUI
 
 @Observable
 class DialogueViewModel {
+    var isPaywallPresented: Bool = false
     private(set) var dialogues: [Dialogue] = []
     private var speakerColorMap: [String: Int] = [:] // Maps speakerId to color index
     private var nextColorIndex: Int = 0
-    
+
     /// Groups words into sentences by speaker and sentence-ending punctuation.
     /// Returns an array of Dialogue objects for chat display.
     func loadDialogues(transcript: ScribeResponse) {

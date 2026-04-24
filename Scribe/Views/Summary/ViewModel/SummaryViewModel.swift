@@ -11,6 +11,7 @@ import Foundation
 class SummaryViewModel {
     private let generativeService: OpenAIService
 
+    var isPaywallPresented: Bool = false
     var focusPrompt: String = ""
     private(set) var coordinator: Coordinator?
     private(set) var isLoading = false

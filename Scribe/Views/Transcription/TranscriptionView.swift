@@ -6,8 +6,8 @@
 //
 
 import SwiftUI
-import Foundation
-import FoundationModels
+import RevenueCat
+import RevenueCatUI
 
 struct TranscriptionView: View {
     @Environment(Coordinator.self) private var coordinator
@@ -31,12 +31,17 @@ struct TranscriptionView: View {
     private func onBackButtonPress() {
         coordinator.pop()
     }
-    
+
+    private func onPaywallButtonPress() {
+        dialogueViewModel.isPaywallPresented = true
+    }
+
     var body: some View {
         VStack(spacing: Spacing.md) {
             AppNavigationBar(
                 title: String(localized: .transcriptionTitle),
-                onBack: onBackButtonPress
+                onBack: onBackButtonPress,
+                onPaywall: onPaywallButtonPress
             )
             
             VStack(spacing: Spacing.lg) {
@@ -72,6 +77,17 @@ struct TranscriptionView: View {
             if summaryViewModel.summaryItems.isEmpty && !summaryViewModel.isLoading {
                 summaryViewModel.loadSummaries(from: transcript)
             }
+        }
+        .fullScreenCover(isPresented: $dialogueViewModel.isPaywallPresented) {
+            PaywallView(displayCloseButton: true)
+                .onPurchaseCompleted { customerInfo in
+                    dialogueViewModel.isPaywallPresented = false
+                }
+                .onRestoreCompleted { customerInfo in
+                    if customerInfo.entitlements["Prisma Pro"]?.isActive == true {
+                        dialogueViewModel.isPaywallPresented = false
+                    }
+                }
         }
         .overlay(alignment: .bottomTrailing) {
             FloatingButton {

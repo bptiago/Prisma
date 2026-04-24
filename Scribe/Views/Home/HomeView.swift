@@ -14,10 +14,6 @@ struct HomeView: View {
     @Environment(Coordinator.self) private var coordinator
     @State private var homeViewModel: HomeViewModel
 
-    // PROVISORY
-    @State var isLoading = false
-    let generativeService = OpenAIService()
-
     init(viewModel: HomeViewModel = HomeViewModel()) {
         _homeViewModel = State(initialValue: viewModel)
     }
@@ -57,6 +53,7 @@ struct HomeView: View {
             Spacer()
         }
         .padding(.horizontal, Padding.md)
+        .safeAreaPadding(.vertical)
         .animation(.easeInOut, value: homeViewModel.importedFile)
         .fileImporter(
             isPresented: $homeViewModel.isFileImporterPresented,

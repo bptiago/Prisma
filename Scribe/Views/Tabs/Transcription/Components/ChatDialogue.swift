@@ -23,7 +23,7 @@ struct ChatDialogue: View {
                         imageName: "person",
                         size: .small,
                         foregroundColor: .white,
-                        backgroundColor: color
+                        backgroundStyle: AnyShapeStyle(color)
                     )
                     .foregroundStyle(color)
                     

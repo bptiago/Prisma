@@ -17,8 +17,8 @@ struct CircledImage: View {
     var imageName: String
     var size: ImageSize
     var foregroundColor: Color?
-    var backgroundColor: Color?
-    
+    var backgroundStyle: AnyShapeStyle?
+
     private var imageSize: Font {
         switch size {
         case .small:
@@ -46,7 +46,7 @@ struct CircledImage: View {
             .frame(width: frameSize, height: frameSize, alignment: .center)
             .font(imageSize)
             .foregroundStyle(foregroundColor ?? .textPrimary)
-            .background(backgroundColor ?? .interactiveItemsFill)
+            .background(backgroundStyle ?? AnyShapeStyle(.regularMaterial))
             .clipShape(.circle)
     }
 }
@@ -58,7 +58,7 @@ struct CircledImage: View {
             imageName: "square.and.arrow.down",
             size: .medium,
             foregroundColor: .white,
-            backgroundColor: .black
+            backgroundStyle: AnyShapeStyle(.black)
         )
     }
 }

@@ -34,22 +34,18 @@ struct ChatDialogue: View {
                     Text(time)
                         .font(.caption)
                         .foregroundColor(.gray)
-                    
-                    Spacer()
                 }
                 
                 Text(message)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .font(.body)
                     .foregroundStyle(.primary)
-                    .padding(.horizontal, Padding.lg)
-                    .padding(.vertical, Padding.md)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 20)
-                            .stroke(color, lineWidth: 1)
-                    }
             }
-            .contentShape(Rectangle()) // whole chat tappable
+            .padding(.horizontal, Padding.lg)
+            .padding(.vertical, Padding.md)
+            .background(.base)
+            .clipShape(.rect(cornerRadius: 16))
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -58,10 +54,17 @@ struct ChatDialogue: View {
 
 
 #Preview {
-    ChatDialogue(
-        personName: "Pessoa 1",
-        time: "03:15",
-        message: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir",
-        color: .textSecondary
-    )
+    VStack {
+        ChatDialogue(
+            personName: "Pessoa 1",
+            time: "03:15",
+            message: "Importa una plantilla PDF, agrega números VIN y genera documentos listos para imprimir",
+            color: .textSecondary
+        )
+        .padding(16)
+
+        Spacer()
+    }
+    .background(Gradient.accentGradient)
+
 }

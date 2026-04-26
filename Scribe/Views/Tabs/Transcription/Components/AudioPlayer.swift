@@ -10,7 +10,8 @@ import SwiftUI
 
 struct AudioPlayer: View {
     @Bindable var viewModel: AudioPlayerViewModel
-    
+    private let cornerRadius: CGFloat = 100
+
     var body: some View {
         HStack(spacing: Spacing.sm) {
             PlayerButton(
@@ -24,8 +25,10 @@ struct AudioPlayer: View {
         }
         .padding(.horizontal, Padding.md)
         .padding(.vertical, Padding.sm)
+        .background(.base)
+        .clipShape(.rect(cornerRadius: cornerRadius))
         .overlay {
-            RoundedRectangle(cornerRadius: 100)
+            RoundedRectangle(cornerRadius: cornerRadius)
                 .stroke(Color(uiColor: .systemGray5), lineWidth: 2)
         }
     }

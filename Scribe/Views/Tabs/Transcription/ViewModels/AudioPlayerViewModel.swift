@@ -16,9 +16,6 @@ class AudioPlayerViewModel {
     var progress: Double = 0.0 // 0 to 1
     var duration: TimeInterval = 0.0
     var currentTime: TimeInterval = 0.0
-    var isFileLoaded: Bool {
-        audioData == nil
-    }
     
     private var audioPlayer: AVAudioPlayer?
     private var timer: Timer?

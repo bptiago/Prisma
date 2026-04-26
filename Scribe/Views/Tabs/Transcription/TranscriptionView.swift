@@ -39,6 +39,7 @@ struct TranscriptionView: View {
             
             VStack(spacing: Spacing.lg) {
                 AudioPlayer(viewModel: audioPlayerViewModel)
+                    .padding(.horizontal, Padding.md)
 
                 if dialogueViewModel.dialogues.isEmpty {
                     Text(String(localized: .transcriptionEmptyLabel))
@@ -48,11 +49,10 @@ struct TranscriptionView: View {
                     DialoguesList(
                         dialogues: dialogueViewModel.dialogues,
                         handleColor: dialogueViewModel.colorForSpeaker(_:),
-                        action: audioPlayerViewModel.seek(to:)
+                        action: audioPlayerViewModel.seekTo(time:)
                     )
                 }
             }
-            .padding(.horizontal, Padding.md)
         }
         .ignoresSafeArea(edges: .top)
         .fullScreenCover(isPresented: $dialogueViewModel.isPaywallPresented) {
@@ -90,6 +90,10 @@ private struct DialoguesList: View {
     var handleColor: (String?) -> Color
     var action: (Double) -> Void
 
+    private func toClipboard(text: String) {
+        UIPasteboard.general.string = text
+    }
+
     var body: some View {
         ScrollView {
             LazyVStack(spacing: Spacing.lg) {
@@ -101,6 +105,19 @@ private struct DialoguesList: View {
                         color: handleColor(dialogue.speakerId),
                         action: { action(dialogue.timeValue) }
                     )
+                    .contextMenu {
+                        Button(
+                            String(localized: .transcriptionContextmenuGoTo),
+                            systemImage: "play.circle",
+                            action: { action(dialogue.timeValue) }
+                        )
+                        Button(
+                            String(localized: .transcriptionContextmenuCopyLabel),
+                            systemImage: "document.on.document",
+                            action: { toClipboard(text: dialogue.text) }
+                        )
+                    }
+                    .padding(.horizontal, Padding.md)
                 }
             }
         }

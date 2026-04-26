@@ -9,8 +9,10 @@ import SwiftUI
 
 struct FocusCard: View {
     @Binding var prompt: String
+    var isFocused: FocusState<Bool>.Binding
     var onSetFocus: () -> Void
-    private let height: CGFloat = 300
+
+    private let height: CGFloat = 220
 
     var body: some View {
         ZStack {
@@ -47,7 +49,7 @@ struct FocusCard: View {
     private var inputSection: some View {
         VStack(alignment: .trailing, spacing: Spacing.sm) {
             ZStack(alignment: .topLeading) {
-                FocusInput(prompt: $prompt)
+                FocusInput(isFocused: isFocused, prompt: $prompt)
                     .overlay {
                         // Border
                         RoundedRectangle(cornerRadius: 12)
@@ -98,7 +100,7 @@ private struct FocusButton: View {
 }
 
 private struct FocusInput: View {
-    @FocusState var isFocused: Bool
+    var isFocused: FocusState<Bool>.Binding
     @Binding var prompt: String
 
     var body: some View {
@@ -112,15 +114,22 @@ private struct FocusInput: View {
             .padding(.vertical, Padding.sm)
             .background(.focusInputFill)
             .clipShape(.rect(cornerRadius: 12))
-            .focused($isFocused)
+            .focused(isFocused)
+            .onChange(of: prompt) { oldValue, newValue in
+                if newValue.contains("\n") {
+                    prompt = newValue.replacingOccurrences(of: "\n", with: "")
+                    isFocused.wrappedValue = false
+                }
+            }
     }
 }
 
 #Preview {
     struct PreviewWrapper: View {
+        @FocusState var isFocused: Bool
         @State private var prompt = ""
         var body: some View {
-            FocusCard(prompt: $prompt, onSetFocus: {})
+            FocusCard(prompt: $prompt, isFocused: $isFocused, onSetFocus: {})
         }
     }
     return PreviewWrapper()

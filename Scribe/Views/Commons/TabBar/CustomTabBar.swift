@@ -41,7 +41,7 @@ struct CustomTabBar: View {
             .frame(width: 200, height: 64)
             .background {
                 if showTabWithBackgroundFill {
-                    Color.white
+                    Color.base
                 } else {
                     Rectangle().fill(.ultraThinMaterial)
                 }
@@ -59,7 +59,7 @@ struct CustomTabBar: View {
                 )
                 .background {
                     if showTabWithBackgroundFill {
-                        Color.white
+                        Color.base
                     } else {
                         Rectangle().fill(.ultraThinMaterial)
                     }

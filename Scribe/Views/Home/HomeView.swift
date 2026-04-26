@@ -105,7 +105,8 @@ private struct ImportFileSection: View {
                         VStack(spacing: Spacing.md) {
                             CircledImage(
                                 imageName: "square.and.arrow.down",
-                                size: .large
+                                size: .large,
+                                backgroundStyle: AnyShapeStyle(.base)
                             )
                             
                             VStack(spacing: Spacing.sm) {

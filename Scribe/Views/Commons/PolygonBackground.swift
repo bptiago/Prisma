@@ -13,6 +13,6 @@ struct PolygonBackground: View {
             .resizable()
             .offset(x: 80)
             .clipped()
-            .blur(radius: 8)
+            .blur(radius: 12)
     }
 }

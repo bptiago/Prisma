@@ -19,7 +19,7 @@ struct FloatingButton: View {
                     imageName: "text.redaction",
                     size: .medium,
                     foregroundColor: .gradientStart,
-                    backgroundColor: .white
+                    backgroundStyle: AnyShapeStyle(.white)
                 )
                 
                 Text("transcription.floatingbutton.label")

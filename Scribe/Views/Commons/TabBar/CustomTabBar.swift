@@ -75,7 +75,7 @@ struct CustomTabBar: View {
 
 #Preview {
     @State @Previewable var isFocusToggled: Bool = false
-    var showFocusButton: Bool = true
+    let showFocusButton: Bool = true
     let c = Coordinator()
 
     CustomTabBar(

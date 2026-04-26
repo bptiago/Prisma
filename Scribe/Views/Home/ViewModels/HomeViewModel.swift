@@ -135,7 +135,6 @@ class HomeViewModel {
                     size: size,
                     duration: duration
                 )
-                print(duration)
             } catch {
                 handleError(error)
             }

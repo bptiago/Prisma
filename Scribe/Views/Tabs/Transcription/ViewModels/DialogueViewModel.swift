@@ -32,7 +32,7 @@ class DialogueViewModel {
             let text = currentWords.map { $0.text }.joined(separator: " ")
             let startTime = currentWords.first?.start ?? 0
             let speakerId = currentWords.first?.speakerId
-            let name = speakerId ?? "Speaker"
+            let name = speakerId.map { Self.formatSpeakerName($0) } ?? "Speaker"
             result.append(Dialogue(name: name, text: text, speakerId: speakerId, timeValue: startTime))
             currentWords.removeAll()
         }
@@ -71,6 +71,15 @@ class DialogueViewModel {
         }
     }
     
+    private static func formatSpeakerName(_ id: String) -> String {
+        id
+            .replacingOccurrences(
+                of: "speaker_",
+                with: "\(String(localized: .sumaryChipCountLabelSingular)) ",
+                options: .caseInsensitive
+            )
+    }
+
     static func formatTime(_ seconds: Double) -> String {
         let totalSeconds = Int(seconds)
         let hours = totalSeconds / 3600

@@ -32,8 +32,10 @@ class SummaryViewModel {
             defer { isLoading = false }
 
             do {
-                summaryItems = try await generateSummaries(text: transcript.data.text)
-                chips = try await generateChips(transcript: transcript)
+                let summaryItems = try await generateSummaries(text: transcript.data.text)
+                let chips = try await generateChips(transcript: transcript)
+                self.summaryItems = summaryItems
+                self.chips = chips
             } catch {
                 handleError(error)
             }

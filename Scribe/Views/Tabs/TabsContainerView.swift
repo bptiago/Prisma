@@ -15,7 +15,12 @@ struct TabsContainerView: View {
     @State private var audioPlayerViewModel = AudioPlayerViewModel()
     @State private var dialogueViewModel = DialogueViewModel()
     @State private var summaryViewModel = SummaryViewModel()
+
     @State private var isFocusToggled: Bool = false
+    private var selectedTab: Tab { coordinator.tab }
+    private var showFocusButton: Bool {
+        selectedTab == .summary /*&& !summaryViewModel.summaryItems.isEmpty*/
+    }
 
     private let tabBarHeight: CGFloat = 120
 
@@ -25,7 +30,7 @@ struct TabsContainerView: View {
         @Bindable var coordinator = coordinator
 
         ZStack {
-            switch coordinator.tab {
+            switch selectedTab {
             case .transcription:
                 TranscriptionView(
                     transcript: transcript,
@@ -54,7 +59,8 @@ struct TabsContainerView: View {
                 FocusCard(
                     prompt: $summaryViewModel.focusPrompt,
                     isFocused: $isFocused,
-                    onSetFocus: summaryViewModel.loadFocusedSummary
+                    onSetFocus: summaryViewModel.loadFocusedSummary,
+                    isLoading: summaryViewModel.isLoading
                 )
                 .frame(maxHeight: .infinity, alignment: .bottom)
                 .safeAreaPadding(.bottom, isFocused ? 0 : tabBarHeight - 40)
@@ -65,7 +71,8 @@ struct TabsContainerView: View {
             }
 
             CustomTabBar(
-                selectedTab: coordinator.tab,
+                selectedTab: selectedTab,
+                showFocusButton: showFocusButton,
                 isFocusToggled: $isFocusToggled,
                 onFocusAction: onFocusAction
             )

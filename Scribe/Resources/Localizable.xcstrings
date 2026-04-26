@@ -2,7 +2,14 @@
   "sourceLanguage" : "pt-BR",
   "strings" : {
     "" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
     },
     "%@" : {
       "comment" : "Label for file size",
@@ -236,17 +243,6 @@
         }
       }
     },
-    "max caracteres: %lld" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "max characters: %lld"
-          }
-        }
-      }
-    },
     "navigation.backbutton.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -344,6 +340,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustar Foco"
+          }
+        }
+      }
+    },
+    "summary.focusbutton.label.loading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando"
           }
         }
       }

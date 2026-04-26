@@ -48,33 +48,27 @@ struct SummaryView: View {
                 onPaywall: onPaywallButtonPress
             )
 
-            if summaryViewModel.summaryItems.isEmpty && !summaryViewModel.isLoading {
+            if summaryViewModel.summaryItems.isEmpty && summaryViewModel.isLoading {
+                ProgressView()
+                    .frame(maxHeight: .infinity, alignment: .center)
+                    .tint(.textPrimary)
+            } else if !summaryViewModel.summaryItems.isEmpty {
+                ScrollView(.vertical) {
+                    ScrollView(.horizontal) {
+                        ChipsSection(chips: summaryViewModel.chips)
+                    }
+                    .scrollIndicators(.hidden)
+                    .scrollClipDisabled(true)
+                    .padding(.leading, Padding.md)
+                    .padding(.vertical, 11)
+
+                    TopicsSection(items: summaryViewModel.summaryItems)
+                        .padding(.horizontal, Padding.md)
+                }
+                .scrollIndicators(.hidden)
+            } else {
                 Text(String(localized: .summaryEmptyLabel))
                     .frame(maxHeight: .infinity, alignment: .center)
-            } else {
-                VStack(spacing: Spacing.lg) {
-                    VStack(spacing: Spacing.md) {
-                        if summaryViewModel.isLoading {
-                            ProgressView()
-                                .frame(maxHeight: .infinity, alignment: .center)
-                                .tint(.textPrimary)
-                        } else {
-                            ScrollView(.vertical) {
-                                ScrollView(.horizontal) {
-                                    ChipsSection(chips: summaryViewModel.chips)
-                                }
-                                .scrollIndicators(.hidden)
-                                .scrollClipDisabled(true)
-                                .padding(.leading, Padding.md)
-                                .padding(.vertical, 11)
-
-                                TopicsSection(items: summaryViewModel.summaryItems)
-                                    .padding(.horizontal, Padding.md)
-                            }
-                            .scrollIndicators(.hidden)
-                        }
-                    }
-                }
             }
         }
         .background(.base)

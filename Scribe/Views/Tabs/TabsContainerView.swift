@@ -9,12 +9,15 @@ import SwiftUI
 
 struct TabsContainerView: View {
     @Environment(Coordinator.self) private var coordinator
+    @FocusState private var isFocused: Bool
     let transcript: TranscriptModel
 
     @State private var audioPlayerViewModel = AudioPlayerViewModel()
     @State private var dialogueViewModel = DialogueViewModel()
     @State private var summaryViewModel = SummaryViewModel()
     @State private var isFocusToggled: Bool = false
+
+    private let tabBarHeight: CGFloat = 120
 
     private func onFocusAction() {}
 
@@ -39,15 +42,24 @@ struct TabsContainerView: View {
             }
 
             if isFocusToggled {
-                // TODO: maybe create a VStack with a dummy layer background for the bottom and only move the actual keyboard part
+                Rectangle()
+                    .fill(.gradientStart)
+                    .frame(height: tabBarHeight)
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                    .ignoresSafeArea(edges: .bottom)
+                    .ignoresSafeArea(.keyboard)
+                    .transition(.move(edge: .bottom))
+                    .zIndex(1)
+
                 FocusCard(
                     prompt: $summaryViewModel.focusPrompt,
+                    isFocused: $isFocused,
                     onSetFocus: summaryViewModel.loadFocusedSummary
                 )
-                    .frame(maxHeight: .infinity, alignment: .bottom)
-                    .ignoresSafeArea()
-                    .transition(.move(edge: .bottom)) // TODO: need to find a fix for this
-                    .zIndex(2)
+                .frame(maxHeight: .infinity, alignment: .bottom)
+                .safeAreaPadding(.bottom, isFocused ? 0 : tabBarHeight - 40)
+                .transition(.move(edge: .bottom))
+                .zIndex(2)
                 /// zIndex needs to be explicity set for compiler to track
                 /// the layers and not cut out the removal animation
             }

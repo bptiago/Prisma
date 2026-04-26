@@ -10,13 +10,13 @@ import SwiftUI
 struct CustomTabBar: View {
     @Environment(Coordinator.self) private var coordinator
     var selectedTab: Tab
+    var showFocusButton: Bool
     @Binding var isFocusToggled: Bool
     var onFocusAction: () -> Void
 
     private var showTabWithBackgroundFill: Bool {
         isFocusToggled || selectedTab == .transcription
     }
-    private var showFocusButton: Bool { selectedTab == .summary }
 
     var body: some View {
         HStack(alignment: .center) {
@@ -75,10 +75,12 @@ struct CustomTabBar: View {
 
 #Preview {
     @State @Previewable var isFocusToggled: Bool = false
+    var showFocusButton: Bool = true
     let c = Coordinator()
 
     CustomTabBar(
         selectedTab: .summary,
+        showFocusButton: showFocusButton,
         isFocusToggled: $isFocusToggled,
         onFocusAction: {}
     )

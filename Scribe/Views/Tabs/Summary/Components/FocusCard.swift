@@ -11,6 +11,7 @@ struct FocusCard: View {
     @Binding var prompt: String
     var isFocused: FocusState<Bool>.Binding
     var onSetFocus: () -> Void
+    var isLoading: Bool
 
     private let height: CGFloat = 220
 
@@ -49,17 +50,25 @@ struct FocusCard: View {
     private var inputSection: some View {
         VStack(alignment: .trailing, spacing: Spacing.sm) {
             ZStack(alignment: .topLeading) {
-                FocusInput(isFocused: isFocused, prompt: $prompt)
-                    .overlay {
-                        // Border
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.white.opacity(0.12), lineWidth: 1)
-                    }
-                    .overlay(alignment: .bottomTrailing) {
-                        FocusButton(prompt: prompt, action: onSetFocus)
-                            .padding(.trailing, Padding.sm)
-                            .padding(.bottom, Padding.sm)
-                    }
+                FocusInput(
+                    isFocused: isFocused,
+                    prompt: $prompt,
+                    isLoading: isLoading
+                )
+                .overlay {
+                    // Border
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    FocusButton(
+                        prompt: prompt,
+                        action: onSetFocus,
+                        isLoading: isLoading
+                    )
+                    .padding(.trailing, Padding.sm)
+                    .padding(.bottom, Padding.sm)
+                }
 
                 if prompt.isEmpty {
                     Text(String(localized: .summaryOverlayInputPlaceholder))
@@ -78,13 +87,23 @@ struct FocusCard: View {
 private struct FocusButton: View {
     var prompt: String
     var action: () -> Void
+    var isLoading: Bool
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Spacing.sm) {
-                Image(systemName: "paperplane.fill")
-                Text(String(localized: .summaryFocusbuttonLabel))
-                    .fontWeight(.semibold)
+                if isLoading {
+                    ProgressView()
+                        .controlSize(.small)
+                        .tint(.textPrimary)
+                        .frame(width: 16, height: 16)
+                } else { Image(systemName: "paperplane.fill") }
+
+                Text(
+                    isLoading ? String(localized: .summaryFocusbuttonLabelLoading)
+                    : String(localized: .summaryFocusbuttonLabel)
+                )
+                .fontWeight(.semibold)
             }
             .font(.subheadline)
             .foregroundStyle(.textPrimary)
@@ -94,7 +113,7 @@ private struct FocusButton: View {
             .clipShape(.rect(cornerRadius: 10))
         }
         .buttonStyle(.plain)
-        .disabled(prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        .disabled(prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isLoading)
         .opacity(prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.5 : 1)
     }
 }
@@ -102,6 +121,7 @@ private struct FocusButton: View {
 private struct FocusInput: View {
     var isFocused: FocusState<Bool>.Binding
     @Binding var prompt: String
+    var isLoading: Bool
 
     var body: some View {
         TextField("", text: $prompt, axis: .vertical)
@@ -115,6 +135,7 @@ private struct FocusInput: View {
             .background(.focusInputFill)
             .clipShape(.rect(cornerRadius: 12))
             .focused(isFocused)
+            .disabled(isLoading)
             .onChange(of: prompt) { oldValue, newValue in
                 if newValue.contains("\n") {
                     prompt = newValue.replacingOccurrences(of: "\n", with: "")
@@ -127,9 +148,22 @@ private struct FocusInput: View {
 #Preview {
     struct PreviewWrapper: View {
         @FocusState var isFocused: Bool
-        @State private var prompt = ""
+        @State private var prompt = "asdsada"
+
         var body: some View {
-            FocusCard(prompt: $prompt, isFocused: $isFocused, onSetFocus: {})
+            FocusCard(
+                prompt: $prompt,
+                isFocused: $isFocused,
+                onSetFocus: {},
+                isLoading: false
+            )
+
+            FocusCard(
+                prompt: $prompt,
+                isFocused: $isFocused,
+                onSetFocus: {},
+                isLoading: true
+            )
         }
     }
     return PreviewWrapper()

@@ -13,6 +13,9 @@ struct CustomTabBar: View {
     @Binding var isFocusToggled: Bool
     var onFocusAction: () -> Void
 
+    private var showTabWithBackgroundFill: Bool {
+        isFocusToggled || selectedTab == .transcription
+    }
     private var showFocusButton: Bool { selectedTab == .summary }
 
     var body: some View {
@@ -37,7 +40,7 @@ struct CustomTabBar: View {
             }
             .frame(width: 200, height: 64)
             .background {
-                if isFocusToggled {
+                if showTabWithBackgroundFill {
                     Color.white
                 } else {
                     Rectangle().fill(.ultraThinMaterial)
@@ -55,7 +58,7 @@ struct CustomTabBar: View {
                     action: onFocusAction
                 )
                 .background {
-                    if isFocusToggled {
+                    if showTabWithBackgroundFill {
                         Color.white
                     } else {
                         Rectangle().fill(.ultraThinMaterial)

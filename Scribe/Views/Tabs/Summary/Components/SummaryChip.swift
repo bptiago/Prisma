@@ -24,10 +24,10 @@ struct SummaryChip: View {
                 .fontWeight(.semibold)
                 .lineLimit(1)
         }
-        .foregroundColor(.textPrimary)
+        .foregroundColor(.white)
         .padding(Padding.md)
         .frame(height: 36, alignment: .center)
-        .background(.fill)
+        .background(Gradient.accentGradient)
         .cornerRadius(100)
     }
 }

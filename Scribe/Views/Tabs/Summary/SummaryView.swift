@@ -40,7 +40,7 @@ struct SummaryView: View {
     var body: some View {
         @Bindable var summaryViewModel = summaryViewModel
 
-        VStack(spacing: Spacing.md) {
+        VStack(spacing: 0) {
             AppNavigationBar(
                 title: String(localized: .summaryTitle),
                 subtitle: String(localized: .summarySubtitle),
@@ -64,14 +64,17 @@ struct SummaryView: View {
                                     ChipsSection(chips: summaryViewModel.chips)
                                 }
                                 .scrollIndicators(.hidden)
+                                .scrollClipDisabled(true)
+                                .padding(.leading, Padding.md)
+                                .padding(.vertical, 11)
 
                                 TopicsSection(items: summaryViewModel.summaryItems)
+                                    .padding(.horizontal, Padding.md)
                             }
                             .scrollIndicators(.hidden)
                         }
                     }
                 }
-                .padding(.horizontal, Padding.md)
             }
         }
         .background(.base)

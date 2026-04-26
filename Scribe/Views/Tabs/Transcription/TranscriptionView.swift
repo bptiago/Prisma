@@ -39,24 +39,17 @@ struct TranscriptionView: View {
             
             VStack(spacing: Spacing.lg) {
                 AudioPlayer(viewModel: audioPlayerViewModel)
+
                 if dialogueViewModel.dialogues.isEmpty {
                     Text(String(localized: .transcriptionEmptyLabel))
+                        .foregroundStyle(.white)
                         .frame(maxHeight: .infinity, alignment: .center)
                 } else {
-                    // TODO: COMPONENTIZAR ISSO PARA TIRAR FICAR LEGÍVEL
-                    ScrollView {
-                        LazyVStack(spacing: Spacing.lg) {
-                            ForEach(dialogueViewModel.dialogues) { dialogue in
-                                ChatDialogue(
-                                    personName: dialogue.name,
-                                    time: DialogueViewModel.formatTime(dialogue.timeValue),
-                                    message: dialogue.text,
-                                    color: dialogueViewModel.colorForSpeaker(dialogue.speakerId),
-                                    action: { audioPlayerViewModel.seekTo(time: dialogue.timeValue) }
-                                )
-                            }
-                        }
-                    }
+                    DialoguesList(
+                        dialogues: dialogueViewModel.dialogues,
+                        handleColor: dialogueViewModel.colorForSpeaker(_:),
+                        action: audioPlayerViewModel.seek(to:)
+                    )
                 }
             }
             .padding(.horizontal, Padding.md)
@@ -73,7 +66,44 @@ struct TranscriptionView: View {
                     }
                 }
         }
-        .background(.base)
+        .background(background)
+    }
+
+    private var background: some View {
+        Rectangle()
+            .fill(Gradient.accentGradient)
+            .overlay(alignment: .top) {
+                PolygonBackground()
+                    .frame(height: 300)
+            }
+            .overlay(alignment: .bottom) {
+                PolygonBackground()
+                    .rotationEffect(.degrees(180))
+                    .frame(height: 300)
+            }
+            .ignoresSafeArea(edges: .bottom)
+    }
+}
+
+private struct DialoguesList: View {
+    var dialogues: [Dialogue]
+    var handleColor: (String?) -> Color
+    var action: (Double) -> Void
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(spacing: Spacing.lg) {
+                ForEach(dialogues) { dialogue in
+                    ChatDialogue(
+                        personName: dialogue.name,
+                        time: DialogueViewModel.formatTime(dialogue.timeValue),
+                        message: dialogue.text,
+                        color: handleColor(dialogue.speakerId),
+                        action: { action(dialogue.timeValue) }
+                    )
+                }
+            }
+        }
     }
 }
 

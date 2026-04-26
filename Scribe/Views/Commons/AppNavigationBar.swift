@@ -16,8 +16,8 @@ struct AppNavigationBar: View {
 
     var body: some View {
         Rectangle()
-            .frame(height: 166)
-            .foregroundStyle(Gradient.accentGradient)
+            .fill(.base)
+            .frame(height: 154)
             .clipShape(
                 .rect(
                     cornerRadii: .init(
@@ -43,14 +43,14 @@ struct AppNavigationBar: View {
                             Text(title)
                                 .font(.title2)
                                 .fontWeight(.semibold)
-                                .foregroundStyle(.white)
+                                .foregroundStyle(.textPrimary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
 
                             if let subtitle {
                                 Text(subtitle)
                                     .font(.headline)
                                     .fontWeight(.medium)
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(.textPrimary)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
                         }
@@ -80,6 +80,7 @@ struct AppNavigationBar: View {
                 .safeAreaPadding(.bottom, Padding.xl)
                 .padding(.horizontal, Padding.md)
             }
+            .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
     }
 }
 
@@ -94,7 +95,7 @@ private struct BackButton: View {
                 Text(String(localized: .navigationBackbuttonLabel))
             }
             .font(.subheadline)
-            .foregroundStyle(.white)
+            .foregroundStyle(.textPrimary)
         }
     }
 }

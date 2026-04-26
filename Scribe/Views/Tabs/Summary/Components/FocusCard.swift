@@ -37,9 +37,6 @@ struct FocusCard: View {
                 .fontWeight(.semibold)
 
                 inputSection
-
-                Spacer()
-                    .frame(height: 95)
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(Padding.md)

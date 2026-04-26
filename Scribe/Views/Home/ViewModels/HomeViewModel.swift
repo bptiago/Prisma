@@ -100,7 +100,7 @@ class HomeViewModel {
                     fileData: file.data
                 )
                 coordinator?.push(
-                    .transcription(.init(data: response, file: file))
+                    .tabsContainer(.init(data: response, file: file))
                 )
                 userStorage.addToUsedMinutes(file.duration)
                 userStorage.incrementUsageCount()

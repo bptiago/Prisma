@@ -18,11 +18,6 @@ struct ContentView: View {
                     coordinator.build(page: page)
                 }
         }
-        .overlay {
-            if let overlay = coordinator.overlay {
-                coordinator.build(overlay: overlay)
-            }
-        }
         .overlay(alignment: .top) {
             if let toast = coordinator.toast {
                 coordinator.buildToast(toast: toast)

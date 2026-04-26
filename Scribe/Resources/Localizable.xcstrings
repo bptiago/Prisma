@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "pt-BR",
   "strings" : {
+    "" : {
+
+    },
     "%@" : {
       "comment" : "Label for file size",
       "localizations" : {
@@ -131,23 +134,6 @@
         }
       }
     },
-    "Focused on %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Focused on: %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Focado em: %@"
-          }
-        }
-      }
-    },
     "home.button.submit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -251,6 +237,7 @@
       }
     },
     "max caracteres: %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -350,13 +337,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focus"
+            "value" : "Set Focus"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focar"
+            "value" : "Ajustar Foco"
           }
         }
       }
@@ -418,13 +405,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Write your prompt here"
+            "value" : "Write your prompt here…"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insira seu prompt"
+            "value" : "Insira seu prompt…"
           }
         }
       }
@@ -578,6 +565,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resumo"
+          }
+        }
+      }
+    },
+    "tabs.summary.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summary"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo"
+          }
+        }
+      }
+    },
+    "tabs.transcription.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transcript"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transcrição"
           }
         }
       }

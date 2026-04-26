@@ -11,35 +11,18 @@ import RevenueCatUI
 
 struct SummaryView: View {
     @Environment(Coordinator.self) private var coordinator
-    @Environment(SummaryViewModel.self) private var summaryViewModel
+    @State private var summaryViewModel: SummaryViewModel
 
-    private func onBackButtonPress() {
-        coordinator.pop()
+    init(summaryViewModel: SummaryViewModel = SummaryViewModel()) {
+        _summaryViewModel = State(wrappedValue: summaryViewModel)
     }
 
     private func onPaywallButtonPress() {
         summaryViewModel.isPaywallPresented = true
     }
-
-    private func onCloseOverlay() {
-        coordinator.dismissOverlay()
-    }
     
     private func onFinishFocusPrompt() {
         summaryViewModel.loadFocusedSummary()
-    }
-    
-    private func onOpenOverlay() {
-        @Bindable var viewModel = summaryViewModel
-        withAnimation {
-            coordinator.present(
-                overlay: .focus(
-                    $viewModel.focusPrompt,
-                    onCloseOverlay,
-                    onFinishFocusPrompt
-                )
-            )
-        }
     }
     
     private func onShare() -> URL {
@@ -61,7 +44,6 @@ struct SummaryView: View {
             AppNavigationBar(
                 title: String(localized: .summaryTitle),
                 subtitle: String(localized: .summarySubtitle),
-                onBack: onBackButtonPress,
                 onShare: onShare,
                 onPaywall: onPaywallButtonPress
             )
@@ -94,14 +76,6 @@ struct SummaryView: View {
         }
         .background(.base)
         .ignoresSafeArea(edges: .top)
-        .safeAreaInset(edge: .bottom) {
-            if !summaryViewModel.isLoading {
-                FocusButton {
-                    onOpenOverlay()
-                }
-                .padding(.horizontal, Padding.md)
-            }
-        }
         .fullScreenCover(isPresented: $summaryViewModel.isPaywallPresented) {
             PaywallView(displayCloseButton: true)
                 .onPurchaseCompleted { customerInfo in

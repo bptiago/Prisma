@@ -13,8 +13,8 @@ import SwiftUI
 final class Coordinator {
     
     var path = NavigationPath()
+    var tab: Tab = .transcription
     private(set) var rootPage: Page
-    private(set) var overlay: Overlay?
     private(set) var toast: Toast?
 
     init() {
@@ -23,10 +23,6 @@ final class Coordinator {
     
     func push(_ page: Page) {
         path.append(page)
-    }
-    
-    func present(overlay: Overlay) {
-        self.overlay = overlay
     }
 
     func present(toast: Toast) {
@@ -50,10 +46,6 @@ final class Coordinator {
     
     func changeRoot(to page: Page) {
         self.rootPage = page
-    }
-    
-    func dismissOverlay() {
-        overlay = nil
     }
 
     func dismissToast() {
@@ -85,34 +77,9 @@ final class Coordinator {
             EmptyView()
         case .home:
             HomeView()
-        case .transcription(let model):
-            TranscriptionView(transcript: model)
-            .navigationBarBackButtonHidden()
-        case .summary(let viewModel):
-            SummaryView()
-                .environment(viewModel)
+        case .tabsContainer(let model):
+            TabsContainerView(transcript: model)
                 .navigationBarBackButtonHidden()
-        }
-    }
-    
-    @ViewBuilder
-    func build(overlay: Overlay) -> some View {
-        switch overlay {
-        case .focus(
-            let prompt,
-            let onClose,
-            let onConfirm
-        ):
-            ZStack {
-                Color.black.opacity(0.4).ignoresSafeArea()
-                
-                SummaryOverlay(
-                    prompt: prompt,
-                    onClose: onClose,
-                    onConfirm: onConfirm
-                )
-                .padding(.horizontal, Padding.md)
-            }
         }
     }
 }

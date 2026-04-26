@@ -48,7 +48,6 @@ class SummaryViewModel {
             defer { isLoading = false }
             defer { clearPrompt() }
 
-            coordinator?.dismissOverlay()
             isLoading = true
 
             do {

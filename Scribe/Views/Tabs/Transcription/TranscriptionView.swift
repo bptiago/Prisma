@@ -34,6 +34,7 @@ struct TranscriptionView: View {
         VStack(spacing: Spacing.md) {
             AppNavigationBar(
                 title: String(localized: .transcriptionTitle),
+                onBack: coordinator.popToRoot,
                 onPaywall: onPaywallButtonPress
             )
             

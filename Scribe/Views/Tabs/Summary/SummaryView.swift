@@ -22,7 +22,7 @@ struct SummaryView: View {
     }
     
     private func onFinishFocusPrompt() {
-        summaryViewModel.loadFocusedSummary()
+        Task { await summaryViewModel.loadFocusedSummary() }
     }
     
     private func onShare() -> URL {

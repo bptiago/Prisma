@@ -65,7 +65,7 @@ struct TabsContainerView: View {
                 FocusCard(
                     prompt: $summaryViewModel.focusPrompt,
                     isFocused: $isFocused,
-                    onSetFocus: summaryViewModel.loadFocusedSummary,
+                    onSetFocus: { Task { await summaryViewModel.loadFocusedSummary() } },
                     isLoading: summaryViewModel.isLoading
                 )
                 .frame(maxHeight: .infinity, alignment: .bottom)
@@ -121,7 +121,7 @@ struct TabsContainerView: View {
         }
         .task {
             if summaryViewModel.summaryItems.isEmpty && !summaryViewModel.isLoading {
-                summaryViewModel.loadSummaries(from: transcript)
+                await summaryViewModel.loadSummaries(from: transcript)
             }
         }
         .onChange(of: dialogueViewModel.searchText) { _, _ in

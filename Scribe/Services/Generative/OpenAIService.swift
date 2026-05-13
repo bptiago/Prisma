@@ -46,6 +46,7 @@ class OpenAIService {
         ) { group in
             for section in sections {
                 group.addTask { [weak self] in
+                    try Task.checkCancellation()
                     guard let self else { return (section, "") }
 
                     let prompt = await self.createSectionPrompt(
@@ -117,6 +118,8 @@ class OpenAIService {
         var genericSummaries: [String] = []
 
         for (index, chunk) in chunks.enumerated() {
+            try Task.checkCancellation()
+
             let prompt = createGenericPrompt(
                 chunk: chunk,
                 previousSummary: genericSummaries.last ?? ""
@@ -134,6 +137,8 @@ class OpenAIService {
     /// If the number of summaries is bigger than TARGET_PARAGRAPHS_COUNT, the summaries are reduced
     /// to exactly have TARGET_PARAGRAPHS_COUNT.
     private func setConsolidatedSummary(summaries: [String]) async throws {
+        try Task.checkCancellation()
+
         if summaries.count <= TARGET_PARAGRAPHS_COUNT {
             consolidatedSummary = summaries.joined(separator: "\n\n")
         } else {

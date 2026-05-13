@@ -24,49 +24,47 @@ class SummaryViewModel {
         self.generativeService = generativeService
     }
 
-    func loadSummaries(from transcript: TranscriptModel) {
+    func loadSummaries(from transcript: TranscriptModel) async {
         setTranscriptModel(with: transcript)
+        isLoading = true
+        defer { isLoading = false }
 
-        Task {
-            isLoading = true
-            defer { isLoading = false }
-
-            do {
-                let summaryItems = try await generateSummaries(text: transcript.data.text)
-                let chips = try await generateChips(transcript: transcript)
-                self.summaryItems = summaryItems
-                self.chips = chips
-            } catch {
-                handleError(error)
-            }
+        do {
+            let summaryItems = try await generateSummaries(text: transcript.data.text)
+            let chips = try await generateChips(transcript: transcript)
+            self.summaryItems = summaryItems
+            self.chips = chips
+        } catch is CancellationError {
+            NSLog("Summary loading cancelled")
+        } catch {
+            handleError(error)
         }
     }
 
-    func loadFocusedSummary() {
+    func loadFocusedSummary() async {
         guard !focusPrompt.isEmpty else { return }
         guard let transcriptText = transcriptModel?.data.text else { return }
 
-        Task {
-            defer { isLoading = false }
-            defer { clearPrompt() }
+        isLoading = true
+        defer { isLoading = false }
+        defer { clearPrompt() }
 
-            isLoading = true
-
-            do {
-                let subject = focusPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
-                let focusedSummary = try await generateFocusedSummary(
-                    text: transcriptText,
-                    subject: subject
+        do {
+            let subject = focusPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+            let focusedSummary = try await generateFocusedSummary(
+                text: transcriptText,
+                subject: subject
+            )
+            summaryItems.append(
+                .init(
+                    title: String(localized: .summaryFocusedSectionTitle(subject)),
+                    text: focusedSummary
                 )
-                summaryItems.append(
-                    .init(
-                        title: String(localized: .summaryFocusedSectionTitle(subject)),
-                        text: focusedSummary
-                    )
-                )
-            } catch {
-                handleError(error)
-            }
+            )
+        } catch is CancellationError {
+            NSLog("Focused summary cancelled")
+        } catch {
+            handleError(error)
         }
     }
 

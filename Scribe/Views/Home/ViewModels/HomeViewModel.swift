@@ -104,6 +104,7 @@ class HomeViewModel {
                 )
                 userStorage.addToUsedMinutes(file.duration)
                 userStorage.incrementUsageCount()
+                setImportedFile(with: nil) /// Clear imported file after processing
             } catch {
                 handleError(error)
             }
@@ -141,7 +142,7 @@ class HomeViewModel {
         }
     }
 
-    func setImportedFile(with file: ImportedFile) {
+    func setImportedFile(with file: ImportedFile?) {
         importedFile = file
     }
 

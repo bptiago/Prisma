@@ -11,11 +11,13 @@ struct CustomTabBar: View {
     @Environment(Coordinator.self) private var coordinator
     var selectedTab: Tab
     var showFocusButton: Bool
+    var showSearchButton: Bool
     @Binding var isFocusToggled: Bool
+    @Binding var isSearchToggled: Bool
     var onFocusAction: () -> Void
 
     private var showTabWithBackgroundFill: Bool {
-        isFocusToggled || selectedTab == .transcription
+        isFocusToggled || isSearchToggled
     }
 
     var body: some View {
@@ -66,22 +68,40 @@ struct CustomTabBar: View {
                 }
                 .clipShape(.circle)
                 .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 0)
+            } else if showSearchButton {
+                TabBarActionButton(
+                    icon: "magnifyingglass",
+                    isSelected: $isSearchToggled,
+                    action: {}
+                )
+                .background {
+                    if showTabWithBackgroundFill {
+                        Color.base
+                    } else {
+                        Rectangle().fill(.ultraThinMaterial)
+                    }
+                }
+                .clipShape(.circle)
+                .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 0)
             }
         }
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: selectedTab)
-        .animation(.spring(response: 0.3, dampingFraction: 0.7),value: showFocusButton)
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: showFocusButton)
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: showSearchButton)
     }
 }
 
 #Preview {
     @State @Previewable var isFocusToggled: Bool = false
-    let showFocusButton: Bool = true
+    @State @Previewable var isSearchToggled: Bool = false
     let c = Coordinator()
 
     CustomTabBar(
         selectedTab: .summary,
-        showFocusButton: showFocusButton,
+        showFocusButton: true,
+        showSearchButton: false,
         isFocusToggled: $isFocusToggled,
+        isSearchToggled: $isSearchToggled,
         onFocusAction: {}
     )
     .environment(c)

@@ -50,7 +50,9 @@ struct TranscriptionView: View {
                     DialoguesList(
                         dialogues: dialogueViewModel.dialogues,
                         handleColor: dialogueViewModel.colorForSpeaker(_:),
-                        action: audioPlayerViewModel.seekTo(time:)
+                        action: audioPlayerViewModel.seekTo(time:),
+                        scrollToId: dialogueViewModel.currentMatchId,
+                        searchText: dialogueViewModel.searchText
                     )
                 }
             }
@@ -90,35 +92,56 @@ private struct DialoguesList: View {
     var dialogues: [Dialogue]
     var handleColor: (String?) -> Color
     var action: (Double) -> Void
+    var scrollToId: UUID?
+    var searchText: String = ""
 
     private func toClipboard(text: String) {
         UIPasteboard.general.string = text
     }
 
+    private func isHighlighted(_ dialogue: Dialogue) -> Bool {
+        dialogue.id == scrollToId
+    }
+
     var body: some View {
-        ScrollView {
-            LazyVStack(spacing: Spacing.lg) {
-                ForEach(dialogues) { dialogue in
-                    ChatDialogue(
-                        personName: dialogue.name,
-                        time: DialogueViewModel.formatTime(dialogue.timeValue),
-                        message: dialogue.text,
-                        color: handleColor(dialogue.speakerId),
-                        action: { action(dialogue.timeValue) }
-                    )
-                    .contextMenu {
-                        Button(
-                            String(localized: .transcriptionContextmenuGoTo),
-                            systemImage: "play.circle",
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: Spacing.lg) {
+                    ForEach(dialogues) { dialogue in
+                        ChatDialogue(
+                            personName: dialogue.name,
+                            time: DialogueViewModel.formatTime(dialogue.timeValue),
+                            message: dialogue.text,
+                            color: handleColor(dialogue.speakerId),
                             action: { action(dialogue.timeValue) }
                         )
-                        Button(
-                            String(localized: .transcriptionContextmenuCopyLabel),
-                            systemImage: "document.on.document",
-                            action: { toClipboard(text: dialogue.text) }
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(.white.opacity(0.5), lineWidth: 3)
+                                .opacity(isHighlighted(dialogue) ? 1 : 0)
+                                .animation(.easeInOut(duration: 0.2), value: scrollToId)
                         )
+                        .id(dialogue.id)
+                        .contextMenu {
+                            Button(
+                                String(localized: .transcriptionContextmenuGoTo),
+                                systemImage: "play.circle",
+                                action: { action(dialogue.timeValue) }
+                            )
+                            Button(
+                                String(localized: .transcriptionContextmenuCopyLabel),
+                                systemImage: "document.on.document",
+                                action: { toClipboard(text: dialogue.text) }
+                            )
+                        }
+                        .padding(.horizontal, Padding.md)
                     }
-                    .padding(.horizontal, Padding.md)
+                }
+            }
+            .onChange(of: scrollToId) { _, newId in
+                guard let id = newId else { return }
+                withAnimation(.easeInOut) {
+                    proxy.scrollTo(id, anchor: .center)
                 }
             }
         }

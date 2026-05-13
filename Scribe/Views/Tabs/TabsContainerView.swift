@@ -17,9 +17,15 @@ struct TabsContainerView: View {
     @State private var summaryViewModel = SummaryViewModel()
 
     @State private var isFocusToggled: Bool = false
+    @State private var isSearchToggled: Bool = false
+    @FocusState private var isSearchFocused: Bool
+
     private var selectedTab: Tab { coordinator.tab }
     private var showFocusButton: Bool {
         selectedTab == .summary /*&& !summaryViewModel.summaryItems.isEmpty*/
+    }
+    private var showSearchButton: Bool {
+        selectedTab == .transcription
     }
 
     private let tabBarHeight: CGFloat = 120
@@ -70,10 +76,38 @@ struct TabsContainerView: View {
                 /// the layers and not cut out the removal animation
             }
 
+            if isSearchToggled {
+                Rectangle()
+                    .fill(.gradientStart)
+                    .frame(height: tabBarHeight)
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                    .ignoresSafeArea(edges: .bottom)
+                    .ignoresSafeArea(.keyboard)
+                    .transition(.move(edge: .bottom))
+                    .zIndex(1)
+
+                SearchCard(
+                    searchText: $dialogueViewModel.searchText,
+                    matchLabel: dialogueViewModel.matchCountLabel,
+                    isFocused: $isSearchFocused,
+                    onNext: dialogueViewModel.nextMatch,
+                    onPrevious: dialogueViewModel.previousMatch,
+                    onDismiss: {
+                        dialogueViewModel.clearSearch()
+                    }
+                )
+                .frame(maxHeight: .infinity, alignment: .bottom)
+                .safeAreaPadding(.bottom, isSearchFocused ? 0 : tabBarHeight - 40)
+                .transition(.move(edge: .bottom))
+                .zIndex(2)
+            }
+
             CustomTabBar(
                 selectedTab: selectedTab,
                 showFocusButton: showFocusButton,
+                showSearchButton: showSearchButton,
                 isFocusToggled: $isFocusToggled,
+                isSearchToggled: $isSearchToggled,
                 onFocusAction: onFocusAction
             )
             .padding(.horizontal, 25)
@@ -88,6 +122,15 @@ struct TabsContainerView: View {
         .task {
             if summaryViewModel.summaryItems.isEmpty && !summaryViewModel.isLoading {
                 summaryViewModel.loadSummaries(from: transcript)
+            }
+        }
+        .onChange(of: dialogueViewModel.searchText) { _, _ in
+            dialogueViewModel.performSearch()
+        }
+        .onChange(of: coordinator.tab) { _, newTab in
+            if newTab != .transcription && isSearchToggled {
+                isSearchToggled = false
+                dialogueViewModel.clearSearch()
             }
         }
         /// Allows to dismiss keyboard when clicking outside

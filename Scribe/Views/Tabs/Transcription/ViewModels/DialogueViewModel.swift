@@ -12,8 +12,56 @@ import SwiftUI
 class DialogueViewModel {
     var isPaywallPresented: Bool = false
     private(set) var dialogues: [Dialogue] = []
-    private var speakerColorMap: [String: Int] = [:] // Maps speakerId to color index
+    private var speakerColorMap: [String: Int] = [:]
     private var nextColorIndex: Int = 0
+
+    // MARK: - Search
+    var searchText: String = ""
+    private(set) var matchingDialogueIds: [UUID] = []
+    private(set) var currentMatchIndex: Int = 0
+
+    var currentMatchId: UUID? {
+        guard !matchingDialogueIds.isEmpty else { return nil }
+        return matchingDialogueIds[currentMatchIndex]
+    }
+
+    var matchCountLabel: String {
+        guard !searchText.trimmingCharacters(in: .whitespaces).isEmpty else { return "" }
+        if matchingDialogueIds.isEmpty {
+            return String(localized: .transcriptionSearchNoresults)
+        }
+        let separator = String(localized: .transcriptionSearchSeparator)
+        return "\(currentMatchIndex + 1) \(separator) \(matchingDialogueIds.count)"
+    }
+
+    func performSearch() {
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else {
+            matchingDialogueIds = []
+            currentMatchIndex = 0
+            return
+        }
+        matchingDialogueIds = dialogues
+            .filter { $0.text.localizedCaseInsensitiveContains(query) }
+            .map(\.id)
+        currentMatchIndex = 0
+    }
+
+    func nextMatch() {
+        guard !matchingDialogueIds.isEmpty else { return }
+        currentMatchIndex = (currentMatchIndex + 1) % matchingDialogueIds.count
+    }
+
+    func previousMatch() {
+        guard !matchingDialogueIds.isEmpty else { return }
+        currentMatchIndex = (currentMatchIndex - 1 + matchingDialogueIds.count) % matchingDialogueIds.count
+    }
+
+    func clearSearch() {
+        searchText = ""
+        matchingDialogueIds = []
+        currentMatchIndex = 0
+    }
 
     /// Groups words into sentences by speaker and sentence-ending punctuation.
     /// Returns an array of Dialogue objects for chat display.

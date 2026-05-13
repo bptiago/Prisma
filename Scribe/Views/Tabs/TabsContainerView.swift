@@ -133,6 +133,9 @@ struct TabsContainerView: View {
                 dialogueViewModel.clearSearch()
             }
         }
+        .onChange(of: isSearchToggled) { _, newValue in
+            if !newValue { dialogueViewModel.clearSearch() }
+        }
         /// Allows to dismiss keyboard when clicking outside
         .contentShape(Rectangle())
         .onTapGesture {

@@ -117,7 +117,7 @@ private struct DialoguesList: View {
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 16)
-                                .stroke(Color.searchFindingBorder, lineWidth: 2)
+                                .stroke(handleColor(dialogue.speakerId), lineWidth: 2)
                                 .opacity(isHighlighted(dialogue) ? 1 : 0)
                                 .animation(.easeInOut(duration: 0.2), value: scrollToId)
                         )

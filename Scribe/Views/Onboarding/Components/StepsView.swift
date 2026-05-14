@@ -14,6 +14,7 @@ struct StepsView: View {
         VStack(alignment: .center, spacing: Spacing.xl) {
             Image(.onboarding1)
                 .frame(width: 300, height: 250)
+                .accessibilityHidden(true)
 
             Text(verbatim: "Decodifique conversas.")
                 .font(.title.bold())
@@ -27,20 +28,18 @@ struct StepsView: View {
                 .multilineTextAlignment(.center)
 
             VStack(spacing: Spacing.md) {
-                OnboardingChip(
-                    label: "Resumo de Transcrições",
-                    isActive: count == 0
-                )
-                OnboardingChip(
-                    label: "Diferenciação de vozes",
-                    isActive: count == 1
-                )
-                OnboardingChip(
-                    label: "Hierarquia de pontos chave",
-                    isActive: count == 2
-                )
+                OnboardingChip(label: "Resumo de Transcrições", isActive: count == 0)
+                OnboardingChip(label: "Diferenciação de vozes", isActive: count == 1)
+                OnboardingChip(label: "Hierarquia de pontos chave", isActive: count == 2)
             }
-            .animation(.easeInOut, value: count)
+            .task {
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(2))
+                    withAnimation(.spring(response: 0.45, dampingFraction: 0.75)) {
+                        count = (count + 1) % 3
+                    }
+                }
+            }
         }
         .padding(.horizontal, Padding.xl)
         .padding(.vertical, Padding.md)
@@ -51,12 +50,13 @@ private struct OnboardingChip: View {
     let label: String
     var isActive: Bool
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         RoundedRectangle(cornerRadius: 115)
             .fill(.gradientStart)
             .frame(height: 45)
             .overlay {
-                if isActive {}
                 RoundedRectangle(cornerRadius: 115)
                     .fill(.backgroundFill)
                     .offset(x: isActive ? 5 : 0)
@@ -67,6 +67,9 @@ private struct OnboardingChip: View {
                     .fontWeight(.semibold)
                     .foregroundStyle(isActive ? .textPrimary : .secondary)
             }
+            .scaleEffect(reduceMotion ? 1.0 : (isActive ? 1.03 : 1.0))
+            .opacity(reduceMotion ? (isActive ? 1.0 : 0.6) : 1.0)
+            .animation(.spring(response: 0.45, dampingFraction: 0.75), value: isActive)
     }
 }
 

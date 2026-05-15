@@ -15,17 +15,17 @@ struct StepsView: View {
             Image(.onboarding1)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 240, height: 180)
+                .frame(width: 260, height: 200)
                 .accessibilityHidden(true)
                 .clipped()
 
-            Text(verbatim: "Transcreva suas reuniões!")
+            Text(String(localized: .onboardingStepsTitle))
                 .font(.title.bold())
                 .foregroundStyle(.textPrimary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
 
-            Text(verbatim: "O Prisma transforma áudio em informação organizada, personalizável e acessível.")
+            Text(String(localized: .onboardingStepsSubtitle))
                 .font(.title3)
                 .fontWeight(.regular)
                 .foregroundStyle(.textSecondary)
@@ -33,11 +33,12 @@ struct StepsView: View {
                 .padding(.horizontal, 24)
 
             VStack(spacing: Spacing.md) {
-                OnboardingChip(label: "Diferenciação de vozes", isActive: count == 0)
-                OnboardingChip(label: "Roteiro de conversa", isActive: count == 1)
-                OnboardingChip(label: "Resumo de pontos chave", isActive: count == 2)
+                OnboardingChip(label: String(localized: .onboardingStepsChipVoices), isActive: count == 0)
+                OnboardingChip(label: String(localized: .onboardingStepsChipScript), isActive: count == 1)
+                OnboardingChip(label: String(localized: .onboardingStepsChipSummary), isActive: count == 2)
             }
             .padding(.horizontal, 38)
+            .frame(maxHeight: .infinity, alignment: .top)
             .task {
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(2))

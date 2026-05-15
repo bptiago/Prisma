@@ -18,9 +18,8 @@ final class Coordinator {
     private(set) var toast: Toast?
 
     init() {
-//        let hasSeenOnboarding = UserDefaults.standard.bool(forKey: "hasSeenOnboarding")
-//        self.rootPage = hasSeenOnboarding ? .home : .onboarding
-        self.rootPage = .onboarding
+        let hasSeenOnboarding = UserDefaults.standard.bool(forKey: "hasSeenOnboarding")
+        self.rootPage = hasSeenOnboarding ? .home : .onboarding
     }
     
     func push(_ page: Page) {

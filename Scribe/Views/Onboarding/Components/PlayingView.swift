@@ -26,15 +26,15 @@ struct PlayingView: View {
     @State private var progressTask: Task<Void, Never>?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private let cardInterval: Double = 3
+    private let cardInterval: Double = 4
     private let firstCardDelay: Double = 1.5
 
     var body: some View {
         VStack(spacing: Spacing.xl) {
             VStack {
-                Text(verbatim: "Veja como o Prisma separa")
+                Text(String(localized: .onboardingPlayingTitleLine1))
                     .foregroundStyle(.textSecondary)
-                Text(verbatim: "o que importa.")
+                Text(String(localized: .onboardingPlayingTitleLine2))
                     .fontWeight(.bold)
                     .foregroundStyle(.gradientStart)
             }
@@ -49,8 +49,8 @@ struct PlayingView: View {
                     if cardsShown >= 1 {
                         OnboardingCard(
                             positionState: positionFor(card: 1),
-                            title: "Contexto",
-                            description: "A partir do áudio transcrito, classificamos o contexto da conversa para identificar as informações mais relevantes."
+                            title: String(localized: .onboardingPlayingCardContextTitle),
+                            description: String(localized: .onboardingPlayingCardContextDescription)
                         )
                         .stackStyle(for: positionFor(card: 1), reduceMotion: reduceMotion)
                         .transition(cardTransition)
@@ -58,8 +58,8 @@ struct PlayingView: View {
                     if cardsShown >= 2 {
                         OnboardingCard(
                             positionState: positionFor(card: 2),
-                            title: "Decisões",
-                            description: "Identificamos os desdobramentos dos assuntos discutidos e fornecemos uma visão concisa e objetiva para você."
+                            title: String(localized: .onboardingPlayingCardDecisionsTitle),
+                            description: String(localized: .onboardingPlayingCardDecisionsDescription)
                         )
                         .stackStyle(for: positionFor(card: 2), reduceMotion: reduceMotion)
                         .transition(cardTransition)
@@ -67,8 +67,8 @@ struct PlayingView: View {
                     if cardsShown >= 3 {
                         OnboardingCard(
                             positionState: positionFor(card: 3),
-                            title: "Próximos Passos",
-                            description: "Organizamos as pendências relacionadas ao que foi discutido, facilitando a organização com tarefas futuras."
+                            title: String(localized: .onboardingPlayingCardNextstepsTitle),
+                            description: String(localized: .onboardingPlayingCardNextstepsDescription)
                         )
                         .stackStyle(for: positionFor(card: 3), reduceMotion: reduceMotion)
                         .transition(cardTransition)
@@ -77,8 +77,8 @@ struct PlayingView: View {
                     if cardsShown >= 4 {
                         OnboardingCard(
                             positionState: positionFor(card: 4),
-                            title: "Ajustar Foco",
-                            description: "Salvamos o contexto processado e permitimos criar seções de análise personalizadas com Inteligência Artificial."
+                            title: String(localized: .onboardingPlayingCardFocusTitle),
+                            description: String(localized: .onboardingPlayingCardFocusDescription)
                         )
                         .stackStyle(for: positionFor(card: 4), reduceMotion: reduceMotion)
                         .transition(cardTransition)
@@ -89,7 +89,7 @@ struct PlayingView: View {
             .animation(.easeInOut, value: cardsShown)
 
             if showButton {
-                RoundedButton(label: "Iniciar", action: onFinish)
+                RoundedButton(label: String(localized: .onboardingPlayingButtonLabel), action: onFinish)
                     .transition(cardTransition)
             }
         }
@@ -124,7 +124,7 @@ struct PlayingView: View {
         guard cardsShown == 0, !audioVM.isPlaying else { return }
         audioVM.isPlaying = true
 
-        let totalDuration = firstCardDelay + cardInterval * 3
+        let totalDuration = firstCardDelay + cardInterval * 4
         progressTask = Task { @MainActor in
             let startTime = Date.now
             while !Task.isCancelled {

@@ -18,7 +18,9 @@ final class Coordinator {
     private(set) var toast: Toast?
 
     init() {
-        self.rootPage = .home
+//        let hasSeenOnboarding = UserDefaults.standard.bool(forKey: "hasSeenOnboarding")
+//        self.rootPage = hasSeenOnboarding ? .home : .onboarding
+        self.rootPage = .onboarding
     }
     
     func push(_ page: Page) {
@@ -74,7 +76,7 @@ final class Coordinator {
     func build(page: Page) -> some View {
         switch page {
         case .onboarding:
-            EmptyView()
+            OnboardingView()
         case .home:
             HomeView()
         case .tabsContainer(let model):

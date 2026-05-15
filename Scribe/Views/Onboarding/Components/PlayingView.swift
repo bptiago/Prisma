@@ -14,6 +14,8 @@ enum PositionState {
 }
 
 struct PlayingView: View {
+    var onFinish: () -> Void = {}
+
     @State private var cardsShown: Int = 0
     @State private var showButton: Bool = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -74,10 +76,11 @@ struct PlayingView: View {
             }
 
             if showButton {
-                RoundedButton(label: "Próximo", action: {})
+                RoundedButton(label: "Próximo", action: onFinish)
                     .transition(cardTransition)
             }
         }
+        .padding(Padding.lg)
     }
 
     private func positionFor(card: Int) -> PositionState {

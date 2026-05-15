@@ -19,13 +19,13 @@ struct StepsView: View {
                 .accessibilityHidden(true)
                 .clipped()
 
-            Text(verbatim: "Decodifique conversas.")
+            Text(verbatim: "Transcreva suas reuniões!")
                 .font(.title.bold())
                 .foregroundStyle(.textPrimary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
 
-            Text(verbatim: "O Prisma transforma áudio em informação organizada")
+            Text(verbatim: "O Prisma transforma áudio em informação organizada, personalizável e acessível.")
                 .font(.title3)
                 .fontWeight(.regular)
                 .foregroundStyle(.textSecondary)
@@ -33,9 +33,9 @@ struct StepsView: View {
                 .padding(.horizontal, 24)
 
             VStack(spacing: Spacing.md) {
-                OnboardingChip(label: "Resumo de Transcrições", isActive: count == 0)
-                OnboardingChip(label: "Diferenciação de vozes", isActive: count == 1)
-                OnboardingChip(label: "Hierarquia de pontos chave", isActive: count == 2)
+                OnboardingChip(label: "Diferenciação de vozes", isActive: count == 0)
+                OnboardingChip(label: "Roteiro de conversa", isActive: count == 1)
+                OnboardingChip(label: "Resumo de pontos chave", isActive: count == 2)
             }
             .padding(.horizontal, 38)
             .task {

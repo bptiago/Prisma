@@ -11,6 +11,7 @@ enum PositionState {
     case front
     case middle
     case back
+    case hidden
 }
 
 struct PlayingView: View {
@@ -40,43 +41,55 @@ struct PlayingView: View {
             .font(.title)
             .multilineTextAlignment(.center)
 
-            AudioPlayer(viewModel: audioVM, customAction: startPlayback)
-                .transition(.opacity)
+            VStack(spacing: Spacing.md) {
+                AudioPlayer(viewModel: audioVM, customAction: startPlayback)
+                    .transition(.opacity)
 
-            ZStack(alignment: .bottom) {
-                if cardsShown >= 1 {
-                    OnboardingCard(
-                        positionState: positionFor(card: 1),
-                        title: "Contexto",
-                        description: "Apresentação do Prisma, e seu objetivo de filtrar conversas dentro de transcrições"
-                    )
-                    .stackStyle(for: positionFor(card: 1), reduceMotion: reduceMotion)
-                    .transition(cardTransition)
+                ZStack(alignment: .bottom) {
+                    if cardsShown >= 1 {
+                        OnboardingCard(
+                            positionState: positionFor(card: 1),
+                            title: "Contexto",
+                            description: "A partir do áudio transcrito, classificamos o contexto da conversa para identificar as informações mais relevantes."
+                        )
+                        .stackStyle(for: positionFor(card: 1), reduceMotion: reduceMotion)
+                        .transition(cardTransition)
+                    }
+                    if cardsShown >= 2 {
+                        OnboardingCard(
+                            positionState: positionFor(card: 2),
+                            title: "Decisões",
+                            description: "Identificamos os desdobramentos dos assuntos discutidos e fornecemos uma visão concisa e objetiva para você."
+                        )
+                        .stackStyle(for: positionFor(card: 2), reduceMotion: reduceMotion)
+                        .transition(cardTransition)
+                    }
+                    if cardsShown >= 3 {
+                        OnboardingCard(
+                            positionState: positionFor(card: 3),
+                            title: "Próximos Passos",
+                            description: "Organizamos as pendências relacionadas ao que foi discutido, facilitando a organização com tarefas futuras."
+                        )
+                        .stackStyle(for: positionFor(card: 3), reduceMotion: reduceMotion)
+                        .transition(cardTransition)
+                    }
+
+                    if cardsShown >= 4 {
+                        OnboardingCard(
+                            positionState: positionFor(card: 4),
+                            title: "Ajustar Foco",
+                            description: "Salvamos o contexto processado e permitimos criar seções de análise personalizadas com Inteligência Artificial."
+                        )
+                        .stackStyle(for: positionFor(card: 4), reduceMotion: reduceMotion)
+                        .transition(cardTransition)
+                    }
                 }
-                if cardsShown >= 2 {
-                    OnboardingCard(
-                        positionState: positionFor(card: 2),
-                        title: "Decisões",
-                        description: "É para ser utilizado no contexto de conversas, testes e reuniões."
-                    )
-                    .stackStyle(for: positionFor(card: 2), reduceMotion: reduceMotion)
-                    .transition(cardTransition)
-                }
-                if cardsShown >= 3 {
-                    OnboardingCard(
-                        positionState: .front,
-                        title: "Próximos Passos",
-                        description: "Use o Prisma e torne sua gestão de informações mais fácil!"
-                    )
-                    .stackStyle(for: .front, reduceMotion: reduceMotion)
-                    .transition(cardTransition)
-                }
+                .frame(maxWidth: .infinity, minHeight: 150, alignment: .bottom)
             }
             .animation(.easeInOut, value: cardsShown)
-            .frame(maxWidth: .infinity, minHeight: 150, alignment: .bottom)
 
             if showButton {
-                RoundedButton(label: "Próximo", action: onFinish)
+                RoundedButton(label: "Iniciar", action: onFinish)
                     .transition(cardTransition)
             }
         }
@@ -111,7 +124,7 @@ struct PlayingView: View {
         guard cardsShown == 0, !audioVM.isPlaying else { return }
         audioVM.isPlaying = true
 
-        let totalDuration = firstCardDelay + cardInterval * 2
+        let totalDuration = firstCardDelay + cardInterval * 3
         progressTask = Task { @MainActor in
             let startTime = Date.now
             while !Task.isCancelled {
@@ -135,7 +148,8 @@ struct PlayingView: View {
         switch cardsShown - card {
         case 0: .front
         case 1: .middle
-        default: .back
+        case 2: .back
+        default: .hidden
         }
     }
 
@@ -158,6 +172,10 @@ struct PlayingView: View {
 
         try? await Task.sleep(for: .seconds(cardInterval))
         if Task.isCancelled { return }
+        withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { cardsShown = 4 }
+
+        try? await Task.sleep(for: .seconds(cardInterval))
+        if Task.isCancelled { return }
         withAnimation(.easeInOut(duration: 0.4)) { showButton = true }
     }
 }
@@ -168,11 +186,13 @@ private extension View {
         case .front: 1.0
         case .middle: reduceMotion ? 1.0 : 0.95
         case .back: reduceMotion ? 1.0 : 0.90
+        case .hidden: reduceMotion ? 1.0 : 0.85
         }
         let bottomPadding: CGFloat = switch position {
         case .front: 0
         case .middle: reduceMotion ? 0 : 20
         case .back: reduceMotion ? 0 : 40
+        case .hidden: reduceMotion ? 0 : 60
         }
         return self
             .scaleEffect(scale)
@@ -189,7 +209,8 @@ private struct OnboardingCard: View {
         switch positionState {
         case .front: 1
         case .middle: 0.5
-        case .back: 0.2
+        case .back: 0.3
+        case .hidden: 0.15
         }
     }
 

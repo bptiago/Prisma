@@ -243,6 +243,23 @@
         }
       }
     },
+    "navigation.backbutton.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
+          }
+        }
+      }
+    },
     "onboarding.playing.button.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -402,13 +419,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See how Prisma filters"
+            "value" : "Prisma filters information"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Veja como o Prisma separa"
+            "value" : "O Prisma filtra a informação"
           }
         }
       }
@@ -419,13 +436,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "what matters."
+            "value" : "in these sections."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "o que importa."
+            "value" : "nessas categorias."
           }
         }
       }
@@ -515,23 +532,6 @@
         }
       }
     },
-    "navigation.backbutton.label" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voltar"
-          }
-        }
-      }
-    },
     "picker" : {
       "localizations" : {
         "en" : {
@@ -588,13 +588,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No summary was synthesized…"
+            "value" : "No summary was synthesized… Please try again later."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhum resumo foi sintetizado…"
+            "value" : "Nenhum resumo foi sintetizado… Tente novamente mais tarde."
           }
         }
       }
@@ -639,13 +639,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Specify your focus in the transcript so we can refine your search"
+            "value" : "Define your focus and personalize your summary."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Especifique seu foco com a transcrição para filtrarmos a sua busca"
+            "value" : "Especifique seu foco e personalize seu resumo."
           }
         }
       }

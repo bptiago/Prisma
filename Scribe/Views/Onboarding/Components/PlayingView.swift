@@ -15,6 +15,9 @@ enum PositionState {
 }
 
 struct PlayingView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(Coordinator.self) private var coordinator
+
     var onFinish: () -> Void = {}
     var resetTrigger: Int = 0
     var startTrigger: Int = 0
@@ -24,7 +27,6 @@ struct PlayingView: View {
     @State private var showButton: Bool = false
     @State private var cardSequenceTask: Task<Void, Never>?
     @State private var progressTask: Task<Void, Never>?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let cardInterval: Double = 4
     private let firstCardDelay: Double = 1.5
@@ -33,16 +35,16 @@ struct PlayingView: View {
         VStack(spacing: Spacing.xl) {
             VStack {
                 Text(String(localized: .onboardingPlayingTitleLine1))
-                    .foregroundStyle(.textSecondary)
+                    .foregroundStyle(.onboardingTextSecondary)
                 Text(String(localized: .onboardingPlayingTitleLine2))
                     .fontWeight(.bold)
-                    .foregroundStyle(.gradientStart)
+                    .foregroundStyle(.onboardingAccent)
             }
             .font(.title)
             .multilineTextAlignment(.center)
 
             VStack(spacing: Spacing.md) {
-                AudioPlayer(viewModel: audioVM, customAction: startPlayback)
+                OnboardingProgressPlayer(viewModel: audioVM)
                     .transition(.opacity)
 
                 ZStack(alignment: .bottom) {
@@ -88,8 +90,8 @@ struct PlayingView: View {
             }
             .animation(.easeInOut, value: cardsShown)
 
-            if showButton {
-                RoundedButton(label: String(localized: .onboardingPlayingButtonLabel), action: onFinish)
+            if showButton, coordinator.rootPage == .onboarding {
+                OnboardingPrimaryButton(label: String(localized: .onboardingPlayingButtonLabel), action: onFinish)
                     .transition(cardTransition)
             }
         }
@@ -200,6 +202,73 @@ private extension View {
     }
 }
 
+private struct OnboardingProgressPlayer: View {
+    @Bindable var viewModel: AudioPlayerViewModel
+    private let cornerRadius: CGFloat = 100
+    private let barHeight: CGFloat = 25
+
+    private var progressText: String {
+        "\(Int((viewModel.progress * 100).rounded()))%"
+    }
+
+    var body: some View {
+        HStack(spacing: Spacing.sm) {
+            Text(progressText)
+                .font(.callout.bold())
+                .foregroundStyle(Color.onboardingAccent)
+                .monospacedDigit()
+
+            GeometryReader { geometry in
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .fill(Color.onboardingAccent)
+                    .frame(
+                        width: geometry.size.width * CGFloat(viewModel.progress),
+                        height: barHeight
+                    )
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .frame(height: barHeight)
+        }
+        .padding(.horizontal, Padding.md)
+        .padding(.vertical, Padding.sm)
+        .background(Color.onboardingCardBackground)
+        .clipShape(.rect(cornerRadius: cornerRadius))
+        .overlay {
+            RoundedRectangle(cornerRadius: cornerRadius)
+                .stroke(Color.onboardingCardStroke, lineWidth: 2)
+        }
+    }
+}
+
+private struct OnboardingPrimaryButton: View {
+    var label: String
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(label)
+                .font(.callout)
+                .lineLimit(1)
+                .foregroundColor(.textPrimaryInverted)
+                .padding(.horizontal, Padding.md)
+                .padding(.vertical, Padding.md)
+                .frame(maxWidth: .infinity, alignment: .center)
+                .background(
+                    RoundedRectangle(cornerRadius: 16)
+                        .foregroundStyle(Color.onboardingAccent)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(
+                                    .onboardingAccent.opacity(0.3),
+                                    lineWidth: 3
+                                )
+                        }
+                )
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 private struct OnboardingCard: View {
     var positionState: PositionState
     var title: String
@@ -216,15 +285,15 @@ private struct OnboardingCard: View {
 
     private var labelColor: Color {
         switch positionState {
-        case .front: Color.gradientStart
-        default: Color.textSecondary
+        case .front: Color.onboardingAccent
+        default: Color.onboardingTextSecondary
         }
     }
 
     private var backgroundColor: Color {
         switch positionState {
-        case .front: Color.base
-        default: Color.backgroundFill
+        case .front: Color.onboardingCardBackground
+        default: Color.onboardingCardBackground
         }
     }
 
@@ -236,14 +305,14 @@ private struct OnboardingCard: View {
 
             Text(description)
                 .font(.body)
-                .foregroundStyle(.textSecondary)
+                .foregroundStyle(.onboardingTextSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .background(backgroundColor)
         .overlay {
             RoundedRectangle(cornerRadius: 24)
-                .stroke(.borderFill, lineWidth: 2)
+                .stroke(.onboardingCardStroke, lineWidth: 2)
         }
         .clipShape(.rect(cornerRadius: 24))
         .opacity(opacity)
@@ -251,5 +320,7 @@ private struct OnboardingCard: View {
 }
 
 #Preview {
+    let c = Coordinator()
     PlayingView()
+        .environment(c)
 }

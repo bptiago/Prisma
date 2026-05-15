@@ -20,6 +20,7 @@ class HomeViewModel {
     // State properties
     var isFileImporterPresented: Bool = false
     var isPaywallPresented: Bool = false
+    var isOnboardingSelected: Bool = false
     var pickerSelection: PickerSelection = .importFile
     private(set) var importedFile: ImportedFile?
     private(set) var isLoading: Bool = false

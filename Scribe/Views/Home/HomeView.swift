@@ -55,6 +55,7 @@ struct HomeView: View {
         .padding(.horizontal, Padding.md)
         .safeAreaPadding(.vertical)
         .animation(.easeInOut, value: homeViewModel.importedFile)
+        .safeAreaInset(edge: .bottom) { OnboardingButton() }
         .fileImporter(
             isPresented: $homeViewModel.isFileImporterPresented,
             allowedContentTypes: [.mp3, .wav, .audio],
@@ -178,6 +179,29 @@ private struct FileCard: View {
 private struct RecordSection: View {
     var body: some View {
         EmptyView()
+    }
+}
+
+private struct OnboardingButton: View {
+    @Environment(Coordinator.self) private var coordinator
+    @State private var isSelected = false
+
+    var body: some View {
+        HStack {
+            Spacer()
+            Circle()
+                .fill(.ultraThinMaterial)
+                .frame(width: 90, height: 54)
+                .overlay {
+                    TabBarActionButton(
+                        icon: "questionmark",
+                        isSelected: .constant(false),
+                        action: { coordinator.push(.onboarding) }
+                    )
+                }
+                .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 0)
+        }
+        .safeAreaPadding(.horizontal)
     }
 }
 

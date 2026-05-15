@@ -46,7 +46,9 @@ final class Coordinator {
     }
     
     func changeRoot(to page: Page) {
-        self.rootPage = page
+        withAnimation(.default) {
+            self.rootPage = page
+        }
     }
 
     func dismissToast() {

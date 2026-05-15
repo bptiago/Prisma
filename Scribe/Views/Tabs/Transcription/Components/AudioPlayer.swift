@@ -10,13 +10,14 @@ import SwiftUI
 
 struct AudioPlayer: View {
     @Bindable var viewModel: AudioPlayerViewModel
+    var customAction: (() -> Void)? = nil
     private let cornerRadius: CGFloat = 100
 
     var body: some View {
         HStack(spacing: Spacing.sm) {
             PlayerButton(
                 isPlaying: $viewModel.isPlaying,
-                action: viewModel.playPause
+                action: customAction ?? viewModel.playPause
             )
             ProgressBar(
                 progress: $viewModel.progress,

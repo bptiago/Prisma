@@ -10,6 +10,8 @@ import SwiftUI
 struct OnboardingView: View {
     @Environment(Coordinator.self) private var coordinator
     @State private var currentPage: Int = 0
+    @State private var playingViewResetTrigger: Int = 0
+    @State private var playingViewStartTrigger: Int = 0
 
     var body: some View {
         ZStack {
@@ -22,11 +24,18 @@ struct OnboardingView: View {
                 StepsView()
                     .onboardingCard(currentPage: currentPage, totalPages: 2)
                     .tag(0)
-                PlayingView(onFinish: finishOnboarding)
+                PlayingView(onFinish: finishOnboarding, resetTrigger: playingViewResetTrigger, startTrigger: playingViewStartTrigger)
                     .onboardingCard(currentPage: currentPage, totalPages: 2)
                     .tag(1)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
+            .onChange(of: currentPage) { oldValue, newValue in
+                if oldValue == 1 && newValue != 1 {
+                    playingViewResetTrigger += 1
+                } else if newValue == 1 && oldValue != 1 {
+                    playingViewStartTrigger += 1
+                }
+            }
         }
     }
 

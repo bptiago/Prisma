@@ -15,10 +15,18 @@ enum PositionState {
 
 struct PlayingView: View {
     var onFinish: () -> Void = {}
+    var resetTrigger: Int = 0
+    var startTrigger: Int = 0
 
+    @State private var audioVM = AudioPlayerViewModel()
     @State private var cardsShown: Int = 0
     @State private var showButton: Bool = false
+    @State private var cardSequenceTask: Task<Void, Never>?
+    @State private var progressTask: Task<Void, Never>?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private let cardInterval: Double = 3
+    private let firstCardDelay: Double = 1.5
 
     var body: some View {
         VStack(spacing: Spacing.xl) {
@@ -32,12 +40,8 @@ struct PlayingView: View {
             .font(.title)
             .multilineTextAlignment(.center)
 
-            if cardsShown == 0 {
-                Text(verbatim: "Oiê! esse é o Prisma, o objetivo é de ajudarmos a filtramos melhor conversas, testes e reuniões, o próximo passo é você usar ele de verdade!")
-                    .font(.body.bold())
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.textSecondary)
-            }
+            AudioPlayer(viewModel: audioVM, customAction: startPlayback)
+                .transition(.opacity)
 
             ZStack(alignment: .bottom) {
                 if cardsShown >= 1 {
@@ -47,7 +51,6 @@ struct PlayingView: View {
                         description: "Apresentação do Prisma, e seu objetivo de filtrar conversas dentro de transcrições"
                     )
                     .stackStyle(for: positionFor(card: 1), reduceMotion: reduceMotion)
-                    .animation(.spring(response: 0.5, dampingFraction: 0.8), value: cardsShown)
                     .transition(cardTransition)
                 }
                 if cardsShown >= 2 {
@@ -57,7 +60,6 @@ struct PlayingView: View {
                         description: "É para ser utilizado no contexto de conversas, testes e reuniões."
                     )
                     .stackStyle(for: positionFor(card: 2), reduceMotion: reduceMotion)
-                    .animation(.spring(response: 0.5, dampingFraction: 0.8), value: cardsShown)
                     .transition(cardTransition)
                 }
                 if cardsShown >= 3 {
@@ -67,13 +69,11 @@ struct PlayingView: View {
                         description: "Use o Prisma e torne sua gestão de informações mais fácil!"
                     )
                     .stackStyle(for: .front, reduceMotion: reduceMotion)
-                    .animation(.spring(response: 0.5, dampingFraction: 0.8), value: cardsShown)
                     .transition(cardTransition)
                 }
             }
-            .task {
-                await runCardSequence()
-            }
+            .animation(.easeInOut, value: cardsShown)
+            .frame(maxWidth: .infinity, minHeight: 150, alignment: .bottom)
 
             if showButton {
                 RoundedButton(label: "Próximo", action: onFinish)
@@ -81,6 +81,54 @@ struct PlayingView: View {
             }
         }
         .padding(Padding.lg)
+        .onAppear {
+            startPlayback()
+        }
+        .onChange(of: resetTrigger) { _, _ in
+            resetState()
+        }
+        .onChange(of: startTrigger) { _, _ in
+            startPlayback()
+        }
+        .onDisappear {
+            cardSequenceTask?.cancel()
+            progressTask?.cancel()
+        }
+    }
+
+    private func resetState() {
+        cardSequenceTask?.cancel()
+        progressTask?.cancel()
+        cardSequenceTask = nil
+        progressTask = nil
+        audioVM.isPlaying = false
+        audioVM.progress = 0
+        cardsShown = 0
+        showButton = false
+    }
+
+    private func startPlayback() {
+        guard cardsShown == 0, !audioVM.isPlaying else { return }
+        audioVM.isPlaying = true
+
+        let totalDuration = firstCardDelay + cardInterval * 2
+        progressTask = Task { @MainActor in
+            let startTime = Date.now
+            while !Task.isCancelled {
+                let elapsed = Date.now.timeIntervalSince(startTime)
+                let progress = min(elapsed / totalDuration, 1.0)
+                audioVM.progress = progress
+                if progress >= 1.0 {
+                    audioVM.isPlaying = false
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(50))
+            }
+        }
+
+        cardSequenceTask = Task { @MainActor in
+            await runCardSequence()
+        }
     }
 
     private func positionFor(card: Int) -> PositionState {
@@ -96,15 +144,20 @@ struct PlayingView: View {
     }
 
     private func runCardSequence() async {
-        let intervalBetweenAnimations: Double = 3
-
-        try? await Task.sleep(for: .seconds(intervalBetweenAnimations))
+        try? await Task.sleep(for: .seconds(firstCardDelay))
+        if Task.isCancelled { return }
         withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { cardsShown = 1 }
-        try? await Task.sleep(for: .seconds(intervalBetweenAnimations))
+
+        try? await Task.sleep(for: .seconds(cardInterval))
+        if Task.isCancelled { return }
         withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { cardsShown = 2 }
-        try? await Task.sleep(for: .seconds(intervalBetweenAnimations))
+
+        try? await Task.sleep(for: .seconds(cardInterval))
+        if Task.isCancelled { return }
         withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { cardsShown = 3 }
-        try? await Task.sleep(for: .seconds(intervalBetweenAnimations))
+
+        try? await Task.sleep(for: .seconds(cardInterval))
+        if Task.isCancelled { return }
         withAnimation(.easeInOut(duration: 0.4)) { showButton = true }
     }
 }

@@ -11,27 +11,33 @@ struct StepsView: View {
     @State private var count: Int = 0
 
     var body: some View {
-        VStack(alignment: .center, spacing: Spacing.xl) {
+        VStack(alignment: .center, spacing: Spacing.lg) {
             Image(.onboarding1)
-                .frame(width: 300, height: 250)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 240, height: 180)
                 .accessibilityHidden(true)
+                .clipped()
 
             Text(verbatim: "Decodifique conversas.")
                 .font(.title.bold())
                 .foregroundStyle(.textPrimary)
                 .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
 
             Text(verbatim: "O Prisma transforma áudio em informação organizada")
                 .font(.title3)
                 .fontWeight(.regular)
                 .foregroundStyle(.textSecondary)
                 .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
 
             VStack(spacing: Spacing.md) {
                 OnboardingChip(label: "Resumo de Transcrições", isActive: count == 0)
                 OnboardingChip(label: "Diferenciação de vozes", isActive: count == 1)
                 OnboardingChip(label: "Hierarquia de pontos chave", isActive: count == 2)
             }
+            .padding(.horizontal, 38)
             .task {
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(2))
@@ -41,8 +47,6 @@ struct StepsView: View {
                 }
             }
         }
-        .padding(.horizontal, Padding.xl)
-        .padding(.vertical, Padding.md)
     }
 }
 

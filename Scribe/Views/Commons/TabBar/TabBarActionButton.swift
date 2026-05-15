@@ -14,6 +14,7 @@ struct TabBarActionButton: View {
 
     var body: some View {
         Button {
+            action()
             withAnimation { isSelected.toggle() }
         } label: {
             ZStack {

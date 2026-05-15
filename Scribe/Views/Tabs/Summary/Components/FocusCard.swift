@@ -32,7 +32,7 @@ struct FocusCard: View {
                     Image(systemName: "sparkles")
                         .font(.headline)
 
-                    Text(verbatim: "Specify your focus in the transcript so we can refine your search")
+                    Text(String(localized: .summaryFocusbuttonText))
                         .font(.subheadline)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }

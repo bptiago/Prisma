@@ -21,7 +21,7 @@ struct StepsView: View {
 
             Text(String(localized: .onboardingStepsTitle))
                 .font(.title.bold())
-                .foregroundStyle(.textPrimary)
+                .foregroundStyle(.onboardingAccent)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
 
@@ -59,7 +59,7 @@ private struct OnboardingChip: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: 115)
-            .fill(.gradientStart)
+            .fill(.onboardingAccent)
             .frame(height: 45)
             .overlay {
                 RoundedRectangle(cornerRadius: 115)
@@ -70,7 +70,9 @@ private struct OnboardingChip: View {
                 Text(label)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .foregroundStyle(isActive ? .textPrimary : .secondary)
+                    .foregroundStyle(
+                        isActive ? .textPrimary : .onboardingTextSecondary
+                    )
             }
             .scaleEffect(reduceMotion ? 1.0 : (isActive ? 1.03 : 1.0))
             .opacity(reduceMotion ? (isActive ? 1.0 : 0.6) : 1.0)

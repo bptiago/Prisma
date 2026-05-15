@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     
-    @StateObject private var coordinator = Coordinator()
+    @State private var coordinator = Coordinator()
     
     var body: some View {
         NavigationStack(path: $coordinator.path) {
@@ -18,12 +18,15 @@ struct ContentView: View {
                     coordinator.build(page: page)
                 }
         }
-        .overlay {
-            if let overlay = coordinator.overlay {
-                coordinator.build(overlay: overlay)
+        .overlay(alignment: .top) {
+            if let toast = coordinator.toast {
+                coordinator.buildToast(toast: toast)
+                    .padding(.horizontal, Spacing.md)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .zIndex(1)
             }
         }
-        .environmentObject(coordinator)
+        .environment(coordinator)
     }
 }
 

@@ -30,3 +30,11 @@ enum Padding {
     static let xxxl: CGFloat = 58
     static let mega: CGFloat = 80
 }
+
+enum Gradient: ShapeStyle {
+    static let accentGradient = LinearGradient(
+        colors: [.gradientStart, .gradientStop],
+        startPoint: .bottom,
+        endPoint: .top
+    )
+}

@@ -9,24 +9,34 @@ import Foundation
 import Combine
 import SwiftUI
 
-final class Coordinator: ObservableObject {
+@Observable
+final class Coordinator {
     
-    @Published var path = NavigationPath()
-    @Published private(set) var rootPage: Page
-    @Published private(set) var overlay: Overlay?
-    
+    var path = NavigationPath()
+    var tab: Tab = .transcription
+    private(set) var rootPage: Page
+    private(set) var toast: Toast?
+
     init() {
-        self.rootPage = .home
+        let hasSeenOnboarding = UserDefaults.standard.bool(forKey: "hasSeenOnboarding")
+        self.rootPage = hasSeenOnboarding ? .home : .onboarding
     }
     
     func push(_ page: Page) {
         path.append(page)
     }
-    
-    func present(_ overlay: Overlay) {
-        self.overlay = overlay
+
+    func present(toast: Toast) {
+        Task { @MainActor in
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                self.toast = toast
+            }
+
+            try? await Task.sleep(for: .seconds(3))
+            dismissToast()
+        }
     }
-    
+
     func pop() {
         path.removeLast()
     }
@@ -36,28 +46,43 @@ final class Coordinator: ObservableObject {
     }
     
     func changeRoot(to page: Page) {
-        self.rootPage = page
+        withAnimation(.default) {
+            self.rootPage = page
+        }
     }
-    
-    func dismissOverlay() {
-        overlay = nil
+
+    func dismissToast() {
+        withAnimation(.easeInOut(duration: 0.5)) {
+            self.toast = nil
+        }
     }
-    
+
+    @ViewBuilder
+    func buildToast(toast: Toast) -> some View {
+        switch toast {
+        case .success(let message):
+            ToastView(
+                type: toast,
+                message: message
+            )
+        case .error(let message):
+            ToastView(
+                type: toast,
+                message: message
+            )
+        }
+    }
+
     @ViewBuilder
     func build(page: Page) -> some View {
         switch page {
         case .onboarding:
-            EmptyView()
+            OnboardingView()
         case .home:
-            EmptyView()
-        }
-    }
-    
-    @ViewBuilder
-    func build(overlay: Overlay) -> some View {
-        switch overlay {
-        case .alert:
-            EmptyView()
+            HomeView()
+        case .tabsContainer(let model):
+            TabsContainerView(transcript: model)
+                .navigationBarBackButtonHidden()
         }
     }
 }
